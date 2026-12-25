@@ -17,5 +17,5 @@ OpenAI によるレシピ構造化（Phase2）の `OpenAiRecipeParser` 単体テ
 
 ```bash
 cd server
-./vendor/bin/sail test tests/Unit/Services/Ai/OpenAiRecipeParserTest.php --stop-on-failure
+./vendor/bin/sail test tests/Cases/Services/OpenAiRecipeParserTest.php --stop-on-failure
 ```

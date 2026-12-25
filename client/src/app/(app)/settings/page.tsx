@@ -1,4 +1,4 @@
-import SettingsPage from '@/pages/settings/account/SettingsPage';
+import SettingsPage from '@/views/settings/account/SettingsPage';
 
 const Page = () => {
     return (

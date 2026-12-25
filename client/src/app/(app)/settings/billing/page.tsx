@@ -6,7 +6,7 @@ import {
     fetchDataParallel,
     type FetchDataResult,
 } from '@/lib/apiClient';
-import BillingPage from '@/pages/settings/billing/BillingPage';
+import BillingPage from '@/views/settings/billing/BillingPage';
 import {
     IBillingInvoices,
     IBillingStatus,

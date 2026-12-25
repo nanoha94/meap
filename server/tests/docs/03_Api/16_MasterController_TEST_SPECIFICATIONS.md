@@ -28,5 +28,5 @@
 
 ```bash
 cd server
-./vendor/bin/sail test tests/Feature/Api/MasterControllerTest.php --stop-on-failure
+./vendor/bin/sail test tests/Cases/Api/MasterControllerTest.php --stop-on-failure
 ```

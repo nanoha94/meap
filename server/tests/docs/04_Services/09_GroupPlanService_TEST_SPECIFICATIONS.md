@@ -21,5 +21,5 @@
 
 ```bash
 cd server
-./vendor/bin/sail test tests/Feature/Services/GroupPlanServiceTest.php --stop-on-failure
+./vendor/bin/sail test tests/Cases/Services/GroupPlanServiceTest.php --stop-on-failure
 ```

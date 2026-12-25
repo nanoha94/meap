@@ -1,7 +1,7 @@
 import { Loading } from "@/components";
 import { API_STATUS_CODE } from "@/constants";
 import { fetchData } from "@/lib/apiClient";
-import PlanEditPage from "@/pages/plan/edit/PlanEditPage";
+import PlanEditPage from "@/views/plan/edit/PlanEditPage";
 import { IGetMealPlanShowResponse } from "@/types";
 import { notFound } from "next/navigation";
 import React from "react";

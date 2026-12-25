@@ -42,5 +42,5 @@ UserController のテストケースの詳細仕様を示します。認証ユ�
 
 ```bash
 cd server
-./vendor/bin/sail test tests/Feature/Api/UserControllerTest.php --stop-on-failure
+./vendor/bin/sail test tests/Cases/Api/UserControllerTest.php --stop-on-failure
 ```

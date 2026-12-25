@@ -26,5 +26,5 @@ AI レシピ画像解析結果（`ParsedRecipe`）を、グループの単位マ
 
 ```bash
 cd server
-./vendor/bin/sail test tests/Unit/Services/Ai/AiRecipeServiceTest.php --stop-on-failure
+./vendor/bin/sail test tests/Cases/Services/AiRecipeServiceTest.php --stop-on-failure
 ```

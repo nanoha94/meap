@@ -22,5 +22,5 @@
 
 ```bash
 cd server
-./vendor/bin/sail test tests/Feature/Auth/PasswordResetLinkControllerTest.php --stop-on-failure
+./vendor/bin/sail test tests/Cases/Auth/PasswordResetLinkControllerTest.php --stop-on-failure
 ```

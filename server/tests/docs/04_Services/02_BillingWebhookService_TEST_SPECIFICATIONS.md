@@ -2,7 +2,7 @@
 
 ## 概要
 
-Square Webhook イベントに応じた課金状態同期を担う `BillingWebhookService` の Feature テスト。Webhook ペイロードを配列で構築し、各 public メソッドを直接呼び出して DB 状態を検証する。`AiUsageService` は実インスタンスを使用し、`renewBillingPeriod()` および `GroupPlanService::update()` との連携を確認する。
+Square Webhook イベントに応じた課金状態同期を担う `BillingWebhookService` のテスト。Webhook ペイロードを配列で構築し、各 public メソッドを直接呼び出して DB 状態を検証する。`AiUsageService` は実インスタンスを使用し、`renewBillingPeriod()` および `GroupPlanService::update()` との連携を確認する。
 
 ## テスト方針
 
@@ -51,5 +51,5 @@ Square Webhook イベントに応じた課金状態同期を担う `BillingWebho
 
 ```bash
 cd server
-./vendor/bin/sail test tests/Feature/Services/BillingWebhookServiceTest.php --stop-on-failure
+./vendor/bin/sail test tests/Cases/Services/BillingWebhookServiceTest.php --stop-on-failure
 ```

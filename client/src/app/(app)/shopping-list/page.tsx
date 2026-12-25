@@ -1,5 +1,5 @@
 import React, { Suspense } from 'react';
-import ShoppingListPage from '@/pages/shopping/ShoppingListPage';
+import ShoppingListPage from '@/views/shopping/ShoppingListPage';
 
 import { Loading } from '@/components';
 import { fetchData } from '@/lib/apiClient';

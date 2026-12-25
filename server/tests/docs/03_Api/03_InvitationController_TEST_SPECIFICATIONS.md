@@ -59,5 +59,5 @@ InvitationController のテストケースの詳細仕様を示します。グ�
 
 ```bash
 cd server
-./vendor/bin/sail test tests/Feature/Api/InvitationControllerTest.php --stop-on-failure
+./vendor/bin/sail test tests/Cases/Api/InvitationControllerTest.php --stop-on-failure
 ```

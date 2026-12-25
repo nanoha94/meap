@@ -4,7 +4,7 @@ import dayjs from 'dayjs';
 import { Loading } from '@/components';
 import { fetchData } from '@/lib/apiClient';
 import { getDateFromSearchParams } from '@/models/meal';
-import PlanCalendarPage from '@/pages/plan/calendar/PlanCalendarPage';
+import PlanCalendarPage from '@/views/plan/calendar/PlanCalendarPage';
 import { IGetMealPlanIndexResponse } from '@/types';
 
 interface PlanPageWithDataProps {

@@ -7,7 +7,7 @@ import { fetchData } from '@/lib/apiClient';
 import { RECIPES_PER_PAGE, sortOptions } from '@/models/recipe';
 import { RecipeFilterFormData } from '@/models/recipe/types';
 import { getApiQueryString, getBrowserQueryString } from '@/models/recipe/utils';
-import RecipeListPage from '@/pages/recipe/list/RecipeListPage';
+import RecipeListPage from '@/views/recipe/list/RecipeListPage';
 import { IGetRecipeIndexResponse } from '@/types';
 
 interface RecipePageSearchParams {

@@ -38,5 +38,5 @@ ImageController のテストケースの詳細仕様を示します。グルー�
 
 ```bash
 cd server
-./vendor/bin/sail test tests/Feature/Api/ImageControllerTest.php --stop-on-failure
+./vendor/bin/sail test tests/Cases/Api/ImageControllerTest.php --stop-on-failure
 ```

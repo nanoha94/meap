@@ -18,5 +18,5 @@
 
 ```bash
 cd server
-./vendor/bin/sail test tests/Feature/Auth/EmailVerificationNotificationControllerTest.php --stop-on-failure
+./vendor/bin/sail test tests/Cases/Auth/EmailVerificationNotificationControllerTest.php --stop-on-failure
 ```

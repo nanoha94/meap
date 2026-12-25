@@ -1,5 +1,5 @@
 import React, { Suspense } from 'react';
-import AccountPage from '@/pages/settings/account/AccountPage';
+import AccountPage from '@/views/settings/account/AccountPage';
 
 import { Loading } from '@/components';
 import { fetchData } from '@/lib/apiClient';

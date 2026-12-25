@@ -1,7 +1,7 @@
 /**
  * カラー設計（tailwind.config.js と同期）
  *
- * primary.main (#8A6A4E)
+ * primary.main (#927256)
  *   - ボタン（保存・追加・購入等）、本文リンク、UI 状態（ナビ・今日・選択）、操作アイコン
  * primary.light / background
  *   - ページ地、選択中の面、ホバー地

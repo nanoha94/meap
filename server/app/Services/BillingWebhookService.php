@@ -54,20 +54,20 @@ class BillingWebhookService
                 return;
             }
 
-            $subscription = SubscriptionHelper::normalizeFromSquare($squareSubscription);
+            $subscription = SubscriptionSyncService::normalizeFromSquare($squareSubscription);
 
             $group = Group::findBySquareCustomerId($subscription['customer_id'] ?? null);
             if ($group === null) {
                 return;
             }
 
-            SubscriptionHelper::upsertSubscriptionRecord($group, $subscription);
+            SubscriptionSyncService::upsertSubscriptionRecord($group, $subscription);
             $this->updateGroupPlanFromSquareSubscription($group, $subscription);
 
             $this->recordSubscriptionBillingHistory($group, $invoice, $subscription, $eventId);
 
             // 請求周期終了日が取れたとき、月間利用回数を新周期にリセットする
-            $periodEnd = SubscriptionHelper::periodEnd(
+            $periodEnd = SubscriptionSyncService::periodEnd(
                 $subscription['charged_through_date'] ?? null,
                 $subscription['canceled_date'] ?? null,
             );
@@ -93,7 +93,7 @@ class BillingWebhookService
             return;
         }
 
-        $upserted = SubscriptionHelper::upsertSubscriptionRecord($group, $subscription);
+        $upserted = SubscriptionSyncService::upsertSubscriptionRecord($group, $subscription);
         if ($upserted) {
             $this->syncGroupPlanFromSubscription($group, $subscription);
         }
@@ -496,7 +496,7 @@ class BillingWebhookService
             return false;
         }
 
-        $periodEnd = SubscriptionHelper::periodEnd(
+        $periodEnd = SubscriptionSyncService::periodEnd(
             $subscription['charged_through_date'] ?? null,
             $subscription['canceled_date'] ?? null,
         );

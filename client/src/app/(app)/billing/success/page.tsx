@@ -1,4 +1,4 @@
-import BillingSuccessPage from '@/pages/billing/BillingSuccessPage';
+import BillingSuccessPage from '@/views/billing/BillingSuccessPage';
 
 const Page = () => {
     return <BillingSuccessPage />;

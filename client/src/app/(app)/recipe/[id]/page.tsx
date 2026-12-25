@@ -5,7 +5,7 @@ import { notFound } from 'next/navigation';
 import { Loading } from '@/components';
 import { fetchData } from '@/lib/apiClient';
 import { createRecipeDetailMetadata } from '@/lib/recipeMetadata';
-import RecipeDetailPage from '@/pages/recipe/detail/RecipeDetailPage';
+import RecipeDetailPage from '@/views/recipe/detail/RecipeDetailPage';
 import { IGetRecipeShowResponse } from '@/types';
 import { Metadata } from 'next';
 

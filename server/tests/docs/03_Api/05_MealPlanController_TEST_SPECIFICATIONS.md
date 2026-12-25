@@ -113,5 +113,5 @@ MealPlanController のテストケースの詳細仕様を示します。献立�
 
 ```bash
 cd server
-./vendor/bin/sail test tests/Feature/Api/MealPlanControllerTest.php --stop-on-failure
+./vendor/bin/sail test tests/Cases/Api/MealPlanControllerTest.php --stop-on-failure
 ```

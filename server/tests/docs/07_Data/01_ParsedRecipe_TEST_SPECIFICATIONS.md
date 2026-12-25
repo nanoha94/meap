@@ -21,5 +21,5 @@ OpenAI 構造化レスポンスを `ParsedRecipe` に変換する `ParsedRecipe:
 
 ```bash
 cd server
-./vendor/bin/sail test tests/Unit/Data/ParsedRecipeTest.php --stop-on-failure
+./vendor/bin/sail test tests/Cases/Data/ParsedRecipeTest.php --stop-on-failure
 ```

@@ -66,5 +66,5 @@ RecipeCategoryController のテストケースの詳細仕様を示します。�
 
 ```bash
 cd server
-./vendor/bin/sail test tests/Feature/Api/RecipeCategoryControllerTest.php --stop-on-failure
+./vendor/bin/sail test tests/Cases/Api/RecipeCategoryControllerTest.php --stop-on-failure
 ```

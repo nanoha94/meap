@@ -25,5 +25,5 @@ SSRF 対策付き URL フェッチャー `SafeUrlFetcher` の単体テスト。h
 
 ```bash
 cd server
-./vendor/bin/sail test tests/Unit/Helpers/SafeUrlFetcherTest.php --stop-on-failure
+./vendor/bin/sail test tests/Cases/Helpers/SafeUrlFetcherTest.php --stop-on-failure
 ```

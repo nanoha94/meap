@@ -24,5 +24,5 @@ Google Cloud Vision API を用いてレシピ画像から OCR テキストを抽
 
 ```bash
 cd server
-./vendor/bin/sail test tests/Unit/Services/Ai/GoogleVisionRecipeOcrTest.php --stop-on-failure
+./vendor/bin/sail test tests/Cases/Services/GoogleVisionRecipeOcrTest.php --stop-on-failure
 ```

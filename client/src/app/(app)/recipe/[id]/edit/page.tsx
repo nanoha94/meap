@@ -1,6 +1,6 @@
 import React from 'react';
 import { Suspense } from 'react';
-import RecipeEditPage from '@/pages/recipe/edit/RecipeEditPage';
+import RecipeEditPage from '@/views/recipe/edit/RecipeEditPage';
 
 import { Loading } from '@/components';
 import { fetchData } from '@/lib/apiClient';
