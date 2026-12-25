@@ -12,8 +12,8 @@ interface PlanPageWithDataProps {
 }
 
 const PlanPageWithData = async ({ searchParams }: PlanPageWithDataProps) => {
-    const resolvedParams = await Promise.resolve(searchParams);
-    const { date, year, month } = getDateFromSearchParams(resolvedParams);
+    const awaitedSearchParams = await Promise.resolve(searchParams);
+    const { date, year, month } = getDateFromSearchParams(awaitedSearchParams);
     const dateFrom = dayjs(date).startOf('month').format('YYYY-MM-DD');
     const dateTo = dayjs(date).endOf('month').format('YYYY-MM-DD');
     const { data: mealPlans, errorMessage } =

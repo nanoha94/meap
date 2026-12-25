@@ -7,9 +7,7 @@
       "Bash(npx tsc --noEmit)",
       "PowerShell(npx tsc --noEmit)",
       "Bash(npm run build)",
-      "PowerShell(npm run build)",
-      "Bash(node .claude/scripts/sail-test.mjs *)",
-      "PowerShell(node .claude/scripts/sail-test.mjs *)"
+      "PowerShell(npm run build)"
     ],
     "deny": [
       "Read(**/.env)",

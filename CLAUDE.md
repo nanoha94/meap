@@ -74,6 +74,7 @@ wsl -d Ubuntu -- bash -c 'cd "/mnt/c/<リポジトリ>/server" && ./vendor/bin/s
 
 ## 注意事項
 
+- 本番環境に変更を加える操作は、実行する前に、対象と内容を伝えてユーザーの確認を取る。対象は `main` への push とマージ、Railway / Vercel の操作、本番 DB、Square Production、DNS、環境変数で、ダッシュボードやブラウザからの操作も含む。一度の確認は、その操作にだけ有効
 - 本番で `migrate:fresh` / `migrate:refresh` / `migrate:reset` を実行しない。手順は `docs/Railway_本番マイグレーション手順.md`
 - Railway の Start Command は設定しない（`docker-entrypoint.sh` が実行されなくなる）
 - `NEXT_PUBLIC_*` はビルド時に埋め込まれる。値を変えたら再デプロイが必要

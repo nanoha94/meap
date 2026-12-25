@@ -18,7 +18,7 @@ export class ApiClientError extends Error {
 }
 
 /** SSR から API へ接続するとき、localhost が IPv6 経由になり遅延しやすいため 127.0.0.1 に寄せる */
-function resolveServerSideApiBaseUrl(baseUrl: string): string {
+function normalizeServerSideApiBaseUrl(baseUrl: string): string {
     try {
         const url = new URL(baseUrl);
         if (url.hostname === 'localhost') {
@@ -55,7 +55,7 @@ export async function apiClient<T>(
     path: string,
     options: ApiClientOptions = {},
 ): Promise<T> {
-    const baseUrl = resolveServerSideApiBaseUrl(
+    const baseUrl = normalizeServerSideApiBaseUrl(
         process.env.NEXT_PUBLIC_BACKEND_URL || 'https://localhost:8000',
     );
     const frontendUrl =

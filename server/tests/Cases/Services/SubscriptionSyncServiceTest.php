@@ -83,18 +83,18 @@ test('4-10-3: 【請求周期終了日】 日付が両方欠落なら null を�
         ->and(SubscriptionSyncService::periodEnd('', ''))->toBeNull();
 });
 
-// ===== resolveEndsAt() メソッドのテストケース =====
+// ===== buildEndsAt() メソッドのテストケース =====
 
 test('4-10-4: 【契約終了日】 active かつ canceled_date なしなら null', function () {
     $periodEnd = subscriptionHelperExpectedCarbon('2026-05-01');
 
-    expect(SubscriptionSyncService::resolveEndsAt('active', null, $periodEnd))->toBeNull();
+    expect(SubscriptionSyncService::buildEndsAt('active', null, $periodEnd))->toBeNull();
 });
 
 test('4-10-5: 【契約終了日】 canceled なら periodEnd を返す', function () {
     $periodEnd = subscriptionHelperExpectedCarbon('2026-05-01');
 
-    $result = SubscriptionSyncService::resolveEndsAt('canceled', null, $periodEnd);
+    $result = SubscriptionSyncService::buildEndsAt('canceled', null, $periodEnd);
 
     expect($result?->eq($periodEnd))->toBeTrue();
 });
@@ -102,7 +102,7 @@ test('4-10-5: 【契約終了日】 canceled なら periodEnd を返す', functi
 test('4-10-6: 【契約終了日】 canceled_date ありなら periodEnd を返す', function () {
     $periodEnd = subscriptionHelperExpectedCarbon('2026-05-01');
 
-    $result = SubscriptionSyncService::resolveEndsAt('active', '2026-05-01', $periodEnd);
+    $result = SubscriptionSyncService::buildEndsAt('active', '2026-05-01', $periodEnd);
 
     expect($result?->eq($periodEnd))->toBeTrue();
 });

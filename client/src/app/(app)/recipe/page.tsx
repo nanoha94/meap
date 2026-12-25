@@ -94,7 +94,7 @@ const RecipePageWithData = async ({
 };
 
 const Page = async ({ searchParams }: Props) => {
-    const resolved = await Promise.resolve(searchParams);
+    const awaitedSearchParams = await Promise.resolve(searchParams);
     const {
         sort,
         order,
@@ -104,7 +104,7 @@ const Page = async ({ searchParams }: Props) => {
         last_planned_date_from,
         last_planned_date_to,
         page,
-    } = resolved;
+    } = awaitedSearchParams;
 
     const filterOptions: RecipeFilterFormData = {
         recipeName: recipe_name ?? '',

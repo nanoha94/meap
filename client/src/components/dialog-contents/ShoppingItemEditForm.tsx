@@ -60,11 +60,11 @@ const ShoppingItemEditForm: React.FC<Props> = ({
         if (watchName.length <= 0) return true;
         if (editMode === EDIT_MODE.UPDATE && editingItem) {
             const isSameName = watchName === (editingItem.name || '');
-            const resolvedCategoryId =
+            const initialCategoryId =
                 editingItem.categoryId ||
                 defaultCategoryId ||
                 categories.find(v => v.isDefault)?.id;
-            const isSameCategory = watchCategoryId === resolvedCategoryId;
+            const isSameCategory = watchCategoryId === initialCategoryId;
             return isSameName && isSameCategory;
         }
         return false;

@@ -204,7 +204,7 @@ test('3-7-1: 【一覧取得】 正常な料理一覧取得', function () {
 ```
 
 - 多くの Api / Auth / Services は **ファイルスコープ**（`namespace` なし）
-- Traits の一部は `namespace Tests\Cases\Traits;` — **既存ファイルに合わせる**
+- Traits と Auth の一部は `namespace Tests\Cases\{Category};` を持つ — **既存ファイルに合わせる**
 
 ### Service の追加パターン
 

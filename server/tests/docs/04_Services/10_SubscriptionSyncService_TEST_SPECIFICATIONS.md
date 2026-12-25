@@ -20,9 +20,9 @@
 | 4-10-1 | 【請求周期終了日】 charged_through_date を Carbon に変換する | 正常系 | `charged_through_date='2026-03-20'`、`canceled_date=null` | 該当日の Carbon（日末・秒切り捨て） | `SubscriptionSyncService::periodEnd()` |
 | 4-10-2 | 【請求周期終了日】 charged_through_date 欠落時 canceled_date にフォールバックする | 正常系 | `charged_through_date=null`、`canceled_date='2026-04-01'` | canceled_date 由来の日末 Carbon | `SubscriptionSyncService::periodEnd()` |
 | 4-10-3 | 【請求周期終了日】 日付が両方欠落なら null を返す | 異常系 | 両方 null または空文字 | null | `SubscriptionSyncService::periodEnd()` |
-| 4-10-4 | 【契約終了日】 active かつ canceled_date なしなら null | 正常系 | `status=active`、`canceled_date=null`、periodEnd あり | null | `SubscriptionSyncService::resolveEndsAt()` |
-| 4-10-5 | 【契約終了日】 canceled なら periodEnd を返す | 正常系 | `status=canceled`、periodEnd あり | periodEnd | `SubscriptionSyncService::resolveEndsAt()` |
-| 4-10-6 | 【契約終了日】 canceled_date ありなら periodEnd を返す | 正常系 | `status=active`、`canceled_date` あり、periodEnd あり | periodEnd | `SubscriptionSyncService::resolveEndsAt()` |
+| 4-10-4 | 【契約終了日】 active かつ canceled_date なしなら null | 正常系 | `status=active`、`canceled_date=null`、periodEnd あり | null | `SubscriptionSyncService::buildEndsAt()` |
+| 4-10-5 | 【契約終了日】 canceled なら periodEnd を返す | 正常系 | `status=canceled`、periodEnd あり | periodEnd | `SubscriptionSyncService::buildEndsAt()` |
+| 4-10-6 | 【契約終了日】 canceled_date ありなら periodEnd を返す | 正常系 | `status=active`、`canceled_date` あり、periodEnd あり | periodEnd | `SubscriptionSyncService::buildEndsAt()` |
 | 4-10-7 | 【Square 正規化】 Subscription の各フィールドを配列に変換する | 正常系 | 全フィールドを持つ `SquareSubscription` | id / customer_id / plan_variation_id / status / start_date / charged_through_date / canceled_date の配列 | `SubscriptionSyncService::normalizeFromSquare()` |
 | 4-10-8 | 【Square 正規化】 id が空文字なら null にする | 異常系 | `id=''` の `SquareSubscription` | 配列の `id` が null | `SubscriptionSyncService::normalizeFromSquare()` |
 | 4-10-9 | 【サブスク upsert】 正規化配列から subscriptions を新規作成する | 正常系 | Group、`status=ACTIVE`、charged_through_date / start_date 付き配列 | true を返し、`subscriptions` に active、ends_at=null、current_period_end は日末、current_period_start は日始 | `SubscriptionSyncService::upsertSubscriptionRecord()` |

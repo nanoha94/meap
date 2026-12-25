@@ -161,11 +161,11 @@ class SafeUrlFetcher
         // dns_get_record が使えない・失敗した環境向けに IPv4 のみフォールバック
         if ($ips === []) {
             // ホスト名に対応するIPv4アドレスを取得
-            $resolved = gethostbyname($normalizedHost);
+            $ipv4 = gethostbyname($normalizedHost);
 
             // IP に変換できた場合のみ採用
-            if ($resolved !== $normalizedHost && filter_var($resolved, FILTER_VALIDATE_IP)) {
-                $ips[] = $resolved;
+            if ($ipv4 !== $normalizedHost && filter_var($ipv4, FILTER_VALIDATE_IP)) {
+                $ips[] = $ipv4;
             }
         }
 

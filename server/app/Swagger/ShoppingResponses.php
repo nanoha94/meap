@@ -126,4 +126,4 @@ namespace App\Swagger;
  * 
  */
 
-class ShoppingResponse {}
+class ShoppingResponses {}

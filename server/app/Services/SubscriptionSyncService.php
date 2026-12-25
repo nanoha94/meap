@@ -98,7 +98,7 @@ class SubscriptionSyncService
      * ends_at（契約終了日）を決定する。
      * 解約予定・解約済みとみなすときだけ請求周期終了日（$periodEnd）を返し、それ以外は null。
      */
-    public static function resolveEndsAt(string $status, mixed $canceledDate, ?Carbon $periodEnd): ?Carbon
+    public static function buildEndsAt(string $status, mixed $canceledDate, ?Carbon $periodEnd): ?Carbon
     {
         if ($status !== 'canceled' && ($canceledDate === null || $canceledDate === '')) {
             return null;
@@ -170,7 +170,7 @@ class SubscriptionSyncService
             $subscription['charged_through_date'] ?? null,
             $subscription['canceled_date'] ?? null,
         );
-        $endsAt = self::resolveEndsAt(
+        $endsAt = self::buildEndsAt(
             $status,
             $subscription['canceled_date'] ?? null,
             $periodEnd,

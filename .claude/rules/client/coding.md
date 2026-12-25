@@ -66,3 +66,8 @@ const ListItem = ({ children }: ListItemProps) => <li>{children}</li>;
 | `pathnameRequiresSessionInAuthLayout()` | `isSessionRequiredPathInAuthLayout()` |
 
 新規追加・リネーム時に適用する。`hasAuthCookie` など既存の名前は、そのためだけに変更しない。
+
+## 命名: `resolve` を使わない
+
+`resolve` は意味が広すぎるため、何をしているかが伝わる名前にする（例: `getRecipeSortOption`、`normalizeServerSideApiBaseUrl`、`initialCategoryId`）。
+`Promise.resolve`、`new Promise` の引数、`resolveConfig` など、言語やライブラリ由来の名前はそのまま使う。

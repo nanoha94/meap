@@ -28,4 +28,4 @@ namespace App\Swagger;
  * )
  */
 
-class IngredientResponse {}
+class IngredientResponses {}

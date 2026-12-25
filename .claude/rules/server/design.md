@@ -26,7 +26,7 @@ paths:
 
 ## FormRequest（`Http/Requests/`）
 
-- API は `BaseApiRequest`、認証は `BaseAuthRequest` を継承する
+- API は `BaseApiRequest`、認証は `BaseAuthRequest` を継承する。`BaseApiRequest` は Group への所属を必須にするため、所属を前提にしない API（`UserUpdateRequest`、`ImageUserUploadRequest`）は `BaseRequest` を直接継承する
 - `rules()` / `messages()` / `getOperationKey()` をそろえる
 - 件数や文字数の上限は `App\Support\ValidationLimits` の定数を使う。数値を直書きしない
 - ID の存在確認は `Rule::exists(...)->where('group_id', $groupId)` で自分の Group に絞る

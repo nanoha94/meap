@@ -22,7 +22,7 @@ import { IRecipe } from '@/types';
 import { formatDisplayDate } from '@/utils';
 import Pagination from '@/components/Pagination';
 
-function resolveRecipeSortOption(
+function getRecipeSortOption(
     sortOptionId: string | undefined,
 ): (typeof sortOptions)[number] {
     return sortOptions.find(o => o.id === sortOptionId) ?? sortOptions[0];
@@ -79,7 +79,7 @@ const RecipeListPage = ({
 
     // 並び替えオプションを取得
     const currentSortOption = React.useMemo(
-        () => resolveRecipeSortOption(sortOptionId),
+        () => getRecipeSortOption(sortOptionId),
         [sortOptionId],
     );
 
@@ -119,7 +119,7 @@ const RecipeListPage = ({
     const handleChangeSortOptions = React.useCallback(
         (e: React.ChangeEvent<HTMLSelectElement>) => {
             navigateToRecipeList(
-                resolveRecipeSortOption(e.target.value),
+                getRecipeSortOption(e.target.value),
                 currentFilterOptions,
                 1,
             );
@@ -151,7 +151,7 @@ const RecipeListPage = ({
      * URL（Props）に合わせてナビ用キャッシュのみ更新する（表示は Props / URL が Source of Truth）
      */
     React.useEffect(() => {
-        setListSortOptions(resolveRecipeSortOption(sortOptionId).id);
+        setListSortOptions(getRecipeSortOption(sortOptionId).id);
         if (filterOptions) {
             setListFilterOptions(filterOptions);
         }
