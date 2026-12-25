@@ -19,8 +19,7 @@ interface RootLayoutProps {
 const RootLayout = ({ children }: RootLayoutProps) => {
     return (
         <html lang="ja" className={NOTO_SANS_JP.variable}>
-            <body
-                className={`${NOTO_SANS_JP.className} text-base text-black`}>
+            <body className={`${NOTO_SANS_JP.className} text-base text-black`}>
                 {children}
                 <Snackbars />
                 <Dialog />

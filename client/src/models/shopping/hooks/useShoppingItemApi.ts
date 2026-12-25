@@ -1,4 +1,4 @@
-"use client";
+'use client';
 import React from 'react';
 
 import { useApiErrorHandler, useSnackbars } from '@/hooks';
@@ -17,8 +17,12 @@ const SKIP_NEXT_BULK_SNACKBAR_CLEAR_MS = 15000;
 
 export const useShoppingItemApi = () => {
     // store
-    const incrementLoadingCount = useGlobalStore(state => state.incrementLoadingCount);
-    const decrementLoadingCount = useGlobalStore(state => state.decrementLoadingCount);
+    const incrementLoadingCount = useGlobalStore(
+        state => state.incrementLoadingCount,
+    );
+    const decrementLoadingCount = useGlobalStore(
+        state => state.decrementLoadingCount,
+    );
     const storeItems = useShoppingStore(state => state.items);
     const setStoreItems = useShoppingStore(state => state.setItems);
     const serverItems = useShoppingStore(state => state.serverItems);
@@ -97,20 +101,23 @@ export const useShoppingItemApi = () => {
                 isStoreRequestRef.current = true;
                 incrementLoadingCount();
 
-                const { data: responseData } = await axios.post<IPostShoppingItemResponse>(
-                    `/shopping-items/bulk`,
-                    { data: items },
-                );
+                const { data: responseData } =
+                    await axios.post<IPostShoppingItemResponse>(
+                        `/shopping-items/bulk`,
+                        { data: items },
+                    );
                 if (responseData.success) {
                     await fetchShoppingItems();
                     addSnackbar(
                         'success',
-                        responseData.message || 'リクエストが正常に完了しました',
+                        responseData.message ||
+                            'リクエストが正常に完了しました',
                     );
                 } else {
                     addSnackbar(
                         'error',
-                        responseData.message || '買い物アイテムの登録に失敗しました',
+                        responseData.message ||
+                            '買い物アイテムの登録に失敗しました',
                     );
                 }
             } catch (error) {
@@ -149,26 +156,29 @@ export const useShoppingItemApi = () => {
                 isUpdateBulkRequestRef.current = true;
                 if (!silent) incrementLoadingCount();
 
-                const { data: responseData } = await axios.put<IBaseApiResponse>(
-                    `/shopping-items/bulk`,
-                    { data: items.filter(v => v.name && v.name.length > 0) },
-                );
+                const { data: responseData } =
+                    await axios.put<IBaseApiResponse>(`/shopping-items/bulk`, {
+                        data: items.filter(v => v.name && v.name.length > 0),
+                    });
                 if (responseData.success) {
                     await fetchShoppingItems(silent);
                     // await 後はクロージャより getState() で最新のフラグを参照する
-                    const { isSkipNextBulkSnackbar } = useShoppingStore.getState();
+                    const { isSkipNextBulkSnackbar } =
+                        useShoppingStore.getState();
                     if (isSkipNextBulkSnackbar) {
                         clearIsSkipNextBulkSnackbar();
                     } else if (!silent) {
                         addSnackbar(
                             'success',
-                            responseData.message || 'リクエストが正常に完了しました',
+                            responseData.message ||
+                                'リクエストが正常に完了しました',
                         );
                     }
                 } else if (!silent) {
                     addSnackbar(
                         'error',
-                        responseData.message || '買い物アイテムの更新に失敗しました',
+                        responseData.message ||
+                            '買い物アイテムの更新に失敗しました',
                     );
                 }
             } catch (error) {
@@ -197,57 +207,63 @@ export const useShoppingItemApi = () => {
      * @param id 削除するアイテムのID
      * @returns 削除結果
      */
-    const deleteShoppingItems = React.useCallback(async (ids: string[]) => {
-        // 重複リクエスト防止
-        if (isDeleteBulkRequestRef.current) {
-            return;
-        }
-
-        try {
-            isDeleteBulkRequestRef.current = true;
-            incrementLoadingCount();
-
-            const { data: responseData } = await axios.delete<IBaseApiResponse>(
-                '/shopping-items/bulk',
-                { data: { ids } },
-            );
-            if (responseData.success) {
-                setIsSkipNextBulkSnackbar(true);
-                if (skipNextBulkSnackbarTimeoutRef.current !== undefined) {
-                    clearTimeout(skipNextBulkSnackbarTimeoutRef.current);
-                }
-                skipNextBulkSnackbarTimeoutRef.current = setTimeout(() => {
-                    setIsSkipNextBulkSnackbar(false);
-                    skipNextBulkSnackbarTimeoutRef.current = undefined;
-                }, SKIP_NEXT_BULK_SNACKBAR_CLEAR_MS);
-
-                await fetchShoppingItems();
-                addSnackbar(
-                    'success',
-                    responseData.message || 'リクエストが正常に完了しました',
-                );
-            } else {
-                addSnackbar(
-                    'error',
-                    responseData.message || '買い物アイテムの削除に失敗しました',
-                );
+    const deleteShoppingItems = React.useCallback(
+        async (ids: string[]) => {
+            // 重複リクエスト防止
+            if (isDeleteBulkRequestRef.current) {
+                return;
             }
-        } catch (error) {
-            handleApiError(error);
-            // エラーが発生した場合は再取得して状態を復元
-            await fetchShoppingItems();
-        } finally {
-            isDeleteBulkRequestRef.current = false;
-            decrementLoadingCount();
-        }
-    }, [
-        incrementLoadingCount,
-        decrementLoadingCount,
-        fetchShoppingItems,
-        addSnackbar,
-        handleApiError,
-        setIsSkipNextBulkSnackbar,
-    ]);
+
+            try {
+                isDeleteBulkRequestRef.current = true;
+                incrementLoadingCount();
+
+                const { data: responseData } =
+                    await axios.delete<IBaseApiResponse>(
+                        '/shopping-items/bulk',
+                        { data: { ids } },
+                    );
+                if (responseData.success) {
+                    setIsSkipNextBulkSnackbar(true);
+                    if (skipNextBulkSnackbarTimeoutRef.current !== undefined) {
+                        clearTimeout(skipNextBulkSnackbarTimeoutRef.current);
+                    }
+                    skipNextBulkSnackbarTimeoutRef.current = setTimeout(() => {
+                        setIsSkipNextBulkSnackbar(false);
+                        skipNextBulkSnackbarTimeoutRef.current = undefined;
+                    }, SKIP_NEXT_BULK_SNACKBAR_CLEAR_MS);
+
+                    await fetchShoppingItems();
+                    addSnackbar(
+                        'success',
+                        responseData.message ||
+                            'リクエストが正常に完了しました',
+                    );
+                } else {
+                    addSnackbar(
+                        'error',
+                        responseData.message ||
+                            '買い物アイテムの削除に失敗しました',
+                    );
+                }
+            } catch (error) {
+                handleApiError(error);
+                // エラーが発生した場合は再取得して状態を復元
+                await fetchShoppingItems();
+            } finally {
+                isDeleteBulkRequestRef.current = false;
+                decrementLoadingCount();
+            }
+        },
+        [
+            incrementLoadingCount,
+            decrementLoadingCount,
+            fetchShoppingItems,
+            addSnackbar,
+            handleApiError,
+            setIsSkipNextBulkSnackbar,
+        ],
+    );
 
     return {
         storeData: { items: storeItems },

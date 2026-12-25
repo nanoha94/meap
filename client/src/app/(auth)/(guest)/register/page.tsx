@@ -4,7 +4,12 @@ import React from 'react';
 import Link from 'next/link';
 import { SubmitHandler, useForm } from 'react-hook-form';
 
-import { AuthHeading, Button, ButtonLink, VerticalRowField } from '@/components';
+import {
+    AuthHeading,
+    Button,
+    ButtonLink,
+    VerticalRowField,
+} from '@/components';
 import {
     BUTTON_TYPE,
     BUTTON_VARIANT,
@@ -77,13 +82,15 @@ const Page = () => {
                 <p className="text-center">
                     <Link
                         href={LINK_TO.TERMS}
-                        className="text-primary-main underline transition-opacity hover:text-opacity-70">
+                        className="text-primary-main underline transition-opacity hover:text-opacity-70"
+                    >
                         利用規約
                     </Link>
                     と
                     <Link
                         href={LINK_TO.PRIVACY}
-                        className="text-primary-main underline transition-opacity hover:text-opacity-70">
+                        className="text-primary-main underline transition-opacity hover:text-opacity-70"
+                    >
                         プライバシーポリシー
                     </Link>
                     に同意の上、ご登録ください
@@ -91,7 +98,8 @@ const Page = () => {
                 <form
                     noValidate
                     onSubmit={handleSubmit(onSubmit)}
-                    className="flex flex-col gap-y-10">
+                    className="flex flex-col gap-y-10"
+                >
                     <div className="flex flex-col gap-y-4">
                         {/* ユーザ名 */}
                         <VerticalRowField
@@ -101,14 +109,15 @@ const Page = () => {
                             errorMessage={
                                 isErrorVisible.name
                                     ? ([
-                                        errors.name?.message,
-                                        ...(apiErrors?.name || []),
-                                    ].filter(Boolean) as string[])
+                                          errors.name?.message,
+                                          ...(apiErrors?.name || []),
+                                      ].filter(Boolean) as string[])
                                     : []
                             }
                             rules={{
                                 required: '必須項目です',
-                            }}>
+                            }}
+                        >
                             {({ value, onChange, id }) => (
                                 <input
                                     id={id}
@@ -135,9 +144,9 @@ const Page = () => {
                             errorMessage={
                                 isErrorVisible.email
                                     ? ([
-                                        errors.email?.message,
-                                        ...(apiErrors?.email || []),
-                                    ].filter(Boolean) as string[])
+                                          errors.email?.message,
+                                          ...(apiErrors?.email || []),
+                                      ].filter(Boolean) as string[])
                                     : []
                             }
                             rules={{
@@ -147,7 +156,8 @@ const Page = () => {
                                     message:
                                         'メールアドレスの形式で入力してください',
                                 },
-                            }}>
+                            }}
+                        >
                             {({ value, onChange, id }) => (
                                 <input
                                     id={id}
@@ -174,12 +184,13 @@ const Page = () => {
                             errorMessage={
                                 isErrorVisible.password
                                     ? ([
-                                        errors.password?.message,
-                                        ...(apiErrors?.password || []),
-                                    ].filter(Boolean) as string[])
+                                          errors.password?.message,
+                                          ...(apiErrors?.password || []),
+                                      ].filter(Boolean) as string[])
                                     : []
                             }
-                            rules={{ required: '必須項目です' }}>
+                            rules={{ required: '必須項目です' }}
+                        >
                             {({ value, onChange, id }) => (
                                 <input
                                     id={id}
@@ -207,13 +218,14 @@ const Page = () => {
                             errorMessage={
                                 isErrorVisible.passwordConfirmation
                                     ? ([
-                                        errors.passwordConfirmation?.message,
-                                        ...(apiErrors?.passwordConfirmation ||
-                                            []),
-                                    ].filter(Boolean) as string[])
+                                          errors.passwordConfirmation?.message,
+                                          ...(apiErrors?.passwordConfirmation ||
+                                              []),
+                                      ].filter(Boolean) as string[])
                                     : []
                             }
-                            rules={{ required: '必須項目です' }}>
+                            rules={{ required: '必須項目です' }}
+                        >
                             {({ value, onChange, id }) => (
                                 <input
                                     id={id}
@@ -243,14 +255,16 @@ const Page = () => {
                                 password: true,
                                 passwordConfirmation: true,
                             })
-                        }>
+                        }
+                    >
                         アカウント登録
                     </Button>
                 </form>
                 <div className="flex flex-col items-center gap-y-4">
                     <Link
                         href={LINK_TO.LOGIN}
-                        className="font-bold text-primary-main underline transition-opacity hover:text-opacity-70">
+                        className="font-bold text-primary-main underline transition-opacity hover:text-opacity-70"
+                    >
                         ログインはこちら
                     </Link>
                 </div>

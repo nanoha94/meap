@@ -1,18 +1,21 @@
-"use client";
+'use client';
 
-import React from "react";
+import React from 'react';
 
-import { Button, VerticalRowField } from "@/components";
-import { StyledSelect } from "@/components/form-fields";
-import { BUTTON_TYPE, BUTTON_VARIANT, COLOR_VARIANT } from "@/constants";
-import { useDialog } from "@/hooks";
-import { useMealStore } from "@/models/meal";
-import { useShoppingStore, useShoppingItemBulkCreateForm } from "@/models/shopping";
-import DayMealPlanSection from "./DayMealPlanSection";
-import MealPlanSearchForm from "./MealPlanSearchForm";
-import { Control } from "react-hook-form";
-import { IShoppingCategory } from "@/types";
-import { ShoppingItemBulkCreateFormData } from "@/models/shopping/types";
+import { Button, VerticalRowField } from '@/components';
+import { StyledSelect } from '@/components/form-fields';
+import { BUTTON_TYPE, BUTTON_VARIANT, COLOR_VARIANT } from '@/constants';
+import { useDialog } from '@/hooks';
+import { useMealStore } from '@/models/meal';
+import {
+    useShoppingStore,
+    useShoppingItemBulkCreateForm,
+} from '@/models/shopping';
+import DayMealPlanSection from './DayMealPlanSection';
+import MealPlanSearchForm from './MealPlanSearchForm';
+import { Control } from 'react-hook-form';
+import { IShoppingCategory } from '@/types';
+import { ShoppingItemBulkCreateFormData } from '@/models/shopping/types';
 
 const ShoppingItemBulkCreateForm = () => {
     // store
@@ -41,27 +44,46 @@ const ShoppingItemBulkCreateForm = () => {
     React.useEffect(() => {
         updateCurrentDialogConfig({
             isCheckBeforeClose: !isDisabledSendButton,
-            footer: <FormFooter control={control} categories={categories} isDisabledSendButton={isDisabledSendButton} closeDialog={closeDialog} />,
+            footer: (
+                <FormFooter
+                    control={control}
+                    categories={categories}
+                    isDisabledSendButton={isDisabledSendButton}
+                    closeDialog={closeDialog}
+                />
+            ),
         });
-    }, [isDisabledSendButton, updateCurrentDialogConfig, control, categories, closeDialog]);
-
+    }, [
+        isDisabledSendButton,
+        updateCurrentDialogConfig,
+        control,
+        categories,
+        closeDialog,
+    ]);
 
     return (
-        <form id="shopping-item-bulk-create-form" className="flex flex-col" onSubmit={onSubmit}>
+        <form
+            id="shopping-item-bulk-create-form"
+            className="flex flex-col"
+            onSubmit={onSubmit}
+        >
             <div className="p-5 flex-1">
                 <div className="pb-5 border-b border-gray-border">
                     {/* 献立プランの検索フォーム */}
-                    <MealPlanSearchForm search={searchMealPlans} updateDateList={updateDateList} />
+                    <MealPlanSearchForm
+                        search={searchMealPlans}
+                        updateDateList={updateDateList}
+                    />
                 </div>
             </div>
             <div className="mb-5 flex flex-col gap-y-8">
-                {dateList.map((date) => {
-                    const dateKey = date.format("YYYY-MM-DD");
+                {dateList.map(date => {
+                    const dateKey = date.format('YYYY-MM-DD');
                     return (
                         <DayMealPlanSection
                             key={dateKey}
                             date={date}
-                            mealPlan={mealPlans.find((p) => p.date === dateKey)}
+                            mealPlan={mealPlans.find(p => p.date === dateKey)}
                             mealCategories={mealCategories}
                             isChecked={isChecked}
                             handleChange={handleChange}
@@ -72,7 +94,6 @@ const ShoppingItemBulkCreateForm = () => {
                 })}
             </div>
         </form>
-
     );
 };
 
@@ -85,40 +106,53 @@ interface FormFooterProps {
     closeDialog: () => void;
 }
 
-const FormFooter = ({ control, categories, isDisabledSendButton, closeDialog }: FormFooterProps) => {
-    return <div className="p-3 w-full flex flex-wrap gap-4 items-end bg-white rounded-b-xl" style={{ boxShadow: '0px -5px 8px 0 rgba(0, 0, 0, 10%)' }}>
-        <div className=" w-full h-fit flex flex-col sm:flex-row gap-6 sm:items-end justify-between">
-            <div className="sm:max-w-[260px] min-w-0 flex-1">
-                <VerticalRowField
-                    control={control}
-                    name="categoryId"
-                    label="カテゴリーを選択して追加">
-                    {({ value, onChange }) => (
-                        <StyledSelect
-                            value={value as string}
-                            name="categoryId"
-                            options={categories}
-                            isShowPlaceholder={false}
-                            onChange={onChange}
-                        />
-                    )}
-                </VerticalRowField>
-            </div>
-            <div className="mx-auto sm:mr-0 sm:max-w-[320px] w-full flex gap-x-6">
-                <Button
-                    type={BUTTON_TYPE.BUTTON}
-                    colorVariant={COLOR_VARIANT.GRAY}
-                    variant={BUTTON_VARIANT.OUTLINED}
-                    onClick={() => closeDialog()}>
-                    戻る
-                </Button>
-                <Button
-                    type={BUTTON_TYPE.SUBMIT}
-                    disabled={isDisabledSendButton}
-                    form="shopping-item-bulk-create-form">
-                    追加
-                </Button>
+const FormFooter = ({
+    control,
+    categories,
+    isDisabledSendButton,
+    closeDialog,
+}: FormFooterProps) => {
+    return (
+        <div
+            className="p-3 w-full flex flex-wrap gap-4 items-end bg-white rounded-b-xl"
+            style={{ boxShadow: '0px -5px 8px 0 rgba(0, 0, 0, 10%)' }}
+        >
+            <div className=" w-full h-fit flex flex-col sm:flex-row gap-6 sm:items-end justify-between">
+                <div className="sm:max-w-[260px] min-w-0 flex-1">
+                    <VerticalRowField
+                        control={control}
+                        name="categoryId"
+                        label="カテゴリーを選択して追加"
+                    >
+                        {({ value, onChange }) => (
+                            <StyledSelect
+                                value={value as string}
+                                name="categoryId"
+                                options={categories}
+                                isShowPlaceholder={false}
+                                onChange={onChange}
+                            />
+                        )}
+                    </VerticalRowField>
+                </div>
+                <div className="mx-auto sm:mr-0 sm:max-w-[320px] w-full flex gap-x-6">
+                    <Button
+                        type={BUTTON_TYPE.BUTTON}
+                        colorVariant={COLOR_VARIANT.GRAY}
+                        variant={BUTTON_VARIANT.OUTLINED}
+                        onClick={() => closeDialog()}
+                    >
+                        戻る
+                    </Button>
+                    <Button
+                        type={BUTTON_TYPE.SUBMIT}
+                        disabled={isDisabledSendButton}
+                        form="shopping-item-bulk-create-form"
+                    >
+                        追加
+                    </Button>
+                </div>
             </div>
         </div>
-    </div>;
+    );
 };

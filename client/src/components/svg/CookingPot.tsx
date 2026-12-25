@@ -20,7 +20,8 @@ const CookingPot = ({
             viewBox="0 0 37 36"
             fill="none"
             className={className}
-            xmlns="http://www.w3.org/2000/svg">
+            xmlns="http://www.w3.org/2000/svg"
+        >
             <path
                 d="M30.25 18V30C30.25 30.7956 29.9339 31.5587 29.3713 32.1213C28.8087 32.6839 28.0456 33 27.25 33H9.25C8.45435 33 7.69129 32.6839 7.12868 32.1213C6.56607 31.5587 6.25 30.7956 6.25 30V18"
                 fill={fillColor}

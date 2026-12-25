@@ -6,7 +6,10 @@ import { Loading } from '@/components';
 import { fetchData } from '@/lib/apiClient';
 import { RECIPES_PER_PAGE, sortOptions } from '@/models/recipe';
 import { RecipeFilterFormData } from '@/models/recipe/types';
-import { getApiQueryString, getBrowserQueryString } from '@/models/recipe/utils';
+import {
+    getApiQueryString,
+    getBrowserQueryString,
+} from '@/models/recipe/utils';
 import RecipeListPage from '@/views/recipe/list/RecipeListPage';
 import { IGetRecipeIndexResponse } from '@/types';
 
@@ -49,23 +52,26 @@ const RecipePageWithData = async ({
     const path = `/recipes?${getApiQueryString(
         {
             sort: sort ?? defaultSort.sort,
-            order: order ?? defaultSort.order
+            order: order ?? defaultSort.order,
         },
         {
             recipeName: recipeName?.trim(),
             ingredientName: ingredientName?.trim(),
             categoryIds: categoryIds?.split(',').map(id => id.trim()),
             lastPlannedDateFrom: lastPlannedDateFrom?.trim(),
-            lastPlannedDateTo: lastPlannedDateTo?.trim()
-        }, page ?? 1)}`;
+            lastPlannedDateTo: lastPlannedDateTo?.trim(),
+        },
+        page ?? 1,
+    )}`;
 
-    const { data: recipes, errorMessage } = await fetchData<IGetRecipeIndexResponse>(path);
+    const { data: recipes, errorMessage } =
+        await fetchData<IGetRecipeIndexResponse>(path);
 
-    const sortOptionId = sort && order
-        ? sortOptions.find(
-            o => o.sort === sort && o.order === order,
-        )?.id ?? defaultSort.id
-        : defaultSort.id;
+    const sortOptionId =
+        sort && order
+            ? (sortOptions.find(o => o.sort === sort && o.order === order)
+                  ?.id ?? defaultSort.id)
+            : defaultSort.id;
 
     const filterOptions: RecipeFilterFormData = {
         recipeName: recipeName ?? '',
@@ -89,7 +95,16 @@ const RecipePageWithData = async ({
 
 const Page = async ({ searchParams }: Props) => {
     const resolved = await Promise.resolve(searchParams);
-    const { sort, order, recipe_name, ingredient_name, category_ids, last_planned_date_from, last_planned_date_to, page } = resolved;
+    const {
+        sort,
+        order,
+        recipe_name,
+        ingredient_name,
+        category_ids,
+        last_planned_date_from,
+        last_planned_date_to,
+        page,
+    } = resolved;
 
     const filterOptions: RecipeFilterFormData = {
         recipeName: recipe_name ?? '',
@@ -105,10 +120,14 @@ const Page = async ({ searchParams }: Props) => {
     };
 
     if (!sort || !order || !page) {
-        redirect(`/recipe?${getBrowserQueryString(sortOptions, filterOptions, page ?? 1)}`);
+        redirect(
+            `/recipe?${getBrowserQueryString(sortOptions, filterOptions, page ?? 1)}`,
+        );
     }
     if (page < 1) {
-        redirect(`/recipe?${getBrowserQueryString(sortOptions, filterOptions, 1)}`);
+        redirect(
+            `/recipe?${getBrowserQueryString(sortOptions, filterOptions, 1)}`,
+        );
     }
 
     return (

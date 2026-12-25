@@ -17,7 +17,13 @@ import {
     VerticalRowField,
 } from '@/components';
 import { BUTTON_TYPE, COLOR_VARIANT, LINK_TO, colors } from '@/constants';
-import { useAlertDialog, useDialog, useNavigationGuard, useSnackbars, useTextCopy } from '@/hooks';
+import {
+    useAlertDialog,
+    useDialog,
+    useNavigationGuard,
+    useSnackbars,
+    useTextCopy,
+} from '@/hooks';
 import {
     CategoryEditFields,
     IngredientEditFields,
@@ -31,7 +37,6 @@ import { useAiUsageStore } from '@/stores';
 import { ActionButton, IRecipe } from '@/types';
 import { isAiLimitReached as isAiLimitReachedUtil } from '@/utils';
 
-
 interface Props {
     fetchedRecipe?: IRecipe;
     errorMessage?: string;
@@ -42,10 +47,7 @@ const lineTitleWrapperStyle =
 
 const lineTitleStyle = 'z-10 px-5 text-xl md:text-2xl bg-primary-background';
 
-const RecipeEditPage = ({
-    fetchedRecipe,
-    errorMessage,
-}: Props) => {
+const RecipeEditPage = ({ fetchedRecipe, errorMessage }: Props) => {
     // store
     const loginUser = useUserStore(state => state.loginUser);
     const users = useUserStore(state => state.users);
@@ -109,64 +111,86 @@ const RecipeEditPage = ({
     }, [openDialog, importFromImage, hasFormContent]);
 
     /**
-  * レシピ AI 読み込みボタン
-  * @returns レシピ AI 読み込みボタン
-  * @description レシピ AI 読み込みボタン
-  */
-    const LoadRecipeAiButton = React.useMemo(() => (
-        <div className='w-full flex flex-col gap-y-1'>
-            <TextButton
-                type={BUTTON_TYPE.BUTTON}
-                className="w-full justify-center"
-                disabled={isAiLimitReached}
-                onClick={handleOpenImageImportDialog}>
-                <Brain size={20} strokeWidth={2} />
-                <span className='mb-1'>画像からレシピを読み込む</span>
-            </TextButton>
-            <TextButton
-                type={BUTTON_TYPE.BUTTON}
-                className="w-full justify-center"
-                disabled={isAiLimitReached}
-                onClick={handleOpenUrlImportDialog}>
-                <Brain size={20} strokeWidth={2} />
-                <span className='mb-1'>URLからレシピを読み込む</span>
-            </TextButton>
-            {isAiLimitReached ? (
-                <AiUsageLimitUpsell />
-            ) : aiUsageStatus && (
-                <p className="ml-auto flex flex-wrap justify-end text-sm text-alert-main">
-                    <span>※AI利用回数</span>
-                    <span>（月間残り{aiUsageStatus.monthlyRemaining}/{aiUsageStatus.monthlyLimit}回
-                        {aiUsageStatus.packRemaining >= 0
-                            ? `、買い切り残り ${aiUsageStatus.packRemaining} 回`
-                            : ''}）
-                    </span>
-                </p>
-            )}
-        </div>
-    ), [handleOpenImageImportDialog, handleOpenUrlImportDialog, isAiLimitReached, aiUsageStatus]);
+     * レシピ AI 読み込みボタン
+     * @returns レシピ AI 読み込みボタン
+     * @description レシピ AI 読み込みボタン
+     */
+    const LoadRecipeAiButton = React.useMemo(
+        () => (
+            <div className="w-full flex flex-col gap-y-1">
+                <TextButton
+                    type={BUTTON_TYPE.BUTTON}
+                    className="w-full justify-center"
+                    disabled={isAiLimitReached}
+                    onClick={handleOpenImageImportDialog}
+                >
+                    <Brain size={20} strokeWidth={2} />
+                    <span className="mb-1">画像からレシピを読み込む</span>
+                </TextButton>
+                <TextButton
+                    type={BUTTON_TYPE.BUTTON}
+                    className="w-full justify-center"
+                    disabled={isAiLimitReached}
+                    onClick={handleOpenUrlImportDialog}
+                >
+                    <Brain size={20} strokeWidth={2} />
+                    <span className="mb-1">URLからレシピを読み込む</span>
+                </TextButton>
+                {isAiLimitReached ? (
+                    <AiUsageLimitUpsell />
+                ) : (
+                    aiUsageStatus && (
+                        <p className="ml-auto flex flex-wrap justify-end text-sm text-alert-main">
+                            <span>※AI利用回数</span>
+                            <span>
+                                （月間残り{aiUsageStatus.monthlyRemaining}/
+                                {aiUsageStatus.monthlyLimit}回
+                                {aiUsageStatus.packRemaining >= 0
+                                    ? `、買い切り残り ${aiUsageStatus.packRemaining} 回`
+                                    : ''}
+                                ）
+                            </span>
+                        </p>
+                    )
+                )}
+            </div>
+        ),
+        [
+            handleOpenImageImportDialog,
+            handleOpenUrlImportDialog,
+            isAiLimitReached,
+            aiUsageStatus,
+        ],
+    );
 
     /**
      * ヘッダーのアクションボタン設定
      */
-    const headerActionButtonConfigs: ActionButton[] = fetchedRecipe?.ownerUserId === loginUser?.id ? [
-        // 削除できるのは、編集責任者のみ
-        {
-            label: '削除する',
-            icon: <Trash2 size={20} strokeWidth={2} />,
-            onClick: () => openAlertDialog(
-                RECIPE_ALERT_DIALOG_CONFIGS.deleteItem(fetchedRecipe.name),
-                async () => {
-                    const success = await deleteRecipe(fetchedRecipe.id);
-                    if (success) {
-                        router.push(LINK_TO.RECIPE.TOP);
-                    }
-                },
-            ),
-            color: COLOR_VARIANT.ALERT,
-        },
-    ] : [];
-
+    const headerActionButtonConfigs: ActionButton[] =
+        fetchedRecipe?.ownerUserId === loginUser?.id
+            ? [
+                  // 削除できるのは、編集責任者のみ
+                  {
+                      label: '削除する',
+                      icon: <Trash2 size={20} strokeWidth={2} />,
+                      onClick: () =>
+                          openAlertDialog(
+                              RECIPE_ALERT_DIALOG_CONFIGS.deleteItem(
+                                  fetchedRecipe.name,
+                              ),
+                              async () => {
+                                  const success = await deleteRecipe(
+                                      fetchedRecipe.id,
+                                  );
+                                  if (success) {
+                                      router.push(LINK_TO.RECIPE.TOP);
+                                  }
+                              },
+                          ),
+                      color: COLOR_VARIANT.ALERT,
+                  },
+              ]
+            : [];
 
     /**
      * エラーメッセージを表示
@@ -204,7 +228,11 @@ const RecipeEditPage = ({
                 }
                 rightContent={
                     <>
-                        <HeaderTextButton type={BUTTON_TYPE.SUBMIT} form="recipe-edit-form" disabled={isDisabledSendButton}>
+                        <HeaderTextButton
+                            type={BUTTON_TYPE.SUBMIT}
+                            form="recipe-edit-form"
+                            disabled={isDisabledSendButton}
+                        >
                             <Save size={20} strokeWidth={2} />
                             保存
                         </HeaderTextButton>
@@ -222,28 +250,35 @@ const RecipeEditPage = ({
             />
             <main className="pb-[60px] max-w-[1200px] mx-auto overflow-x-hidden">
                 <FormProvider {...methods}>
-                    <form
-                        id="recipe-edit-form"
-                        onSubmit={onSubmit}
-                    >
+                    <form id="recipe-edit-form" onSubmit={onSubmit}>
                         {/* サムネイル画像 */}
                         <div className="flex flex-col items-center gap-y-3 md:hidden">
-                            <ImageEditField control={control} name="thumbnail" />
+                            <ImageEditField
+                                control={control}
+                                name="thumbnail"
+                            />
                         </div>
                         <div className="pt-5 px-5 md:px-10 grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-14">
                             {/* サムネイル画像 */}
                             <div className="min-w-0 flex-col items-center gap-y-3 hidden md:flex">
-                                <ImageEditField control={control} name="thumbnail" />
+                                <ImageEditField
+                                    control={control}
+                                    name="thumbnail"
+                                />
                                 {LoadRecipeAiButton}
                             </div>
                             <div className="flex-1 flex flex-col gap-y-8">
-                                <div className="md:hidden">{LoadRecipeAiButton}</div>
+                                <div className="md:hidden">
+                                    {LoadRecipeAiButton}
+                                </div>
                                 {/* 料理名 */}
                                 <VerticalRowField
                                     control={control}
                                     name="name"
                                     label="料理名"
-                                    errorMessage={errors?.name ? [errors.name] : []}
+                                    errorMessage={
+                                        errors?.name ? [errors.name] : []
+                                    }
                                 >
                                     {({ value, onChange, onBlur, id }) => (
                                         <input
@@ -268,8 +303,8 @@ const RecipeEditPage = ({
                                     control={control}
                                     name="memo"
                                     label="メモ"
-                                // TODO: 外部公開機能実装時にコメントアウトを解除
-                                // memo="※外部には公開されません"
+                                    // TODO: 外部公開機能実装時にコメントアウトを解除
+                                    // memo="※外部には公開されません"
                                 >
                                     {({ value, onChange }) => (
                                         <textarea
@@ -290,7 +325,8 @@ const RecipeEditPage = ({
                                 <VerticalRowField
                                     control={control}
                                     name="servingCount"
-                                    label="分量目安">
+                                    label="分量目安"
+                                >
                                     {({ value, onChange, id }) => (
                                         <div className="flex items-center gap-x-2 min-w-0">
                                             <input
@@ -307,19 +343,24 @@ const RecipeEditPage = ({
                                     )}
                                 </VerticalRowField>
                                 {/* 材料 */}
-                                <IngredientEditFields control={control} errors={errors} />
+                                <IngredientEditFields
+                                    control={control}
+                                    errors={errors}
+                                />
                             </div>
                             <div className="flex-1 flex flex-col gap-y-8 min-w-0">
                                 <div className={lineTitleWrapperStyle}>
-                                    <span className={lineTitleStyle}>作り方</span>
+                                    <span className={lineTitleStyle}>
+                                        作り方
+                                    </span>
                                 </div>
                                 {/* レシピURL */}
                                 <VerticalRowField
                                     control={control}
                                     name="url"
                                     label="レシピURL"
-                                // TODO: 外部公開機能実装時にコメントアウトを解除
-                                // memo="※外部に公開する際には空にしてください"
+                                    // TODO: 外部公開機能実装時にコメントアウトを解除
+                                    // memo="※外部に公開する際には空にしてください"
                                 >
                                     {({ value, onChange, id }) => (
                                         <div className="flex flex-col gap-y-2 min-w-0">
@@ -327,7 +368,9 @@ const RecipeEditPage = ({
                                                 <input
                                                     id={id}
                                                     type="text"
-                                                    value={(value as string) ?? ''}
+                                                    value={
+                                                        (value as string) ?? ''
+                                                    }
                                                     placeholder="レシピURLを入力"
                                                     onChange={e => onChange(e)}
                                                     className="py-2 px-4 flex-1 min-w-0 border rounded-lg border-gray-main"
@@ -335,17 +378,23 @@ const RecipeEditPage = ({
                                                 <button
                                                     type="button"
                                                     onClick={() =>
-                                                        copyToClipboard(value as string)
+                                                        copyToClipboard(
+                                                            value as string,
+                                                        )
                                                     }
                                                     className="p-1 w-fit h-fit rounded-full hover:bg-gray-light transition-colors disabled:opacity-0  disabled:cursor-default"
                                                     disabled={
                                                         !value ||
                                                         value === '' ||
-                                                        value?.toString()?.length <= 0
-                                                    }>
+                                                        value?.toString()
+                                                            ?.length <= 0
+                                                    }
+                                                >
                                                     <Copy
                                                         size={28}
-                                                        color={colors.primary.main}
+                                                        color={
+                                                            colors.primary.main
+                                                        }
                                                     />
                                                 </button>
                                             </div>
@@ -360,7 +409,10 @@ const RecipeEditPage = ({
                                     )}
                                 </VerticalRowField>
                                 {/* 手順 */}
-                                <StepEditFields control={control} errors={errors} />
+                                <StepEditFields
+                                    control={control}
+                                    errors={errors}
+                                />
                             </div>
                         </div>
                     </form>

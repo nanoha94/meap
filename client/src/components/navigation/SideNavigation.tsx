@@ -19,9 +19,15 @@ interface Props {
 const SideNavigation = ({ className }: Props) => {
     // store
     const loginUser = useUserStore(state => state.loginUser);
-    const listSortOptions = useRecipeListStateStore(state => state.listSortOptions);
-    const listFilterOptions = useRecipeListStateStore(state => state.listFilterOptions);
-    const listCurrentPage = useRecipeListStateStore(state => state.listCurrentPage);
+    const listSortOptions = useRecipeListStateStore(
+        state => state.listSortOptions,
+    );
+    const listFilterOptions = useRecipeListStateStore(
+        state => state.listFilterOptions,
+    );
+    const listCurrentPage = useRecipeListStateStore(
+        state => state.listCurrentPage,
+    );
 
     // hook
     const { logout } = useAuth();
@@ -38,9 +44,14 @@ const SideNavigation = ({ className }: Props) => {
     return (
         <div
             className={`fixed top-0 left-0 w-[160px] h-full bg-white ${className ?? ''}`}
-            style={{ boxShadow: '5px 0 8px 0 rgba(0, 0, 0, 10%)' }}>
+            style={{ boxShadow: '5px 0 8px 0 rgba(0, 0, 0, 10%)' }}
+        >
             <div className="py-2 flex flex-col border-b border-gray-border">
-                <Link href={LINK_TO.LP} prefetch={false} className="w-fit mx-auto block">
+                <Link
+                    href={LINK_TO.LP}
+                    prefetch={false}
+                    className="w-fit mx-auto block"
+                >
                     <Image
                         src="/images/meap-logo.png"
                         alt="meap"
@@ -58,7 +69,8 @@ const SideNavigation = ({ className }: Props) => {
                         prefetch={false}
                         key={loginUser.id}
                         aria-label={`${loginUser.name}のアカウント設定`}
-                        className="py-2 px-3 w-full mx-auto flex flex-col items-center gap-y-1 transition-colors hover:bg-gray-light ">
+                        className="py-2 px-3 w-full mx-auto flex flex-col items-center gap-y-1 transition-colors hover:bg-gray-light "
+                    >
                         <div className="w-14 h-auto aspect-square rounded-full overflow-hidden">
                             {loginUser?.avatar?.image ? (
                                 <Image
@@ -76,13 +88,15 @@ const SideNavigation = ({ className }: Props) => {
                                         ),
                                     }}
                                 />
-                            )}</div>
+                            )}
+                        </div>
                         <div className="text-sm">{loginUser.name}</div>
                     </Link>
                 )}
                 <button
                     onClick={logout}
-                    className="py-3 px-4 flex-1 flex items-center gap-x-2 transition-colors hover:bg-gray-light ">
+                    className="py-3 px-4 flex-1 flex items-center gap-x-2 transition-colors hover:bg-gray-light "
+                >
                     <LogOut strokeWidth={1.5} className="w-5 h-5" />
                     ログアウト
                 </button>
@@ -93,9 +107,11 @@ const SideNavigation = ({ className }: Props) => {
                         key={idx}
                         href={formattedLink(v.link)}
                         prefetch={false}
-                        className={`py-3 px-4 flex-1 transition-colors hover:bg-gray-light ${pathname === v.link ? 'pointer-events-none' : ''}`}>
+                        className={`py-3 px-4 flex-1 transition-colors hover:bg-gray-light ${pathname === v.link ? 'pointer-events-none' : ''}`}
+                    >
                         <div
-                            className={`flex items-center gap-x-2 whitespace-nowrap ${pathname === v.link ? 'text-primary-main' : 'text-black'} `}>
+                            className={`flex items-center gap-x-2 whitespace-nowrap ${pathname === v.link ? 'text-primary-main' : 'text-black'} `}
+                        >
                             <NavigationIcon
                                 iconType={v.iconType}
                                 isCurrentPage={pathname === v.link}

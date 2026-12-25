@@ -46,7 +46,8 @@ const StepEditItem = ({
                 hasDeleteButton={true}
                 isDisabledDeleteButton={isDisabledDeleteButton}
                 onDelete={onDelete}
-                className="flex-1">
+                className="flex-1"
+            >
                 <div className="flex flex-col gap-y-2">
                     <ImageEditField
                         control={control}

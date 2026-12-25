@@ -27,7 +27,9 @@ export function getApiErrorMessageFromSettledResult<T>(
         return null;
     }
 
-    const payload = result.value as { data?: { success?: boolean; message?: string } };
+    const payload = result.value as {
+        data?: { success?: boolean; message?: string };
+    };
     const body = payload?.data;
     if (body && body.success === false) {
         return body.message || fallback;

@@ -1,4 +1,4 @@
-import { AlertDialogConfig } from "@/types";
+import { AlertDialogConfig } from '@/types';
 
 // アラートダイアログの設定
 export const MEAL_ALERT_DIALOG_CONFIGS = {

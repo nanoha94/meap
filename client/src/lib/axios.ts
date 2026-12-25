@@ -21,13 +21,15 @@ const axiosInstance = axios.create({
 // 再ログインなしで復旧できるよう、CSRF トークンを再取得してリクエストを1回だけリトライする。
 // API が 503（メンテナンス）のときは、クライアント側の画面を /maintenance へ移す。
 axiosInstance.interceptors.response.use(
-    (response) => response,
-    async (error) => {
+    response => response,
+    async error => {
         if (!isAxiosError(error)) {
             return Promise.reject(error);
         }
 
-        const originalRequest = error.config as RetryableRequestConfig | undefined;
+        const originalRequest = error.config as
+            | RetryableRequestConfig
+            | undefined;
 
         // 419 リトライ時に二重送信を防ぐ。
         if (
@@ -49,7 +51,7 @@ axiosInstance.interceptors.response.use(
         ) {
             window.location.href = LINK_TO.MAINTENANCE;
             // 遷移完了まで呼び出し元の catch を走らせず、エラー表示を出さない
-            return new Promise(() => { });
+            return new Promise(() => {});
         }
 
         return Promise.reject(error);

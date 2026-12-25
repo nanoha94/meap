@@ -1,7 +1,4 @@
-import {
-    SQUARE_APPLICATION_ID,
-    SQUARE_LOCATION_ID,
-} from '@/constants/square';
+import { SQUARE_APPLICATION_ID, SQUARE_LOCATION_ID } from '@/constants/square';
 import { Payments } from '@/types/vendor/square';
 
 let squarePayments: Payments | null = null;
@@ -40,11 +37,13 @@ export const notifySquareScriptLoaded = (): void => {
  * @param listener 購読する関数
  * @returns 購読を解除する関数
  */
-export const subscribeSquareScriptLoaded = (listener: () => void): (() => void) => {
+export const subscribeSquareScriptLoaded = (
+    listener: () => void,
+): (() => void) => {
     // すでに Square.js が読み込まれていたら直ちに通知
     if (squareScriptLoaded) {
         listener();
-        return () => { };
+        return () => {};
     }
 
     squareScriptListeners.add(listener);

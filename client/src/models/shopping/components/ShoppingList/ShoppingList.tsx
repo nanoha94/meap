@@ -48,9 +48,9 @@ const ShoppingList = React.forwardRef<ShoppingListHandle, object>((_, ref) => {
                     tmpItems.map(v =>
                         v.id === activeId
                             ? {
-                                ...activeItem,
-                                categoryId: overCategoryId,
-                            }
+                                  ...activeItem,
+                                  categoryId: overCategoryId,
+                              }
                             : v,
                     ),
                 );
@@ -166,12 +166,7 @@ const ShoppingList = React.forwardRef<ShoppingListHandle, object>((_, ref) => {
             return;
         }
         void pushPendingItems(debouncedItems, serverItems);
-    }, [
-        debouncedItems,
-        activeId,
-        serverItems,
-        pushPendingItems,
-    ]);
+    }, [debouncedItems, activeId, serverItems, pushPendingItems]);
 
     /**
      * アンマウント・ページアンロード時の保存処理（差分のみ API 送信。getState で常に最新を参照）
@@ -217,7 +212,8 @@ const ShoppingList = React.forwardRef<ShoppingListHandle, object>((_, ref) => {
                 collisionDetection={rectIntersection}
                 onDragStart={handleDragStart}
                 onDragEnd={handleDragEnd}
-                onDragOver={handleDragOver}>
+                onDragOver={handleDragOver}
+            >
                 {categories.map(category => {
                     const items = getItemsInCategory(tmpItems, category.id);
                     const itemsKey = items.map(item => item.id).join(',');
@@ -231,7 +227,12 @@ const ShoppingList = React.forwardRef<ShoppingListHandle, object>((_, ref) => {
                     );
                 })}
                 <DragOverlay>
-                    {activeItem && <ShoppingItemCard item={activeItem} syncPendingItems={syncPendingItems} />}
+                    {activeItem && (
+                        <ShoppingItemCard
+                            item={activeItem}
+                            syncPendingItems={syncPendingItems}
+                        />
+                    )}
                 </DragOverlay>
             </DndContext>
         </div>

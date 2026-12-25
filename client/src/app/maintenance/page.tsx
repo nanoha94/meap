@@ -18,7 +18,9 @@ const MaintenancePage = () => {
                 </h1>
 
                 <p className="mt-4 text-base leading-relaxed text-gray-main">
-                    ご不便をおかけします。作業が終わり次第、通常どおりご利用いただけます。<br />しばらくしてから再度お試しください。
+                    ご不便をおかけします。作業が終わり次第、通常どおりご利用いただけます。
+                    <br />
+                    しばらくしてから再度お試しください。
                 </p>
             </div>
         </div>

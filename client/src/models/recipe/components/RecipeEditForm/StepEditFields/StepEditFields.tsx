@@ -4,7 +4,11 @@ import { CirclePlus } from 'lucide-react';
 import { Control, useFieldArray, useWatch } from 'react-hook-form';
 
 import { DndSortableList, TextButton } from '@/components';
-import { BUTTON_TYPE, DND_SORTABLE_LIST_TYPE, TMP_ID_PREFIX } from '@/constants';
+import {
+    BUTTON_TYPE,
+    DND_SORTABLE_LIST_TYPE,
+    TMP_ID_PREFIX,
+} from '@/constants';
 import { useFocusItem } from '@/hooks';
 import { DEFAULT_RECIPE_STEP } from '@/models/recipe/constants';
 import { RecipeEditFormData } from '@/models/recipe/types';
@@ -123,7 +127,8 @@ const StepEditFields = ({ control, errors }: Props) => {
                 <TextButton
                     type={BUTTON_TYPE.BUTTON}
                     onClick={addEmptyItem}
-                    className="!border-none !bg-transparent hover:!bg-gray-light">
+                    className="!border-none !bg-transparent hover:!bg-gray-light"
+                >
                     <CirclePlus size={20} />
                     手順を追加
                 </TextButton>

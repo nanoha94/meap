@@ -42,10 +42,10 @@ export const formatStepItems = (
 export const useRecipeApi = () => {
     // store
     const incrementLoadingCount = useGlobalStore(
-        (state) => state.incrementLoadingCount,
+        state => state.incrementLoadingCount,
     );
     const decrementLoadingCount = useGlobalStore(
-        (state) => state.decrementLoadingCount,
+        state => state.decrementLoadingCount,
     );
     // hook
     const { bulkUploadImage } = useImageApi();
@@ -100,9 +100,9 @@ export const useRecipeApi = () => {
                 ...step,
                 image: step.image
                     ? {
-                        ...step.image,
-                        id: uploadedImageMap.get(index) ?? step.image.id,
-                    }
+                          ...step.image,
+                          id: uploadedImageMap.get(index) ?? step.image.id,
+                      }
                     : null,
             }));
 
@@ -119,7 +119,11 @@ export const useRecipeApi = () => {
      * @returns レシピ一覧
      */
     const fetchRecipes = React.useCallback(
-        async (sortOptionId?: string, filterOptions?: RecipeFilterFormData, page?: number) => {
+        async (
+            sortOptionId?: string,
+            filterOptions?: RecipeFilterFormData,
+            page?: number,
+        ) => {
             // 重複リクエスト防止
             if (isFetchRequestRef.current) {
                 return;
@@ -127,11 +131,17 @@ export const useRecipeApi = () => {
 
             // パラメータをセット
             const params: IGetRecipeIndexRequest = {
-                sort: sortOptions.find(v => v.id === sortOptionId)?.sort ?? sortOptions[0].sort,
-                order: sortOptions.find(v => v.id === sortOptionId)?.order ?? sortOptions[0].order,
+                sort:
+                    sortOptions.find(v => v.id === sortOptionId)?.sort ??
+                    sortOptions[0].sort,
+                order:
+                    sortOptions.find(v => v.id === sortOptionId)?.order ??
+                    sortOptions[0].order,
                 recipe_name: filterOptions?.recipeName,
                 ingredient_name: filterOptions?.ingredientName,
-                category_ids: filterOptions?.categoryIds ? filterOptions?.categoryIds : [],
+                category_ids: filterOptions?.categoryIds
+                    ? filterOptions?.categoryIds
+                    : [],
                 last_planned_date_from: filterOptions?.lastPlannedDateFrom,
                 last_planned_date_to: filterOptions?.lastPlannedDateTo,
                 limit: RECIPES_PER_PAGE,
@@ -142,14 +152,16 @@ export const useRecipeApi = () => {
                 isFetchRequestRef.current = true;
                 incrementLoadingCount();
 
-                const { data: responseData } = await axios.get<IGetRecipeIndexResponse>(
-                    '/recipes',
-                    { params },
-                );
+                const { data: responseData } =
+                    await axios.get<IGetRecipeIndexResponse>('/recipes', {
+                        params,
+                    });
                 if (responseData.success) {
                     return {
                         recipes: responseData.data,
-                        pageSize: Math.ceil((responseData?.total ?? 0) / RECIPES_PER_PAGE),
+                        pageSize: Math.ceil(
+                            (responseData?.total ?? 0) / RECIPES_PER_PAGE,
+                        ),
                         currentPage: page ?? 1,
                     };
                 }
@@ -174,7 +186,12 @@ export const useRecipeApi = () => {
                 decrementLoadingCount();
             }
         },
-        [incrementLoadingCount, decrementLoadingCount, handleApiError, addSnackbar],
+        [
+            incrementLoadingCount,
+            decrementLoadingCount,
+            handleApiError,
+            addSnackbar,
+        ],
     );
 
     /**
@@ -216,15 +233,13 @@ export const useRecipeApi = () => {
                 }
 
                 // APIリクエスト
-                const { data: responseData } = await axios.post<IPostRecipeResponse>(
-                    `/recipes`,
-                    sendData,
-                );
+                const { data: responseData } =
+                    await axios.post<IPostRecipeResponse>(`/recipes`, sendData);
                 if (responseData.success) {
                     addSnackbar(
                         'success',
                         responseData.message ||
-                        'リクエストが正常に完了しました',
+                            'リクエストが正常に完了しました',
                     );
                     return responseData.data.id ?? null;
                 }
@@ -290,15 +305,16 @@ export const useRecipeApi = () => {
                 }
 
                 // APIリクエスト
-                const { data: responseData } = await axios.put<IPutRecipeResponse>(
-                    `/recipes/${data.id}`,
-                    sendData,
-                );
+                const { data: responseData } =
+                    await axios.put<IPutRecipeResponse>(
+                        `/recipes/${data.id}`,
+                        sendData,
+                    );
                 if (responseData.success) {
                     addSnackbar(
                         'success',
                         responseData.message ||
-                        'リクエストが正常に完了しました',
+                            'リクエストが正常に完了しました',
                     );
                     return data.id ?? null;
                 }
@@ -315,7 +331,14 @@ export const useRecipeApi = () => {
                 decrementLoadingCount();
             }
         },
-        [incrementLoadingCount, decrementLoadingCount, bulkUploadImage, uploadStepImages, addSnackbar, handleApiError],
+        [
+            incrementLoadingCount,
+            decrementLoadingCount,
+            bulkUploadImage,
+            uploadStepImages,
+            addSnackbar,
+            handleApiError,
+        ],
     );
 
     /**
@@ -323,35 +346,46 @@ export const useRecipeApi = () => {
      * @param id 削除するレシピのID
      * @returns 成功時は true / 失敗時は false
      */
-    const deleteRecipe = React.useCallback(async (id: string): Promise<boolean> => {
-        // 重複リクエスト防止
-        if (isDeleteRequestRef.current) {
-            return false;
-        }
-
-        try {
-            isDeleteRequestRef.current = true;
-            incrementLoadingCount();
-            const { data: responseData } = await axios.delete<IDeleteRecipeResponse>(
-                `/recipes/${id}`,
-            );
-            if (responseData.success) {
-                addSnackbar('success', responseData.message || 'リクエストが正常に完了しました');
-                return true;
+    const deleteRecipe = React.useCallback(
+        async (id: string): Promise<boolean> => {
+            // 重複リクエスト防止
+            if (isDeleteRequestRef.current) {
+                return false;
             }
-            addSnackbar(
-                'error',
-                responseData.message || 'レシピの削除に失敗しました',
-            );
-            return false;
-        } catch (error) {
-            handleApiError(error);
-            return false;
-        } finally {
-            isDeleteRequestRef.current = false;
-            decrementLoadingCount();
-        }
-    }, [incrementLoadingCount, decrementLoadingCount, addSnackbar, handleApiError]);
+
+            try {
+                isDeleteRequestRef.current = true;
+                incrementLoadingCount();
+                const { data: responseData } =
+                    await axios.delete<IDeleteRecipeResponse>(`/recipes/${id}`);
+                if (responseData.success) {
+                    addSnackbar(
+                        'success',
+                        responseData.message ||
+                            'リクエストが正常に完了しました',
+                    );
+                    return true;
+                }
+                addSnackbar(
+                    'error',
+                    responseData.message || 'レシピの削除に失敗しました',
+                );
+                return false;
+            } catch (error) {
+                handleApiError(error);
+                return false;
+            } finally {
+                isDeleteRequestRef.current = false;
+                decrementLoadingCount();
+            }
+        },
+        [
+            incrementLoadingCount,
+            decrementLoadingCount,
+            addSnackbar,
+            handleApiError,
+        ],
+    );
 
     return {
         fetchRecipes,

@@ -1,5 +1,11 @@
 'use client';
-import { Control, Controller, FieldValues, Path, RegisterOptions } from 'react-hook-form';
+import {
+    Control,
+    Controller,
+    FieldValues,
+    Path,
+    RegisterOptions,
+} from 'react-hook-form';
 
 interface Props<T extends FieldValues> {
     control: Control<T>;

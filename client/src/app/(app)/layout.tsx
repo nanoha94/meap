@@ -16,7 +16,12 @@ import {
     redirectIfAnyServiceUnavailable,
     type FetchDataResult,
 } from '@/lib/apiClient';
-import { IAiUsageStatus, IAiUsageStatusResponse, IGetMasterResponse, IGetUserResponse } from '@/types';
+import {
+    IAiUsageStatus,
+    IAiUsageStatusResponse,
+    IGetMasterResponse,
+    IGetUserResponse,
+} from '@/types';
 import { isSafeRedirectPath } from '@/utils';
 
 export const dynamic = 'force-dynamic';
@@ -95,22 +100,23 @@ const AppLayout = async ({ children }: Props) => {
 
             fetchErrorMessages = [
                 masterError ||
-                (masterDataResult && !masterDataResult.success
-                    ? masterDataResult.message
-                    : ''),
+                    (masterDataResult && !masterDataResult.success
+                        ? masterDataResult.message
+                        : ''),
                 aiUsageError ||
-                (aiUsageResponse && !aiUsageResponse.success
-                    ? aiUsageResponse.message
-                    : ''),
+                    (aiUsageResponse && !aiUsageResponse.success
+                        ? aiUsageResponse.message
+                        : ''),
             ].filter(Boolean);
         }
     }
 
     const cookieStore = await cookies();
     const rawRedirectPath = cookieStore.get('redirectPath')?.value;
-    const redirectPath = rawRedirectPath && isSafeRedirectPath(rawRedirectPath)
-        ? rawRedirectPath
-        : undefined;
+    const redirectPath =
+        rawRedirectPath && isSafeRedirectPath(rawRedirectPath)
+            ? rawRedirectPath
+            : undefined;
 
     return (
         <div className="min-h-dvh h-full flex flex-col">

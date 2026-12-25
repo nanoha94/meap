@@ -10,12 +10,14 @@ const Page = () => {
         <div className="min-h-dvh bg-primary-background text-black">
             <header
                 className="sticky z-30 top-0 bg-white backdrop-blur-sm"
-                style={{ boxShadow: 'inset 0 -1px 3px 0 rgba(0, 0, 0, 10%)' }}>
+                style={{ boxShadow: 'inset 0 -1px 3px 0 rgba(0, 0, 0, 10%)' }}
+            >
                 <div className="flex justify-center px-4 sm:px-6">
                     <div className="flex w-full max-w-5xl items-center justify-between gap-4 py-3">
                         <Link
                             href={LINK_TO.LP}
-                            className="flex items-center gap-2 text-primary-main transition-opacity hover:opacity-80">
+                            className="flex items-center gap-2 text-primary-main transition-opacity hover:opacity-80"
+                        >
                             <Image
                                 src="/images/meap-logo.png"
                                 alt="meap"
@@ -37,13 +39,14 @@ const Page = () => {
                     </h1>
 
                     <p className="mb-10 leading-relaxed">
-                        屋号「{LEGAL.TRADE_NAME}」（以下「当事業者」といいます。）は、当事業者が提供するサービス「{LEGAL.SERVICE_NAME}」（以下「本サービス」といいます。）におけるお客様の個人情報の取扱いについて、以下のとおりプライバシーポリシー（以下「本ポリシー」といいます。）を定めます。
+                        屋号「{LEGAL.TRADE_NAME}
+                        」（以下「当事業者」といいます。）は、当事業者が提供するサービス「
+                        {LEGAL.SERVICE_NAME}
+                        」（以下「本サービス」といいます。）におけるお客様の個人情報の取扱いについて、以下のとおりプライバシーポリシー（以下「本ポリシー」といいます。）を定めます。
                     </p>
 
                     <Section title="1. お客様から取得する情報">
-                        <p>
-                            当事業者は、お客様から以下の情報を取得します。
-                        </p>
+                        <p>当事業者は、お客様から以下の情報を取得します。</p>
                         <ul className="list-disc pl-6 [&>li:not(:last-child)]:mb-1">
                             <li>ユーザー名（お客様が任意で設定する表示名）</li>
                             <li>メールアドレス</li>
@@ -55,11 +58,13 @@ const Page = () => {
                                 等）でのアカウント識別情報、表示名、メールアドレス、プロフィール画像その他、お客様が外部サービスのプライバシー設定により当事業者への開示を認めた情報
                             </li>
                             <li>
-                                Cookie およびこれに類する技術（ローカルストレージ、セッションストレージ等）を用いて生成された識別情報
+                                Cookie
+                                およびこれに類する技術（ローカルストレージ、セッションストレージ等）を用いて生成された識別情報
                             </li>
                             <li>
                                 お客様がアップロードした画像。なお、画像のアップロード時に
-                                Exif 情報（撮影日時・位置情報等のメタデータ）は自動的に削除します。
+                                Exif
+                                情報（撮影日時・位置情報等のメタデータ）は自動的に削除します。
                             </li>
                             <li>
                                 お客様が本サービス上に登録したデータ（レシピ、レシピの材料・手順、献立、買い物リスト等）
@@ -71,30 +76,31 @@ const Page = () => {
                     </Section>
 
                     <Section title="2. 利用目的">
-                        <p>当事業者は、取得した個人情報を以下の目的で利用します。</p>
+                        <p>
+                            当事業者は、取得した個人情報を以下の目的で利用します。
+                        </p>
                         <ul className="list-disc pl-6 [&>li:not(:last-child)]:mb-1">
                             <li>
                                 本サービスに関する登録の受付、お客様の本人確認、認証のため
                             </li>
-                            <li>本サービスの提供、維持、保護および改善のため</li>
                             <li>
-                                お客様からのお問い合わせに対応するため
+                                本サービスの提供、維持、保護および改善のため
                             </li>
+                            <li>お客様からのお問い合わせに対応するため</li>
                             <li>
                                 本サービスに関する各種ご案内・通知（メールアドレス認証、パスワードリセット、本サービスの変更・提供中止・終了・契約解除のご連絡、本ポリシーや利用規約の変更通知等）をお送りするため
                             </li>
                             <li>
                                 当事業者の利用規約または法令に違反する行為に対応するため
                             </li>
-                            <li>
-                                不正利用の防止、調査および対応のため
-                            </li>
+                            <li>不正利用の防止、調査および対応のため</li>
                         </ul>
                     </Section>
 
                     <Section title="3. Cookie 等の利用">
                         <p>
-                            当事業者は、本サービスの提供にあたり、Cookie およびこれに類する技術（ローカルストレージ、セッションストレージ等）を以下の目的で使用します。
+                            当事業者は、本サービスの提供にあたり、Cookie
+                            およびこれに類する技術（ローカルストレージ、セッションストレージ等）を以下の目的で使用します。
                         </p>
                         <ul className="list-disc pl-6 [&>li:not(:last-child)]:mb-1">
                             <li>ログインセッションの維持</li>
@@ -106,7 +112,8 @@ const Page = () => {
                             </li>
                         </ul>
                         <p>
-                            お客様は、ブラウザの設定により Cookie の受け入れを拒否することができますが、その場合、本サービスの一部または全部をご利用いただけなくなる可能性があります。
+                            お客様は、ブラウザの設定により Cookie
+                            の受け入れを拒否することができますが、その場合、本サービスの一部または全部をご利用いただけなくなる可能性があります。
                         </p>
                     </Section>
 
@@ -121,9 +128,7 @@ const Page = () => {
                             <li>
                                 個人情報を取り扱うシステムへのアクセス制御、認証情報の管理、通信経路の暗号化等の技術的安全管理措置
                             </li>
-                            <li>
-                                パスワードの暗号化（ハッシュ化）保存
-                            </li>
+                            <li>パスワードの暗号化（ハッシュ化）保存</li>
                             <li>
                                 個人情報の漏えい等の防止に関する従事者への教育・周知
                             </li>
@@ -167,8 +172,17 @@ const Page = () => {
                         <p>
                             当事業者は、お客様のアクセス解析のために、「Googleアナリティクス」を使用しています。Googleアナリティクスは、トラフィックデータの収集のためにCookieを使用しています。トラフィックデータは匿名で収集されており、個人を特定するものではありません。Coockieを無効にすれば、これらの情報の収集を拒否することができます。詳しくはお使いのブラウザの設定をご確認ください。
                         </p>
-                        <p>Googleアナリティクスについて、詳しくは以下からご確認ください。<br />
-                            <a href="https://marketingplatform.google.com/about/analytics/terms/jp/" target="_blank" rel="noopener noreferrer" className="text-primary-main underline">https://marketingplatform.google.com/about/analytics/terms/jp/</a>
+                        <p>
+                            Googleアナリティクスについて、詳しくは以下からご確認ください。
+                            <br />
+                            <a
+                                href="https://marketingplatform.google.com/about/analytics/terms/jp/"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="text-primary-main underline"
+                            >
+                                https://marketingplatform.google.com/about/analytics/terms/jp/
+                            </a>
                         </p>
                     </Section>
 

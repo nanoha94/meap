@@ -16,7 +16,7 @@ interface Props {
  * @param placeholder - プレースホルダー
  * @param hasError - エラーがあるかどうか
  * @param onOpenDialog - ダイアログを開く関数
- * @returns 
+ * @returns
  */
 const DialogField = ({ value, placeholder, hasError, onOpenDialog }: Props) => {
     return (
@@ -25,7 +25,8 @@ const DialogField = ({ value, placeholder, hasError, onOpenDialog }: Props) => {
             className="relative w-full cursor-pointer rounded-lg transition-colors group hover:bg-gray-light"
             onClick={() => {
                 onOpenDialog();
-            }}>
+            }}
+        >
             <input
                 value={value}
                 type="text"
@@ -33,14 +34,8 @@ const DialogField = ({ value, placeholder, hasError, onOpenDialog }: Props) => {
                 placeholder={placeholder}
                 className={`py-2 px-4 w-full flex-1 bg-white rounded-lg border ${hasError ? 'border-alert-main border-2' : 'border-gray-main'} pointer-events-none`}
             />
-            <div
-                className="absolute p-1 right-2 top-1/2 -translate-y-1/2 cursor-pointer rounded-full transition-colors group-hover:bg-gray-light"
-            >
-                <Pencil
-                    color={colors.gray.main}
-                    size={24}
-                    strokeWidth={1.5}
-                />
+            <div className="absolute p-1 right-2 top-1/2 -translate-y-1/2 cursor-pointer rounded-full transition-colors group-hover:bg-gray-light">
+                <Pencil color={colors.gray.main} size={24} strokeWidth={1.5} />
             </div>
         </button>
     );

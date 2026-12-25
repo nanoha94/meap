@@ -1,4 +1,4 @@
-"use client";
+'use client';
 
 import React from 'react';
 import { useParams, useRouter } from 'next/navigation';
@@ -45,8 +45,12 @@ interface ResendEmailVerificationProps {
 
 export const useAuth = () => {
     //store
-    const incrementLoadingCount = useGlobalStore(state => state.incrementLoadingCount);
-    const decrementLoadingCount = useGlobalStore(state => state.decrementLoadingCount);
+    const incrementLoadingCount = useGlobalStore(
+        state => state.incrementLoadingCount,
+    );
+    const decrementLoadingCount = useGlobalStore(
+        state => state.decrementLoadingCount,
+    );
 
     // hook
     const router = useRouter();
@@ -92,7 +96,10 @@ export const useAuth = () => {
                 // ユーザー登録成功時にメール認証ページにリダイレクト
                 router.push(LINK_TO.EMAIL_VERIFY);
             } catch (error) {
-                if (error.response?.status === API_STATUS_CODE.UNPROCESSABLE_ENTITY) {
+                if (
+                    error.response?.status ===
+                    API_STATUS_CODE.UNPROCESSABLE_ENTITY
+                ) {
                     setErrors(error.response.data.errors);
                 } else {
                     handleApiError(error);
@@ -144,7 +151,10 @@ export const useAuth = () => {
                 // ログイン成功時にトップへクライアント遷移（フルリロードを避け layout SSR の二重実行を抑える）
                 router.push(LINK_TO.PLAN.TOP);
             } catch (error) {
-                if (error.response?.status === API_STATUS_CODE.UNPROCESSABLE_ENTITY) {
+                if (
+                    error.response?.status ===
+                    API_STATUS_CODE.UNPROCESSABLE_ENTITY
+                ) {
                     setErrors(error.response.data.errors);
                 } else {
                     handleApiError(error);
@@ -171,11 +181,7 @@ export const useAuth = () => {
      * @param email メールアドレス
      */
     const passwordResetRequest = React.useCallback(
-        async ({
-            setErrors,
-            setStatus,
-            email,
-        }: PasswordResetRequestProps) => {
+        async ({ setErrors, setStatus, email }: PasswordResetRequestProps) => {
             // 重複リクエスト防止
             if (isPasswordResetRequestRef.current) {
                 return;
@@ -195,10 +201,16 @@ export const useAuth = () => {
                 // CSRFトークンを取得
                 await csrf();
 
-                const response = await axios.post(LINK_TO.PASSWORD_RESET_REQUEST, { email });
+                const response = await axios.post(
+                    LINK_TO.PASSWORD_RESET_REQUEST,
+                    { email },
+                );
                 setStatus(response.data.message);
             } catch (error) {
-                if (error.response?.status === API_STATUS_CODE.UNPROCESSABLE_ENTITY) {
+                if (
+                    error.response?.status ===
+                    API_STATUS_CODE.UNPROCESSABLE_ENTITY
+                ) {
                     setErrors({ email: [error.response.data.message] });
                 } else {
                     setStatus(error.response?.data?.message);
@@ -243,11 +255,17 @@ export const useAuth = () => {
                 // CSRFトークンを取得
                 await csrf();
 
-                await axios.post('/password/reset', { token: params?.token, ...props });
+                await axios.post('/password/reset', {
+                    token: params?.token,
+                    ...props,
+                });
                 // パスワードリセット成功時に固定コードをクエリパラメータに追加してログインページにリダイレクト
                 router.push(LINK_TO.LOGIN + '?reset=success');
             } catch (error) {
-                if (error.response?.status === API_STATUS_CODE.UNPROCESSABLE_ENTITY) {
+                if (
+                    error.response?.status ===
+                    API_STATUS_CODE.UNPROCESSABLE_ENTITY
+                ) {
                     setErrors(error.response.data.errors);
                 } else {
                     setStatus(error.response?.data?.message);
@@ -261,7 +279,13 @@ export const useAuth = () => {
                 // 画面遷移後にローディングカウントをリセットするので、ここでは減らさない
             }
         },
-        [incrementLoadingCount, decrementLoadingCount, clearAllSnackbars, router, params],
+        [
+            incrementLoadingCount,
+            decrementLoadingCount,
+            clearAllSnackbars,
+            router,
+            params,
+        ],
     );
 
     /**
@@ -285,7 +309,9 @@ export const useAuth = () => {
                 // CSRFトークンを取得
                 await csrf();
 
-                const response = await axios.post('/email/verification-notification');
+                const response = await axios.post(
+                    '/email/verification-notification',
+                );
                 setMessage(response.data.message);
             } catch (error) {
                 if (

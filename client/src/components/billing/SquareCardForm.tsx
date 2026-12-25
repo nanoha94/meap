@@ -153,11 +153,7 @@ const SquareCardForm = React.forwardRef<CardFormHandle, Props>(
                 if (field === 'postalCode') {
                     isPostalCodeRequiredRef.current = true;
                     isPostalCodeValidRef.current = isValid;
-                }
-                else if (
-                    field &&
-                    CORE_CARD_FIELDS.includes(field)
-                ) {
+                } else if (field && CORE_CARD_FIELDS.includes(field)) {
                     coreFieldValidityRef.current = {
                         ...coreFieldValidityRef.current,
                         [field]: isValid,
@@ -179,10 +175,12 @@ const SquareCardForm = React.forwardRef<CardFormHandle, Props>(
                         return;
                     }
                     if (process.env.NODE_ENV === 'development') {
-                        console.error('Square payments initialization failed', error);
+                        console.error(
+                            'Square payments initialization failed',
+                            error,
+                        );
                     }
-                    const message =
-                        'カード入力フォームの準備に失敗しました。';
+                    const message = 'カード入力フォームの準備に失敗しました。';
                     fieldErrorMessageRef.current = message;
                     setFieldErrorMessage(message);
                     return;
@@ -238,8 +236,7 @@ const SquareCardForm = React.forwardRef<CardFormHandle, Props>(
                     if (process.env.NODE_ENV === 'development') {
                         console.error('Square card mount failed', error);
                     }
-                    const message =
-                        'カード入力フォームの準備に失敗しました。';
+                    const message = 'カード入力フォームの準備に失敗しました。';
                     fieldErrorMessageRef.current = message;
                     setFieldErrorMessage(message);
                 }
@@ -279,12 +276,14 @@ const SquareCardForm = React.forwardRef<CardFormHandle, Props>(
                     if (!card) {
                         return {
                             ok: false,
-                            message: 'カード入力フォームの準備ができていません。',
+                            message:
+                                'カード入力フォームの準備ができていません。',
                         };
                     }
 
                     if (
-                        tokenizationIntent === SQUARE_VERIFICATION_INTENT.CHARGE &&
+                        tokenizationIntent ===
+                            SQUARE_VERIFICATION_INTENT.CHARGE &&
                         (chargeAmountYen == null || chargeAmountYen <= 0)
                     ) {
                         return {
@@ -305,7 +304,8 @@ const SquareCardForm = React.forwardRef<CardFormHandle, Props>(
 
                     try {
                         // card.tokenize() を呼び出して決済トークンを作成する
-                        const result: TokenResult = await card.tokenize(verificationDetails);
+                        const result: TokenResult =
+                            await card.tokenize(verificationDetails);
 
                         // 決済トークンが作成できたらトークンを返す
                         if (
@@ -391,18 +391,14 @@ const SquareCardForm = React.forwardRef<CardFormHandle, Props>(
                                     type="text"
                                     placeholder="TARO"
                                     value={givenName}
-                                    onChange={e =>
-                                        setGivenName(e.target.value)
-                                    }
+                                    onChange={e => setGivenName(e.target.value)}
                                     className={nameInputClassName}
                                 />
                             </div>
                         </div>
                     </div>
                     <div className="flex flex-col gap-y-2">
-                        <label htmlFor={mountId}>
-                            カード情報
-                        </label>
+                        <label htmlFor={mountId}>カード情報</label>
                         <div className="flex flex-col gap-y-1">
                             <div
                                 id={mountId}

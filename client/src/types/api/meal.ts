@@ -1,6 +1,10 @@
-import { IBaseApiIndexResponse, IBaseApiResponse, IBaseApiResponseWithData } from "./common";
-import { IIngredientItem } from "./ingredient";
-import { IImage } from "./image";
+import {
+    IBaseApiIndexResponse,
+    IBaseApiResponse,
+    IBaseApiResponseWithData,
+} from './common';
+import { IIngredientItem } from './ingredient';
+import { IImage } from './image';
 
 //--------------------------------
 // レスポンス型
@@ -38,8 +42,8 @@ export interface IPostPutMealPlanRequest {
     meals: {
         id?: string;
         categoryId: string;
-        recipes: { id: string, order: number }[],
-        order: number
+        recipes: { id: string; order: number }[];
+        order: number;
     }[];
 }
 
@@ -54,14 +58,14 @@ export interface IMealCategory {
 }
 
 export interface IMealPlanItem {
-    id: string;                        // 献立1品のID（pivot）
-    categoryId: string;                // 献立カテゴリID
-    order: number;                     // 表示順
-    recipeId: string;                  // レシピID
-    recipeName: string;                // レシピ/料理名
-    recipeThumbnail: IImage | null;    // レシピ/料理サムネイル画像
-    recipeOrder: number;               // レシピ/料理並び順
-    ingredients?: IIngredientItem[];   // 食材一覧（include_ingredients=true時のみ）
+    id: string; // 献立1品のID（pivot）
+    categoryId: string; // 献立カテゴリID
+    order: number; // 表示順
+    recipeId: string; // レシピID
+    recipeName: string; // レシピ/料理名
+    recipeThumbnail: IImage | null; // レシピ/料理サムネイル画像
+    recipeOrder: number; // レシピ/料理並び順
+    ingredients?: IIngredientItem[]; // 食材一覧（include_ingredients=true時のみ）
 }
 
 export interface IMealPlan {
@@ -69,4 +73,3 @@ export interface IMealPlan {
     date: string;
     meals: IMealPlanItem[];
 }
-

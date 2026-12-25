@@ -16,7 +16,7 @@ import {
 
 type FormData = IIngredientItem;
 
-/** 
+/**
  * reset 時に quantityDisplay が空なら quantity から表示用文字列を補完する
  */
 const toFormValues = (item: IIngredientItem): IIngredientItem => {
@@ -26,7 +26,10 @@ const toFormValues = (item: IIngredientItem): IIngredientItem => {
         return { ...item, quantityDisplay: null };
     }
 
-    const formatted = formatQuantityDisplay(item.quantity, item.quantityDisplay);
+    const formatted = formatQuantityDisplay(
+        item.quantity,
+        item.quantityDisplay,
+    );
 
     return { ...item, quantityDisplay: formatted !== '' ? formatted : null };
 };
@@ -60,7 +63,10 @@ const stringifyIngredientForCompare = (
  * 数量表示のバリデーションルール
  */
 const quantityDisplayRules = {
-    validate: (value: string | null | undefined, formValues: FormData): true | string => {
+    validate: (
+        value: string | null | undefined,
+        formValues: FormData,
+    ): true | string => {
         if (!(formValues.unit?.requiresQuantity ?? true)) {
             return true;
         }
@@ -109,7 +115,10 @@ export const useIngredientEditForm = ({
         defaultValues: defaultIngredientItem,
     });
     const watchedName = useWatch({ control, name: 'name' });
-    const watchedQuantityDisplay = useWatch({ control, name: 'quantityDisplay' });
+    const watchedQuantityDisplay = useWatch({
+        control,
+        name: 'quantityDisplay',
+    });
     const watchedUnitId = useWatch({ control, name: 'unit.id' });
     const watchedUnit = useWatch({ control, name: 'unit' });
     const watchedCategoryId = useWatch({ control, name: 'categoryId' });
@@ -203,8 +212,8 @@ export const useIngredientEditForm = ({
     }, [watchedUnitId, units, setValue, clearErrors]);
 
     /**
-    * フォームの送信
-    */
+     * フォームの送信
+     */
     const onSubmit = (data: FormData) => {
         const requiresQuantity = data.unit?.requiresQuantity ?? true;
         const { quantity, quantityDisplay } = normalizeQuantityFromDisplay(
@@ -220,43 +229,43 @@ export const useIngredientEditForm = ({
      */
     const handleQuantityChange =
         (onChange: (value: string | null) => void) =>
-            (e: React.ChangeEvent<HTMLInputElement>) => {
-                const val = e.target.value;
-                onChange(val === '' ? null : val);
-                clearErrors('quantityDisplay');
-            };
+        (e: React.ChangeEvent<HTMLInputElement>) => {
+            const val = e.target.value;
+            onChange(val === '' ? null : val);
+            clearErrors('quantityDisplay');
+        };
 
     /**
      * 数量表示の入力フォーカスを外した時の処理
      */
     const handleQuantityBlur =
         (onChange: (value: string | null) => void) =>
-            async (e: React.FocusEvent<HTMLInputElement>) => {
-                const text = e.target.value;
-                const trimmed = text.trim();
+        async (e: React.FocusEvent<HTMLInputElement>) => {
+            const text = e.target.value;
+            const trimmed = text.trim();
 
-                // 空文字の場合は何もしない
-                if (trimmed === '') {
-                    onChange(null);
-                    clearErrors('quantityDisplay');
+            // 空文字の場合は何もしない
+            if (trimmed === '') {
+                onChange(null);
+                clearErrors('quantityDisplay');
+                return;
+            }
+
+            const parsed = parseQuantityDisplayToNumber(trimmed);
+            if (parsed === null) {
+                // 入力途中状態の場合は何もしない
+                if (isPartialQuantityInput(trimmed)) {
                     return;
                 }
+            }
+            // パースできた場合は表示を正規化
+            else {
+                onChange(normalizeQuantityDisplay(trimmed, parsed));
+            }
 
-                const parsed = parseQuantityDisplayToNumber(trimmed);
-                if (parsed === null) {
-                    // 入力途中状態の場合は何もしない
-                    if (isPartialQuantityInput(trimmed)) {
-                        return;
-                    }
-                }
-                // パースできた場合は表示を正規化
-                else {
-                    onChange(normalizeQuantityDisplay(trimmed, parsed));
-                }
-
-                // バリデーションを実行
-                await trigger('quantityDisplay');
-            };
+            // バリデーションを実行
+            await trigger('quantityDisplay');
+        };
 
     return {
         control,

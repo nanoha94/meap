@@ -28,5 +28,4 @@ export const COLOR_VARIANT = {
     ALERT: 'alert',
     SUCCESS: 'success',
 } as const;
-export type ColorVariant =
-    (typeof COLOR_VARIANT)[keyof typeof COLOR_VARIANT];
+export type ColorVariant = (typeof COLOR_VARIANT)[keyof typeof COLOR_VARIANT];

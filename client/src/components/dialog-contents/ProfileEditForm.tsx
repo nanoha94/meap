@@ -13,7 +13,6 @@ import { ProfileEditFormData } from '@/models/user/types';
 import Button from '../Button';
 import { ImageEditField, VerticalRowField } from '../react-hook-form';
 
-
 const ProfileEditForm = () => {
     // store
     const loginUser = useUserStore(state => state.loginUser);
@@ -49,16 +48,24 @@ const ProfileEditForm = () => {
     const isDisabledSendButton = React.useMemo(() => {
         if (watchedName === '') return true;
         const nameUnchanged = watchedName === (loginUser.name ?? '');
-        const avatarUnchanged = watchedAvatarImage?.id === loginUser.avatar.image?.id;
+        const avatarUnchanged =
+            watchedAvatarImage?.id === loginUser.avatar.image?.id;
         return nameUnchanged && avatarUnchanged;
-    }, [watchedName, watchedAvatarImage, loginUser.name, loginUser.avatar.image]);
+    }, [
+        watchedName,
+        watchedAvatarImage,
+        loginUser.name,
+        loginUser.avatar.image,
+    ]);
     useNavigationGuard(!isDisabledSendButton);
 
     /**
      * 閉じる前確認の要否をフォーム状態に合わせて更新
      */
     React.useEffect(() => {
-        updateCurrentDialogConfig({ isCheckBeforeClose: !isDisabledSendButton });
+        updateCurrentDialogConfig({
+            isCheckBeforeClose: !isDisabledSendButton,
+        });
     }, [isDisabledSendButton, updateCurrentDialogConfig]);
 
     /**
@@ -66,27 +73,35 @@ const ProfileEditForm = () => {
      * @param data フォームのデータ
      */
     const onSubmit = async (data: ProfileEditFormData) => {
-        const success = await updateUser({
-            name: data.name,
-            avatar_image_id: data.avatarImage?.id,
-        }, data.avatarImage?.file ?? null);
+        const success = await updateUser(
+            {
+                name: data.name,
+                avatar_image_id: data.avatarImage?.id,
+            },
+            data.avatarImage?.file ?? null,
+        );
         if (!success) return;
         router.refresh();
         closeDialog(false);
     };
 
     return (
-        <form onSubmit={handleSubmit(onSubmit)} className="w-full flex flex-col gap-y-10">
+        <form
+            onSubmit={handleSubmit(onSubmit)}
+            className="w-full flex flex-col gap-y-10"
+        >
             <div className="mx-auto w-full flex flex-col gap-y-4">
                 <div className="relative mx-auto w-[160px] h-auto aspect-square">
-                    {!watchedAvatarImage?.src && <div
-                        className="absolute top-0 left-0 w-full h-full rounded-full overflow-hidden"
-                        dangerouslySetInnerHTML={{
-                            __html: iconAvatarHtml(
-                                loginUser?.avatar.seed ?? '',
-                            ),
-                        }}
-                    />}
+                    {!watchedAvatarImage?.src && (
+                        <div
+                            className="absolute top-0 left-0 w-full h-full rounded-full overflow-hidden"
+                            dangerouslySetInnerHTML={{
+                                __html: iconAvatarHtml(
+                                    loginUser?.avatar.seed ?? '',
+                                ),
+                            }}
+                        />
+                    )}
                     <ImageEditField
                         control={control}
                         name="avatarImage"
@@ -99,12 +114,12 @@ const ProfileEditForm = () => {
                             overlayIconClass: 'p-1.5',
                         }}
                     />
-
                 </div>
                 <VerticalRowField
                     control={control}
                     name="name"
-                    label="ユーザー名">
+                    label="ユーザー名"
+                >
                     {({ value, onChange, id }) => (
                         <input
                             autoFocus

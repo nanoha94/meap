@@ -21,21 +21,14 @@ import {
     BUTTON_TYPE,
     COLOR_VARIANT,
 } from '@/constants';
-import {
-    useAlertDialog,
-    useBillingApi,
-    useDialog,
-} from '@/hooks';
+import { useAlertDialog, useBillingApi, useDialog } from '@/hooks';
 import {
     BillingCheckoutOrderRow,
     IBillingStatus,
     PlanActionButtonConfig,
 } from '@/types';
 import { SQUARE_VERIFICATION_INTENT } from '@/types/vendor/square';
-import {
-    formatYen,
-    getPlanActionButtonConfig,
-} from '@/utils';
+import { formatYen, getPlanActionButtonConfig } from '@/utils';
 import BillingCheckoutPayment from './BillingCheckoutPayment';
 
 interface Props {
@@ -61,17 +54,12 @@ const standardSubscribeOrderRows: BillingCheckoutOrderRow[] = [
     },
 ];
 
-const SubscriptionPlanChange = ({
-    billingStatus,
-}: Props) => {
+const SubscriptionPlanChange = ({ billingStatus }: Props) => {
     const router = useRouter();
     const { openAlertDialog } = useAlertDialog();
     const { closeAllDialogs, openDialog } = useDialog();
-    const {
-        createSubscription,
-        cancelSubscription,
-        resumeSubscription,
-    } = useBillingApi();
+    const { createSubscription, cancelSubscription, resumeSubscription } =
+        useBillingApi();
 
     /**
      * プラン変更を完了する
@@ -117,12 +105,7 @@ const SubscriptionPlanChange = ({
             ),
             maxWidth: 480,
         });
-    }, [
-        billingStatus,
-        completePlanChange,
-        createSubscription,
-        openDialog,
-    ]);
+    }, [billingStatus, completePlanChange, createSubscription, openDialog]);
 
     /**
      * サブスクプランをダウングレードする
@@ -207,7 +190,9 @@ const SubscriptionPlanChange = ({
                     );
                 })}
             </div>
-            <div className="mx-auto w-fit"><PlanChangeHelpLink /></div>
+            <div className="mx-auto w-fit">
+                <PlanChangeHelpLink />
+            </div>
         </div>
     );
 };
@@ -235,9 +220,9 @@ const PlanColumn = ({
             badge={
                 isCurrentPlan
                     ? {
-                        label: '現在のプラン',
-                        colorVariant: COLOR_VARIANT.GRAY,
-                    }
+                          label: '現在のプラン',
+                          colorVariant: COLOR_VARIANT.GRAY,
+                      }
                     : undefined
             }
             header={{
@@ -261,7 +246,8 @@ const PlanColumn = ({
                             variant={actionButtonConfig.variant}
                             colorVariant={actionButtonConfig.colorVariant}
                             disabled={actionButtonConfig.disabled}
-                            onClick={actionButtonConfig.onClick}>
+                            onClick={actionButtonConfig.onClick}
+                        >
                             {actionButtonConfig.label}
                         </Button>
                     )}

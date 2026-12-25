@@ -1,20 +1,20 @@
-"use client";
-import React from "react";
-import dayjs, { Dayjs } from "dayjs";
-import { DAY_OF_WEEK_LIST, DayOfWeek } from "@/constants";
+'use client';
+import React from 'react';
+import dayjs, { Dayjs } from 'dayjs';
+import { DAY_OF_WEEK_LIST, DayOfWeek } from '@/constants';
 
 export const useMonthlyCalendar = (
-    startOfWeek: DayOfWeek, 
+    startOfWeek: DayOfWeek,
     selectedDate: Dayjs,
-    current: {  
-        year: number,
-        month: number,
+    current: {
+        year: number;
+        month: number;
     },
     onDateSelect?: (date: Dayjs | ((prev: Dayjs) => Dayjs)) => void,
     onMonthChange?: (year: number, month: number, day?: number) => void,
 ) => {
-      // 曜日のリスト
-      const dayOfWeeks = React.useMemo(
+    // 曜日のリスト
+    const dayOfWeeks = React.useMemo(
         () => [
             ...DAY_OF_WEEK_LIST.slice(startOfWeek),
             ...DAY_OF_WEEK_LIST.slice(0, startOfWeek),
@@ -33,7 +33,6 @@ export const useMonthlyCalendar = (
         [selectedDate],
     );
 
-    
     /**
      * 日付のリスト
      */
@@ -93,7 +92,7 @@ export const useMonthlyCalendar = (
                 .add(1, 'month');
             onMonthChangeRef.current(next.year(), next.month() + 1);
         } else {
-            onDateSelectRef.current?.((prev) => prev.add(1, 'month'));
+            onDateSelectRef.current?.(prev => prev.add(1, 'month'));
         }
     }, [current.year, current.month]);
 
@@ -112,7 +111,7 @@ export const useMonthlyCalendar = (
                 .add(-1, 'month');
             onMonthChangeRef.current(prev.year(), prev.month() + 1);
         } else {
-            onDateSelectRef.current?.((prev) => prev.add(-1, 'month'));
+            onDateSelectRef.current?.(prev => prev.add(-1, 'month'));
         }
     }, [current.year, current.month]);
 
@@ -120,13 +119,17 @@ export const useMonthlyCalendar = (
     React.useEffect(() => {
         if (current.year !== undefined && current.month !== undefined) {
             onDateSelectRef.current?.(prev => {
-                const newMonthStart = dayjs().year(current.year).month(current.month - 1);
-                const day = Math.min(prev.date(), newMonthStart.endOf('month').date());
+                const newMonthStart = dayjs()
+                    .year(current.year)
+                    .month(current.month - 1);
+                const day = Math.min(
+                    prev.date(),
+                    newMonthStart.endOf('month').date(),
+                );
                 return newMonthStart.date(day);
             });
         }
     }, [current.year, current.month]);
-
 
     return {
         dayOfWeeks,

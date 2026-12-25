@@ -22,7 +22,9 @@ export const createRecipeDetailMetadata = async (
     return createPageMetadata(pageTitle, { path: `/recipe/${id}` });
 };
 
-export const createRecipeEditMetadata = async (id: string): Promise<Metadata> => {
+export const createRecipeEditMetadata = async (
+    id: string,
+): Promise<Metadata> => {
     const name = await fetchRecipeName(id);
     const pageTitle = name ? `${name}の編集` : METADATA.PAGE.RECIPE_EDIT;
 

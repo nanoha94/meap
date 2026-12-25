@@ -36,8 +36,7 @@ import {
 
 const sectionTitleClassName = 'text-lg';
 
-const cardClassName =
-    'rounded-lg bg-white p-5 shadow-card';
+const cardClassName = 'rounded-lg bg-white p-5 shadow-card';
 
 const usageRowClassName =
     'pb-1/2 flex items-end justify-between gap-x-4 border-b border-gray-border';
@@ -58,9 +57,7 @@ const BillingPage = ({ billingStatus, billingInvoices }: Props) => {
                 {/* AI 利用状況 */}
                 <AiUsageSection />
                 {/* 支払い設定 */}
-                <PaymentSettingsSection
-                    billingStatus={billingStatus}
-                />
+                <PaymentSettingsSection billingStatus={billingStatus} />
                 {/* 次回のお支払い予定 */}
                 <UpcomingInvoiceSection
                     upcomingInvoice={billingInvoices?.upcomingInvoice ?? null}
@@ -81,9 +78,7 @@ interface CurrentPlanSectionProps {
     billingStatus: IBillingStatus | null;
 }
 
-const CurrentPlanSection = ({
-    billingStatus,
-}: CurrentPlanSectionProps) => {
+const CurrentPlanSection = ({ billingStatus }: CurrentPlanSectionProps) => {
     const planDetail = billingStatus
         ? BILLING_PLAN_DETAILS[billingStatus.plan]
         : null;
@@ -91,7 +86,7 @@ const CurrentPlanSection = ({
     return (
         <section className={cardClassName}>
             {planDetail && billingStatus && (
-                <div className='flex flex-col gap-y-4'>
+                <div className="flex flex-col gap-y-4">
                     <div className="flex items-start justify-between gap-x-4">
                         <div>
                             <span className="mb-1 text-sm text-gray-main">
@@ -102,9 +97,7 @@ const CurrentPlanSection = ({
                             </h2>
                         </div>
                         <div className="pc-only-sm">
-                            <PlanManageButtons
-                                billingStatus={billingStatus}
-                            />
+                            <PlanManageButtons billingStatus={billingStatus} />
                         </div>
                     </div>
                     <ul className="flex flex-col gap-y-2 text-base leading-relaxed">
@@ -123,9 +116,7 @@ const CurrentPlanSection = ({
                     {billingStatus.pendingPlanChange && (
                         <PendingPlanChangeNote
                             currentPlanLabel={planDetail.label}
-                            pendingPlanChange={
-                                billingStatus.pendingPlanChange
-                            }
+                            pendingPlanChange={billingStatus.pendingPlanChange}
                             size="base"
                         />
                     )}
@@ -149,7 +140,8 @@ const AiUsageSection = () => {
                 <dl className="flex flex-col gap-y-2">
                     <div className={usageRowClassName}>
                         <dt className="text-base">
-                            月間枠残り<br className="sm:hidden" />
+                            月間枠残り
+                            <br className="sm:hidden" />
                             {aiUsageStatus.resetsAt && (
                                 <>
                                     （
@@ -180,19 +172,13 @@ interface PlanManageButtonsProps {
     billingStatus: IBillingStatus | null;
 }
 
-const PlanManageButtons = ({
-    billingStatus,
-}: PlanManageButtonsProps) => {
+const PlanManageButtons = ({ billingStatus }: PlanManageButtonsProps) => {
     const { openDialog } = useDialog();
 
     const handleOpenPlanChangeDialog = React.useCallback(() => {
         openDialog({
             title: 'プランを選択',
-            children: (
-                <SubscriptionPlanChange
-                    billingStatus={billingStatus}
-                />
-            ),
+            children: <SubscriptionPlanChange billingStatus={billingStatus} />,
             maxWidth: 800,
         });
     }, [openDialog, billingStatus]);
@@ -210,13 +196,15 @@ const PlanManageButtons = ({
             <Button
                 type={BUTTON_TYPE.BUTTON}
                 onClick={handleOpenPlanChangeDialog}
-                className="text-nowrap !w-fit">
+                className="text-nowrap !w-fit"
+            >
                 プランを変更
             </Button>
             <Button
                 type={BUTTON_TYPE.BUTTON}
                 onClick={handleOpenPackPurchaseDialog}
-                className="text-nowrap !w-fit">
+                className="text-nowrap !w-fit"
+            >
                 買い切りパックを購入
             </Button>
         </div>
@@ -236,9 +224,9 @@ const PaymentSettingsSection = ({
 
     const cardExpiration = billingStatus
         ? formatCardExpiration(
-            billingStatus.pmExpMonth,
-            billingStatus.pmExpYear,
-        )
+              billingStatus.pmExpMonth,
+              billingStatus.pmExpYear,
+          )
         : null;
 
     const canChangePaymentMethod =
@@ -261,7 +249,7 @@ const PaymentSettingsSection = ({
                     orderRows={[]}
                     orderNote=""
                     submitButtonText="カードを更新"
-                    onSubmit={async (cardToken) => {
+                    onSubmit={async cardToken => {
                         if (!cardToken) {
                             return false;
                         }
@@ -285,7 +273,7 @@ const PaymentSettingsSection = ({
                     {canChangePaymentMethod && (
                         <Button
                             type={BUTTON_TYPE.BUTTON}
-                            className='!w-fit'
+                            className="!w-fit"
                             onClick={handleOpenCardUpdateDialog}
                         >
                             支払い方法を変更
@@ -314,17 +302,14 @@ const PaymentSettingsSection = ({
                         )}
                     </div>
                 ) : (
-                    <p>
-                        支払い方法が設定されていません
-                    </p>
+                    <p>支払い方法が設定されていません</p>
                 )}
-
             </div>
             <div className="sp-only-sm mt-4">
                 {canChangePaymentMethod && (
                     <Button
                         type={BUTTON_TYPE.BUTTON}
-                        className='!w-fit'
+                        className="!w-fit"
                         onClick={handleOpenCardUpdateDialog}
                     >
                         支払い方法を変更
@@ -359,13 +344,10 @@ const UpcomingInvoiceSection = ({
                             {upcomingInvoice.lines.map((line, index) => (
                                 <div
                                     key={`${line.description}-${index}`}
-                                    className="flex items-start justify-between gap-x-5 border-b border-gray-border pb-1/2">
-                                    <dt>
-                                        {line.description}
-                                    </dt>
-                                    <dd>
-                                        {formatYen(line.amount)}
-                                    </dd>
+                                    className="flex items-start justify-between gap-x-5 border-b border-gray-border pb-1/2"
+                                >
+                                    <dt>{line.description}</dt>
+                                    <dd>{formatYen(line.amount)}</dd>
                                 </div>
                             ))}
                         </dl>
@@ -379,7 +361,11 @@ const UpcomingInvoiceSection = ({
                             <>
                                 <div className="flex items-center justify-between gap-x-8">
                                     <dt>合計（税抜き）</dt>
-                                    <dd>{formatYen(upcomingInvoice.subtotalExcludingTax)}</dd>
+                                    <dd>
+                                        {formatYen(
+                                            upcomingInvoice.subtotalExcludingTax,
+                                        )}
+                                    </dd>
                                 </div>
                                 <div className="flex items-center justify-between gap-x-8">
                                     <dt>消費税（10%）</dt>
@@ -404,9 +390,7 @@ const UpcomingInvoiceSection = ({
                     )}
                 </p>
             ) : (
-                <p>
-                    予定されているお支払いはありません
-                </p>
+                <p>予定されているお支払いはありません</p>
             )}
         </section>
     );
@@ -446,12 +430,13 @@ const PastInvoicesSection = ({ pastInvoices }: PastInvoicesSectionProps) => {
      */
     const activeMonth = months.includes(selectedMonth)
         ? selectedMonth
-        : months[0] ?? '';
+        : (months[0] ?? '');
 
     /**
      * 選択された月の請求履歴
      */
-    const filteredInvoices: IBillingPastInvoice[] = invoicesByMonth.get(activeMonth) ?? [];
+    const filteredInvoices: IBillingPastInvoice[] =
+        invoicesByMonth.get(activeMonth) ?? [];
 
     return (
         <section className={cardClassName}>
@@ -462,7 +447,8 @@ const PastInvoicesSection = ({ pastInvoices }: PastInvoicesSectionProps) => {
                         <select
                             value={activeMonth}
                             onChange={e => setSelectedMonth(e.target.value)}
-                            className="cursor-pointer appearance-none rounded-lg border border-gray-main bg-white py-1.5 pl-3 pr-8 text-base">
+                            className="cursor-pointer appearance-none rounded-lg border border-gray-main bg-white py-1.5 pl-3 pr-8 text-base"
+                        >
                             {months.map(month => (
                                 <option key={month} value={month}>
                                     {dayjs(month).format('YYYY年M月')}
@@ -480,21 +466,22 @@ const PastInvoicesSection = ({ pastInvoices }: PastInvoicesSectionProps) => {
                     {filteredInvoices.map(invoice => (
                         <li
                             key={invoice.id}
-                            className="pb-1/2 flex items-end justify-between gap-x-4 border-b border-gray-border">
+                            className="pb-1/2 flex items-end justify-between gap-x-4 border-b border-gray-border"
+                        >
                             <div className="flex flex-col">
                                 <span>{formatDisplayDate(invoice.date)}</span>
-                                <span className='text-sm'>
+                                <span className="text-sm">
                                     {invoice.description}
                                 </span>
                             </div>
-                            <span className="text-nowrap">{formatYen(invoice.total)}</span>
+                            <span className="text-nowrap">
+                                {formatYen(invoice.total)}
+                            </span>
                         </li>
                     ))}
                 </ul>
             ) : (
-                <p>
-                    この月の請求はありません
-                </p>
+                <p>この月の請求はありません</p>
             )}
         </section>
     );

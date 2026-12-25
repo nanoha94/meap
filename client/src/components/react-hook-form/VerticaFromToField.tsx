@@ -51,12 +51,13 @@ const VerticaFromToField = <T extends FieldValues>({
 
     const toRules: RegisterOptions<T> = {
         ...rules,
-        ...(rangeValidate && getValues && {
-            validate: (toValue) => {
-                const fromValue = getValues(fromName);
-                return rangeValidate(fromValue, toValue);
-            },
-        }),
+        ...(rangeValidate &&
+            getValues && {
+                validate: toValue => {
+                    const fromValue = getValues(fromName);
+                    return rangeValidate(fromValue, toValue);
+                },
+            }),
     };
 
     return (
@@ -64,7 +65,9 @@ const VerticaFromToField = <T extends FieldValues>({
             <div className="flex flex-col gap-y-1">
                 <label>
                     {label}
-                    {required && <span className="text-alert-main">（必須）</span>}
+                    {required && (
+                        <span className="text-alert-main">（必須）</span>
+                    )}
                 </label>
                 {memo && <p className="text-xs">{memo}</p>}
             </div>

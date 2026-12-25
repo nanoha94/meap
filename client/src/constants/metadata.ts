@@ -41,8 +41,7 @@ export const METADATA = {
     PAGE_DESCRIPTION: {
         PRIVACY:
             'meap のプライバシーポリシー。お客様から取得する個人情報の項目、利用目的、第三者提供、安全管理措置、お問い合わせ窓口等について記載しています。',
-        TERMS:
-            'meap の利用規約。本サービスをご利用いただく際の条件、お客様が登録するコンテンツの取扱い、グループ共有機能、禁止事項、免責事項等について記載しています。',
+        TERMS: 'meap の利用規約。本サービスをご利用いただく際の条件、お客様が登録するコンテンツの取扱い、グループ共有機能、禁止事項、免責事項等について記載しています。',
         LEGAL_COMMERCIAL:
             'meap の特定商取引法に基づく表記。事業者、連絡先、有料プラン・追加パックの価格、支払方法、解約条件等について記載しています。',
         HELP_PLAN_CHANGE:
@@ -113,7 +112,11 @@ export const createPageMetadata = (
         title: { absolute: formattedTitle },
         description: pageDescription,
         robots: getRobotsMetadata(),
-        openGraph: getSiteOpenGraph(formattedTitle, pageDescription, options.path),
+        openGraph: getSiteOpenGraph(
+            formattedTitle,
+            pageDescription,
+            options.path,
+        ),
         twitter: getSiteTwitter(formattedTitle, pageDescription),
     };
 };

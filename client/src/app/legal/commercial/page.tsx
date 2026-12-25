@@ -22,12 +22,14 @@ const Page = () => {
         <div className="min-h-dvh bg-primary-background text-black">
             <header
                 className="sticky z-30 top-0 bg-white backdrop-blur-sm"
-                style={{ boxShadow: 'inset 0 -1px 3px 0 rgba(0, 0, 0, 10%)' }}>
+                style={{ boxShadow: 'inset 0 -1px 3px 0 rgba(0, 0, 0, 10%)' }}
+            >
                 <div className="flex justify-center px-4 sm:px-6">
                     <div className="flex w-full max-w-5xl items-center justify-between gap-4 py-3">
                         <Link
                             href={LINK_TO.LP}
-                            className="flex items-center gap-2 text-primary-main transition-opacity hover:opacity-80">
+                            className="flex items-center gap-2 text-primary-main transition-opacity hover:opacity-80"
+                        >
                             <Image
                                 src="/images/meap-logo.png"
                                 alt="meap"
@@ -55,29 +57,23 @@ const Page = () => {
 
                     <div className="rounded-md bg-white p-4 shadow-card">
                         <dl className="grid grid-cols-1 gap-y-4 sm:grid-cols-[160px_1fr] sm:gap-x-4 sm:gap-y-5">
-                            <Row label="事業者名">
-                                {LEGAL.TRADE_NAME}
-                            </Row>
-                            <Row label="代表者">
-                                {LEGAL.OPERATOR_NAME}
-                            </Row>
-                            <Row label="所在地">
-                                {LEGAL.ADDRESS}
-                            </Row>
-                            <Row label="電話番号">
-                                {LEGAL.PHONE_DISCLOSURE}
-                            </Row>
+                            <Row label="事業者名">{LEGAL.TRADE_NAME}</Row>
+                            <Row label="代表者">{LEGAL.OPERATOR_NAME}</Row>
+                            <Row label="所在地">{LEGAL.ADDRESS}</Row>
+                            <Row label="電話番号">{LEGAL.PHONE_DISCLOSURE}</Row>
                             <Row label="メールアドレス">
                                 <a
                                     href={`mailto:${LEGAL.SUPPORT_EMAIL}`}
-                                    className="text-primary-main underline">
+                                    className="text-primary-main underline"
+                                >
                                     {LEGAL.SUPPORT_EMAIL}
                                 </a>
                             </Row>
                             <Row label="サービスURL">
                                 <a
                                     href={FRONTEND_BASE_URL}
-                                    className="break-all text-primary-main underline">
+                                    className="break-all text-primary-main underline"
+                                >
                                     {FRONTEND_BASE_URL}
                                 </a>
                             </Row>
@@ -93,9 +89,7 @@ const Page = () => {
                             <Row label="商品代金以外の必要料金">
                                 インターネット接続に必要な通信料等は、お客様のご負担となります。
                             </Row>
-                            <Row label="支払方法">
-                                クレジットカード
-                            </Row>
+                            <Row label="支払方法">クレジットカード</Row>
                             <Row label="支払時期">
                                 <ul className="list-disc pl-5 [&>li:not(:last-child)]:mb-1">
                                     <li>
@@ -119,13 +113,15 @@ const Page = () => {
                                         有料プランの解約は、本サービス内の「プラン管理」画面から行えます。解約後も次回の更新日までは有料プランをご利用いただけます。詳細は
                                         <Link
                                             href={LINK_TO.HELP.PLAN_CHANGE}
-                                            className="text-primary-main underline">
+                                            className="text-primary-main underline"
+                                        >
                                             プラン変更の仕組み
                                         </Link>
                                         および
                                         <Link
                                             href={LINK_TO.TERMS}
-                                            className="text-primary-main underline">
+                                            className="text-primary-main underline"
+                                        >
                                             利用規約
                                         </Link>
                                         第4条をご確認ください。
@@ -136,8 +132,8 @@ const Page = () => {
                                 </div>
                             </Row>
                             <Row label="動作環境">
-                                本サービスは、Chrome、Safari、Microsoft
-                                Edge 等の最新版ブラウザでの利用を推奨しています。
+                                本サービスは、Chrome、Safari、Microsoft Edge
+                                等の最新版ブラウザでの利用を推奨しています。
                             </Row>
                         </dl>
                     </div>

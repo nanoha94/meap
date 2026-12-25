@@ -24,7 +24,6 @@ const LoginLinks = () => {
                 </Link>
             ) : (
                 <>
-
                     <Link
                         href={LINK_TO.REGISTER}
                         className={`${getLinkButtonClassName()} text-sm md:text-base`}

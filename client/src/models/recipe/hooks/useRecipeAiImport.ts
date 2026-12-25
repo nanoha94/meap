@@ -23,7 +23,11 @@ import {
     getItemsInCategory,
 } from '@/utils';
 import { DEFAULT_RECIPE_STEP } from '../constants';
-import { RecipeAiImportFormData, RecipeEditFormData, RecipeStepEditFormData } from '../types';
+import {
+    RecipeAiImportFormData,
+    RecipeEditFormData,
+    RecipeStepEditFormData,
+} from '../types';
 
 /**
  * マスター名を正規化する
@@ -205,9 +209,7 @@ export const useRecipeAiImport = () => {
 
             const missingNames = parsedIngredients
                 .map(ingredient => ingredient.categoryName.trim())
-                .filter(
-                    name => name && !findMasterByName(categories, name),
-                )
+                .filter(name => name && !findMasterByName(categories, name))
                 .filter((name, index, names) => names.indexOf(name) === index); // 重複排除
 
             if (missingNames.length === 0) {
@@ -262,10 +264,7 @@ export const useRecipeAiImport = () => {
     const applyParsedRecipeToForm = React.useCallback(
         (
             formData: RecipeAiImportFormData,
-            methods: Pick<
-                UseFormReturn<RecipeEditFormData>,
-                'setValue'
-            >,
+            methods: Pick<UseFormReturn<RecipeEditFormData>, 'setValue'>,
         ): void => {
             const { setValue } = methods;
 

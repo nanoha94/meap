@@ -31,8 +31,8 @@ const findKnownFraction = (
     for (const fraction of KNOWN_FRACTIONS) {
         if (isNearlyEqual(rounded, fraction.value)) {
             return {
-                numerator: fraction.numerator,      // 分子
-                denominator: fraction.denominator,  // 分母
+                numerator: fraction.numerator, // 分子
+                denominator: fraction.denominator, // 分母
             };
         }
     }
@@ -49,9 +49,7 @@ const formatAsDecimal = (value: number): string => {
     }
 
     // 小数第10位までの文字列を取得し、末尾の0を削除する
-    return rounded
-        .toFixed(10)
-        .replace(/\.?0+$/, '');
+    return rounded.toFixed(10).replace(/\.?0+$/, '');
 };
 
 /** 帯分数の区切り文字を入力表記から判定する（判定不能時は「と」） */
@@ -70,7 +68,7 @@ const detectMixedFractionSeparator = (text: string): string => {
 };
 
 /** 分数表記にフォーマットする
- * 
+ *
  * @param value 数量
  * @param separator 帯分数の区切り（デフォルト「と」）
  * @returns 分数表記。負数・10以上は null
@@ -117,9 +115,7 @@ const formatAsFraction = (
  * @param text 入力文字列
  * @returns 'fraction' | 'decimal' | 'integer'。空欄・判定不能は null
  */
-const detectQuantityNotation = (
-    text: string,
-): QuantityNotation | null => {
+const detectQuantityNotation = (text: string): QuantityNotation | null => {
     const trimmed = sanitizeQuantityDisplayInput(text);
 
     if (trimmed === '') {
@@ -159,7 +155,8 @@ const pairFromQuantity = (
     }
 
     const separator = mixedFractionSeparator ?? MIXED_FRACTION_SEPARATOR_TO;
-    const display = formatAsFraction(quantity, separator) ?? formatAsDecimal(quantity);
+    const display =
+        formatAsFraction(quantity, separator) ?? formatAsDecimal(quantity);
 
     return {
         quantity,
@@ -197,7 +194,7 @@ export const parseQuantityDisplayToNumber = (text: string): number | null => {
     // 帯分数（スペース区切り）の場合
     const mixedFractionMatch = trimmed.match(/^(\d+)\s+(\d+)\/(\d+)$/);
     if (mixedFractionMatch) {
-        const whole = Number(mixedFractionMatch[1]);    // 整数部分
+        const whole = Number(mixedFractionMatch[1]); // 整数部分
         const numerator = Number(mixedFractionMatch[2]); // 分子
         const denominator = Number(mixedFractionMatch[3]); // 分母
 
@@ -215,7 +212,7 @@ export const parseQuantityDisplayToNumber = (text: string): number | null => {
         const numerator = Number(fractionMatch[1]); // 分子
         const denominator = Number(fractionMatch[2]); // 分母
 
-        // 分母が0の場合は null を返す  
+        // 分母が0の場合は null を返す
         if (denominator === 0) {
             return null;
         }
@@ -303,7 +300,6 @@ export const normalizeQuantityDisplay = (
     return null;
 };
 
-
 /**
  * quantityDisplay 入力から quantity / quantityDisplay のペアを正規化する
  * display が空・不正のときは quantity から補完する（クライアント用・非 strict）
@@ -317,12 +313,12 @@ export const normalizeQuantityFromDisplay = (
         return { quantity: null, quantityDisplay: null };
     }
 
-    const trimmed = quantityDisplay != null
-        ? sanitizeQuantityDisplayInput(quantityDisplay)
-        : '';
-    const separatorHint = trimmed !== ''
-        ? detectMixedFractionSeparator(trimmed)
-        : null;
+    const trimmed =
+        quantityDisplay != null
+            ? sanitizeQuantityDisplayInput(quantityDisplay)
+            : '';
+    const separatorHint =
+        trimmed !== '' ? detectMixedFractionSeparator(trimmed) : null;
 
     if (trimmed !== '') {
         const parsed = parseQuantityDisplayToNumber(trimmed);
@@ -385,7 +381,7 @@ export const formatSummedQuantityDisplay = (
     sum: number,
     sources: ReadonlyArray<{ quantityDisplay: string | null }>,
 ): string | null => {
-    const hasDecimal = sources.some((source) => {
+    const hasDecimal = sources.some(source => {
         const trimmed = source.quantityDisplay?.trim() ?? '';
 
         return (
@@ -399,5 +395,8 @@ export const formatSummedQuantityDisplay = (
     }
 
     // 買い物リスト加算では帯分数を常に「と」形式で出力する
-    return formatAsFraction(sum, MIXED_FRACTION_SEPARATOR_TO) ?? formatAsDecimal(sum);
+    return (
+        formatAsFraction(sum, MIXED_FRACTION_SEPARATOR_TO) ??
+        formatAsDecimal(sum)
+    );
 };

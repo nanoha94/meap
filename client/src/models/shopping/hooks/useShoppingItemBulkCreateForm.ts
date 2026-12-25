@@ -1,20 +1,20 @@
-import React from "react";
-import { Dayjs } from "dayjs";
-import { useForm, useWatch } from "react-hook-form";
+import React from 'react';
+import { Dayjs } from 'dayjs';
+import { useForm, useWatch } from 'react-hook-form';
 
-import { useDialog } from "@/hooks";
-import { formatIngredient } from "@/models/ingredient";
-import { MealPlanFilterFormData, useMealPlanApi } from "@/models/meal";
-import { IIngredientItem, IMealCategory, IMealPlan } from "@/types";
-import { formatSummedQuantityDisplay, sumQuantities } from "@/utils";
+import { useDialog } from '@/hooks';
+import { formatIngredient } from '@/models/ingredient';
+import { MealPlanFilterFormData, useMealPlanApi } from '@/models/meal';
+import { IIngredientItem, IMealCategory, IMealPlan } from '@/types';
+import { formatSummedQuantityDisplay, sumQuantities } from '@/utils';
 import {
     ShoppingItemBulkCreateFormData,
     ShoppingItemBulkCreateFormItem,
-} from "../types";
-import { useShoppingItemApi } from "./useShoppingItemApi";
-import { useShoppingStore } from "./useShoppingStores";
+} from '../types';
+import { useShoppingItemApi } from './useShoppingItemApi';
+import { useShoppingStore } from './useShoppingStores';
 
-type BulkCreateIngredient = ShoppingItemBulkCreateFormItem["ingredient"];
+type BulkCreateIngredient = ShoppingItemBulkCreateFormItem['ingredient'];
 
 const pickBulkCreateIngredient = (
     ingredient: IIngredientItem,
@@ -31,7 +31,7 @@ const pickBulkCreateIngredient = (
  * @returns マージキー
  */
 const getMergeKey = (ingredient: BulkCreateIngredient): string =>
-    `${ingredient.name}\0${ingredient.unit?.id ?? ""}`;
+    `${ingredient.name}\0${ingredient.unit?.id ?? ''}`;
 
 /**
  * タグを重複排除する
@@ -39,11 +39,11 @@ const getMergeKey = (ingredient: BulkCreateIngredient): string =>
  * @returns 重複排除されたタグのリスト
  */
 const dedupeTags = (
-    tags: ShoppingItemBulkCreateFormItem["tags"],
-): ShoppingItemBulkCreateFormItem["tags"] => {
+    tags: ShoppingItemBulkCreateFormItem['tags'],
+): ShoppingItemBulkCreateFormItem['tags'] => {
     const seen = new Set<string>();
 
-    return tags.filter((tag) => {
+    return tags.filter(tag => {
         if (seen.has(tag.name)) {
             return false;
         }
@@ -60,7 +60,7 @@ const dedupeTags = (
  */
 const mergeBulkCreateItems = (
     items: ShoppingItemBulkCreateFormItem[],
-): Array<{ name: string; tags: ShoppingItemBulkCreateFormItem["tags"] }> => {
+): Array<{ name: string; tags: ShoppingItemBulkCreateFormItem['tags'] }> => {
     const groups = new Map<string, ShoppingItemBulkCreateFormItem[]>();
 
     for (const item of items) {
@@ -70,38 +70,40 @@ const mergeBulkCreateItems = (
         groups.set(key, group);
     }
 
-    return Array.from(groups.values()).map((groupItems) => {
+    return Array.from(groups.values()).map(groupItems => {
         const baseIngredient = groupItems[0].ingredient;
-        const allCanSum = groupItems.every((item) =>
-            item.ingredient.unit?.requiresQuantity === true && item.ingredient.quantity != null
+        const allCanSum = groupItems.every(
+            item =>
+                item.ingredient.unit?.requiresQuantity === true &&
+                item.ingredient.quantity != null,
         );
 
         const mergedIngredient: BulkCreateIngredient = allCanSum
             ? (() => {
-                const sum = sumQuantities(
-                    groupItems.map((item) => item.ingredient.quantity!),
-                );
+                  const sum = sumQuantities(
+                      groupItems.map(item => item.ingredient.quantity!),
+                  );
 
-                return {
-                    ...baseIngredient,
-                    quantity: sum,
-                    quantityDisplay: formatSummedQuantityDisplay(
-                        sum,
-                        groupItems.map((item) => ({
-                            quantityDisplay: item.ingredient.quantityDisplay,
-                        })),
-                    ),
-                };
-            })()
+                  return {
+                      ...baseIngredient,
+                      quantity: sum,
+                      quantityDisplay: formatSummedQuantityDisplay(
+                          sum,
+                          groupItems.map(item => ({
+                              quantityDisplay: item.ingredient.quantityDisplay,
+                          })),
+                      ),
+                  };
+              })()
             : {
-                ...baseIngredient,
-                quantity: null,
-                quantityDisplay: null,
-            };
+                  ...baseIngredient,
+                  quantity: null,
+                  quantityDisplay: null,
+              };
 
         return {
             name: formatIngredient(mergedIngredient as IIngredientItem),
-            tags: dedupeTags(groupItems.flatMap((item) => item.tags)),
+            tags: dedupeTags(groupItems.flatMap(item => item.tags)),
         };
     });
 };
@@ -115,16 +117,18 @@ const mergeBulkCreateItems = (
  * @returns アイテムが選択されているかどうか
  */
 function isItemChecked(
-    items: ShoppingItemBulkCreateFormData["items"],
+    items: ShoppingItemBulkCreateFormData['items'],
     name: string,
     recipe: { id: string; name: string },
     mealId: string,
 ) {
     return items.some(
-        (v) =>
+        v =>
             v.name === name &&
             v.mealId === mealId &&
-            v.tags.some((tag) => tag.name === recipe.name && tag.id === recipe.id),
+            v.tags.some(
+                tag => tag.name === recipe.name && tag.id === recipe.id,
+            ),
     );
 }
 
@@ -142,13 +146,14 @@ export const useShoppingItemBulkCreateForm = () => {
     const [mealPlans, setMealPlans] = React.useState<IMealPlan[]>([]);
     const [dateList, setDateList] = React.useState<Dayjs[]>([]);
 
-    const { control, handleSubmit, setValue } = useForm<ShoppingItemBulkCreateFormData>({
-        defaultValues: {
-            categoryId: categories.find(v => v.isDefault)?.id,
-            items: [],
-        },
-    });
-    const watchedItems = useWatch({ control, name: "items" });
+    const { control, handleSubmit, setValue } =
+        useForm<ShoppingItemBulkCreateFormData>({
+            defaultValues: {
+                categoryId: categories.find(v => v.isDefault)?.id,
+                items: [],
+            },
+        });
+    const watchedItems = useWatch({ control, name: 'items' });
 
     /**
      * 献立プランを検索する
@@ -170,11 +175,10 @@ export const useShoppingItemBulkCreateForm = () => {
         setDateList(dates);
     }, []);
 
-
     /**
-   * 送信ボタンの無効化判定
-   * アイテムが選択されていない場合は送信ボタンを無効化
-   */
+     * 送信ボタンの無効化判定
+     * アイテムが選択されていない場合は送信ボタンを無効化
+     */
     const isDisabledSendButton = React.useMemo(() => {
         return (watchedItems ?? []).length <= 0;
     }, [watchedItems]);
@@ -203,20 +207,22 @@ export const useShoppingItemBulkCreateForm = () => {
             const current = watchedItems ?? [];
             if (isItemChecked(current, name, recipe, mealId)) {
                 setValue(
-                    "items",
+                    'items',
                     current.filter(
-                        (v) =>
+                        v =>
                             !(
                                 v.name === name &&
                                 v.mealId === mealId &&
                                 v.tags.some(
-                                    (tag) => tag.name === recipe.name && tag.id === recipe.id,
+                                    tag =>
+                                        tag.name === recipe.name &&
+                                        tag.id === recipe.id,
                                 )
                             ),
                     ),
                 );
             } else {
-                setValue("items", [
+                setValue('items', [
                     ...current,
                     {
                         name,
@@ -238,23 +244,32 @@ export const useShoppingItemBulkCreateForm = () => {
     const handleSelectAll = React.useCallback(
         (mealPlan: IMealPlan, mealCategory: IMealCategory) => {
             const current = watchedItems ?? [];
-            const mealsInCategory = mealPlan.meals.filter((m) => m.categoryId === mealCategory.id);
-            setValue("items", [
+            const mealsInCategory = mealPlan.meals.filter(
+                m => m.categoryId === mealCategory.id,
+            );
+            setValue('items', [
                 ...current,
-                ...mealsInCategory.flatMap((meal) =>
+                ...mealsInCategory.flatMap(meal =>
                     (meal.ingredients ?? [])
                         .filter(
-                            (ingredient) =>
-                                !isItemChecked(current, formatIngredient(ingredient), {
-                                    id: meal.recipeId,
-                                    name: meal.recipeName,
-                                }, meal.id),
+                            ingredient =>
+                                !isItemChecked(
+                                    current,
+                                    formatIngredient(ingredient),
+                                    {
+                                        id: meal.recipeId,
+                                        name: meal.recipeName,
+                                    },
+                                    meal.id,
+                                ),
                         )
-                        .map((ingredient) => ({
+                        .map(ingredient => ({
                             name: formatIngredient(ingredient),
                             ingredient: pickBulkCreateIngredient(ingredient),
                             mealId: meal.id,
-                            tags: [{ id: meal.recipeId, name: meal.recipeName }],
+                            tags: [
+                                { id: meal.recipeId, name: meal.recipeName },
+                            ],
                         })),
                 ),
             ]);
@@ -270,18 +285,21 @@ export const useShoppingItemBulkCreateForm = () => {
     const handleUnselectAll = React.useCallback(
         (mealPlan: IMealPlan, mealCategory: IMealCategory) => {
             const current = watchedItems ?? [];
-            const mealsInCategory = mealPlan.meals.filter((m) => m.categoryId === mealCategory.id);
+            const mealsInCategory = mealPlan.meals.filter(
+                m => m.categoryId === mealCategory.id,
+            );
             setValue(
-                "items",
+                'items',
                 current.filter(
-                    (item) =>
-                        !mealsInCategory.some((meal) =>
+                    item =>
+                        !mealsInCategory.some(meal =>
                             (meal.ingredients ?? []).some(
-                                (ingredient) =>
-                                    item.name === formatIngredient(ingredient) &&
+                                ingredient =>
+                                    item.name ===
+                                        formatIngredient(ingredient) &&
                                     item.mealId === meal.id &&
                                     item.tags.some(
-                                        (tag) =>
+                                        tag =>
                                             tag.id === meal.recipeId &&
                                             tag.name === meal.recipeName,
                                     ),
@@ -307,7 +325,7 @@ export const useShoppingItemBulkCreateForm = () => {
             mergedItems.map((item, index) => ({
                 name: item.name,
                 categoryId: data.categoryId,
-                tags: item.tags.map((tag) => ({ name: tag.name })),
+                tags: item.tags.map(tag => ({ name: tag.name })),
                 order: baseOrder + index,
                 isPinned: false,
                 isChecked: false,

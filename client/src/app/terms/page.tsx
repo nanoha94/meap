@@ -21,12 +21,14 @@ const Page = () => {
         <div className="min-h-dvh bg-primary-background text-black">
             <header
                 className="sticky z-30 top-0 bg-white backdrop-blur-sm"
-                style={{ boxShadow: 'inset 0 -1px 3px 0 rgba(0, 0, 0, 10%)' }}>
+                style={{ boxShadow: 'inset 0 -1px 3px 0 rgba(0, 0, 0, 10%)' }}
+            >
                 <div className="flex justify-center px-4 sm:px-6">
                     <div className="flex w-full max-w-5xl items-center justify-between gap-4 py-3">
                         <Link
                             href={LINK_TO.LP}
-                            className="flex items-center gap-2 text-primary-main transition-opacity hover:opacity-80">
+                            className="flex items-center gap-2 text-primary-main transition-opacity hover:opacity-80"
+                        >
                             <Image
                                 src="/images/meap-logo.png"
                                 alt="meap"
@@ -48,7 +50,11 @@ const Page = () => {
                     </h1>
 
                     <p className="mb-10 leading-relaxed">
-                        この利用規約（以下「本規約」といいます。）は、屋号「{LEGAL.TRADE_NAME}」（以下「当事業者」といいます。）が提供するサービス「{LEGAL.SERVICE_NAME}」（以下「本サービス」といいます。）の利用条件を定めるものです。本サービスにご登録いただいたお客様（以下「お客様」といいます。）には、本規約に従って本サービスをご利用いただきます。
+                        この利用規約（以下「本規約」といいます。）は、屋号「
+                        {LEGAL.TRADE_NAME}
+                        」（以下「当事業者」といいます。）が提供するサービス「
+                        {LEGAL.SERVICE_NAME}
+                        」（以下「本サービス」といいます。）の利用条件を定めるものです。本サービスにご登録いただいたお客様（以下「お客様」といいます。）には、本規約に従って本サービスをご利用いただきます。
                     </p>
 
                     <Section title="第1条（適用）">
@@ -86,7 +92,10 @@ const Page = () => {
                     <Section title="第4条（利用料金）">
                         <ol className="list-decimal pl-6 [&>li:not(:last-child)]:mb-1">
                             <li>
-                                本サービスは、基本機能をフリープランとして無料で提供します。AI機能等の一部機能については、有料プラン（{standardPlan.label}プラン：月額{standardPlan.price}円・税込）または追加パック（{packPriceSummary}）の購入により利用できます。
+                                本サービスは、基本機能をフリープランとして無料で提供します。AI機能等の一部機能については、有料プラン（
+                                {standardPlan.label}プラン：月額
+                                {standardPlan.price}円・税込）または追加パック（
+                                {packPriceSummary}）の購入により利用できます。
                             </li>
                             <li>
                                 有料プランおよび追加パックの料金・支払方法等の詳細は、当事業者が別途本サービス上に表示するものとし、お客様が当該プランまたは追加パックの利用を申し込み、当事業者がこれを承諾した時点で利用契約が成立するものとします。
@@ -115,7 +124,8 @@ const Page = () => {
                                 お客様は、自己の登録するユーザーコンテンツについて、自らが登録または送信することについての適法な権利を有していること、および当該ユーザーコンテンツが第三者の権利（著作権、商標権、肖像権、パブリシティ権、プライバシー権、名誉権その他の権利を含みます。）を侵害しないことについて、当事業者に対し表明し、保証するものとします。
                             </li>
                             <li>
-                                お客様は、当事業者に対し、本サービスの円滑な提供、システムの構築・改良・メンテナンス、運用上必要な範囲（バックアップ、表示形式の変換、サムネイルの作成、画像メタデータ（Exif 情報等）の除去等を含みます。）に必要な限度で、ユーザーコンテンツを無償・非独占的に使用（複製、翻案、自動公衆送信、送信可能化等を含みます。）する権利を許諾するものとします。
+                                お客様は、当事業者に対し、本サービスの円滑な提供、システムの構築・改良・メンテナンス、運用上必要な範囲（バックアップ、表示形式の変換、サムネイルの作成、画像メタデータ（Exif
+                                情報等）の除去等を含みます。）に必要な限度で、ユーザーコンテンツを無償・非独占的に使用（複製、翻案、自動公衆送信、送信可能化等を含みます。）する権利を許諾するものとします。
                             </li>
                             <li>
                                 当事業者は、ユーザーコンテンツの内容について常時監視する義務を負うものではありません。ただし、ユーザーコンテンツが本規約に違反する、または違反するおそれがあると当事業者が判断した場合、当事業者は事前の通知なく、当該ユーザーコンテンツの全部または一部を削除し、または非公開とすることができます。
@@ -162,9 +172,7 @@ const Page = () => {
                             <li>
                                 当事業者のサービスの運営を妨害するおそれのある行為
                             </li>
-                            <li>
-                                不正アクセスをし、またはこれを試みる行為
-                            </li>
+                            <li>不正アクセスをし、またはこれを試みる行為</li>
                             <li>
                                 自動化された手段（クローラー、スクレイパー、ボット等）により本サービスへ過度な負荷をかける行為
                             </li>
@@ -182,9 +190,7 @@ const Page = () => {
                             <li>
                                 当事業者のサービスに関連して、反社会的勢力に対して直接または間接に利益を供与する行為
                             </li>
-                            <li>
-                                その他、当事業者が不適切と判断する行為
-                            </li>
+                            <li>その他、当事業者が不適切と判断する行為</li>
                         </ol>
                     </Section>
 
@@ -308,7 +314,8 @@ const Page = () => {
                             当事業者は、本サービスの利用によって取得する個人情報については、当事業者「
                             <Link
                                 href={LINK_TO.PRIVACY}
-                                className="text-primary-main underline">
+                                className="text-primary-main underline"
+                            >
                                 プライバシーポリシー
                             </Link>
                             」に従い適切に取り扱うものとします。

@@ -1,15 +1,19 @@
-import { COLOR_VARIANT } from "@/constants";
-import React from "react";
+import { COLOR_VARIANT } from '@/constants';
+import React from 'react';
 
 interface Props {
     label: string;
     colorVariant:
-    | (typeof COLOR_VARIANT)['ACCENT']
-    | (typeof COLOR_VARIANT)['GRAY'];
+        | (typeof COLOR_VARIANT)['ACCENT']
+        | (typeof COLOR_VARIANT)['GRAY'];
     className?: string;
 }
 
-const Label = ({ label, colorVariant = COLOR_VARIANT.GRAY, className }: Props) => {
+const Label = ({
+    label,
+    colorVariant = COLOR_VARIANT.GRAY,
+    className,
+}: Props) => {
     const colorClasses = React.useMemo(() => {
         const colorMappings = {
             accent: 'bg-accent-main text-white',
@@ -19,7 +23,9 @@ const Label = ({ label, colorVariant = COLOR_VARIANT.GRAY, className }: Props) =
     }, [colorVariant]);
 
     return (
-        <span className={`px-3 py-1 text-sm font-bold rounded ${colorClasses} ${className ?? ''}`}>
+        <span
+            className={`px-3 py-1 text-sm font-bold rounded ${colorClasses} ${className ?? ''}`}
+        >
             {label}
         </span>
     );

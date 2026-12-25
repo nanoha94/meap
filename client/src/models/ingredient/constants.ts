@@ -19,12 +19,13 @@ export const defaultIngredientCategory: IIngredientCategory = {
 };
 
 /** レシピ新規作成時のデフォルト食材カテゴリー（「食材」） */
-export const createDefaultRecipeIngredientCategory = (): IIngredientCategory => ({
-    id: `${TMP_ID_PREFIX.INGREDIENT_CATEGORY}${Date.now()}`,
-    name: '食材',
-    isDefault: true,
-    order: 0,
-});
+export const createDefaultRecipeIngredientCategory =
+    (): IIngredientCategory => ({
+        id: `${TMP_ID_PREFIX.INGREDIENT_CATEGORY}${Date.now()}`,
+        name: '食材',
+        isDefault: true,
+        order: 0,
+    });
 
 // 食材アイテム
 export const defaultIngredientItem: IIngredientItem = {

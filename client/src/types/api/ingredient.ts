@@ -4,7 +4,9 @@ import { IBaseApiIndexResponse } from './common';
 // レスポンス型
 //--------------------------------
 // 食材単位一覧取得
-export type IGetIngredientUnitIndexResponse = IBaseApiIndexResponse<IIngredientUnit[]>;
+export type IGetIngredientUnitIndexResponse = IBaseApiIndexResponse<
+    IIngredientUnit[]
+>;
 
 //--------------------------------
 // データ型

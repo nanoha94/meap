@@ -11,11 +11,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 
 import { LoginLinks, Footer } from '@/components';
-import {
-    BILLING_PLAN,
-    BILLING_PLAN_DETAILS,
-    LINK_TO,
-} from '@/constants';
+import { BILLING_PLAN, BILLING_PLAN_DETAILS, LINK_TO } from '@/constants';
 import { formatYen } from '@/utils';
 
 const STANDARD_MONTHLY = BILLING_PLAN_DETAILS[BILLING_PLAN.STANDARD].price;
@@ -26,12 +22,14 @@ const Page = () => {
         <div className="min-h-dvh bg-primary-background text-black">
             <header
                 className="sticky z-30 top-0 bg-white backdrop-blur-sm"
-                style={{ boxShadow: 'inset 0 -1px 3px 0 rgba(0, 0, 0, 10%)' }}>
+                style={{ boxShadow: 'inset 0 -1px 3px 0 rgba(0, 0, 0, 10%)' }}
+            >
                 <div className="flex justify-center px-4 sm:px-6">
                     <div className="flex w-full max-w-5xl items-center justify-between gap-4 py-3">
                         <Link
                             href={LINK_TO.LP}
-                            className="flex items-center gap-2 text-primary-main transition-opacity hover:opacity-80">
+                            className="flex items-center gap-2 text-primary-main transition-opacity hover:opacity-80"
+                        >
                             <Image
                                 src="/images/meap-logo.png"
                                 alt="meap"
@@ -58,7 +56,8 @@ const Page = () => {
                         {/* 複数有料プラン追加時: 「アップグレード・ダウングレード・解約」に変更 */}
                         <p className="leading-relaxed">
                             プランを変更（アップグレード・解約）する場合、
-                            それぞれ料金の請求タイミングやプランの切り替わり方が異なります。<br />
+                            それぞれ料金の請求タイミングやプランの切り替わり方が異なります。
+                            <br />
                             各プラン変更のルールを具体例つきで説明します。
                         </p>
                     </div>
@@ -66,23 +65,27 @@ const Page = () => {
                     <Section
                         title="アップグレード"
                         icon={<ArrowUp className="size-6" />}
-                        badge={{ label: '即時反映', color: 'success' }}>
+                        badge={{ label: '即時反映', color: 'success' }}
+                    >
                         <p className="mb-6">
-                            上位プランへのアップグレードは<strong>即時反映</strong>されます。
-                            請求額は「新プランの月額 − 旧プランの残り日数分（日割り）」で計算されます。
+                            上位プランへのアップグレードは
+                            <strong>即時反映</strong>されます。
+                            請求額は「新プランの月額 −
+                            旧プランの残り日数分（日割り）」で計算されます。
                             次回の請求日もアップグレードした日を基準に更新されます。
                         </p>
 
                         <ScenarioHeading>
-                            具体例：1/1 からフリープランで利用 → 1/10 にスタンダードプラン（{STANDARD_MONTHLY_LABEL}）へアップグレード
+                            具体例：1/1 からフリープランで利用 → 1/10
+                            にスタンダードプラン（{STANDARD_MONTHLY_LABEL}
+                            ）へアップグレード
                         </ScenarioHeading>
                         <Timeline
                             steps={[
                                 {
                                     date: '1/1',
                                     title: 'フリープランで利用開始',
-                                    description:
-                                        'フリープランで利用開始。',
+                                    description: 'フリープランで利用開始。',
                                     detail: <BillingAmount amount="なし" />,
                                 },
                                 {
@@ -91,7 +94,9 @@ const Page = () => {
                                     description:
                                         'スタンダードプランのAI機能がすぐに利用できます。\nフリープランに日割り計算の対象となる料金はないため、スタンダードプランの月額（1か月分）が請求されます。',
                                     detail: (
-                                        <BillingAmount amount={formatYen(STANDARD_MONTHLY)} />
+                                        <BillingAmount
+                                            amount={formatYen(STANDARD_MONTHLY)}
+                                        />
                                     ),
                                 },
                                 {
@@ -99,7 +104,11 @@ const Page = () => {
                                     title: '次回請求',
                                     description:
                                         '以降、毎月10日が請求日になります。',
-                                    detail: <BillingAmount amount={formatYen(STANDARD_MONTHLY)} />,
+                                    detail: (
+                                        <BillingAmount
+                                            amount={formatYen(STANDARD_MONTHLY)}
+                                        />
+                                    ),
                                 },
                             ]}
                         />
@@ -162,24 +171,32 @@ const Page = () => {
                     <Section
                         title="解約"
                         icon={<X className="size-6" />}
-                        badge={{ label: '更新日に解約', color: 'neutral' }}>
+                        badge={{ label: '更新日に解約', color: 'neutral' }}
+                    >
                         <p className="mb-6">
-                            解約しても、<strong>次の更新日までは有料プランをそのまま利用</strong>できます。
-                            それまでの間、追加請求は発生しません。
+                            解約しても、
+                            <strong>
+                                次の更新日までは有料プランをそのまま利用
+                            </strong>
+                            できます。 それまでの間、追加請求は発生しません。
                             更新日を過ぎるとフリープランに切り替わります。
                         </p>
 
                         <ScenarioHeading>
-                            具体例：6/10 にスタンダードプラン（{STANDARD_MONTHLY_LABEL}）を契約 → 6/20 に解約
+                            具体例：6/10 にスタンダードプラン（
+                            {STANDARD_MONTHLY_LABEL}）を契約 → 6/20 に解約
                         </ScenarioHeading>
                         <Timeline
                             steps={[
                                 {
                                     date: '6/10',
                                     title: 'スタンダードプランを契約',
-                                    description:
-                                        `スタンダードプラン（${STANDARD_MONTHLY_LABEL}）で利用開始。`,
-                                    detail: <BillingAmount amount={formatYen(STANDARD_MONTHLY)} />,
+                                    description: `スタンダードプラン（${STANDARD_MONTHLY_LABEL}）で利用開始。`,
+                                    detail: (
+                                        <BillingAmount
+                                            amount={formatYen(STANDARD_MONTHLY)}
+                                        />
+                                    ),
                                 },
                                 {
                                     date: '6/20',
@@ -205,15 +222,22 @@ const Page = () => {
                         />
                     </Section>
 
-                    <Section title="買い切りパックについて" icon={<Coins className="size-6" />}>
+                    <Section
+                        title="買い切りパックについて"
+                        icon={<Coins className="size-6" />}
+                    >
                         <p>
-                            買い切りパックで購入した利用回数には<strong>有効期限がなく</strong>、
+                            買い切りパックで購入した利用回数には
+                            <strong>有効期限がなく</strong>、
                             アップグレード・解約いずれの場合でもそのまま維持されます。
                             {/* 複数有料プラン追加時: 「アップグレード・ダウングレード・解約いずれの場合でも」に変更 */}
                         </p>
                     </Section>
 
-                    <Section title="よくある質問" icon={<CircleHelp className="size-6" />}>
+                    <Section
+                        title="よくある質問"
+                        icon={<CircleHelp className="size-6" />}
+                    >
                         <FaqList />
                     </Section>
 
@@ -223,7 +247,8 @@ const Page = () => {
                             料金の詳細は、
                             <Link
                                 href={`${LINK_TO.LP}#pricing`}
-                                className="mx-1 text-primary-main underline transition-opacity hover:opacity-80">
+                                className="mx-1 text-primary-main underline transition-opacity hover:opacity-80"
+                            >
                                 料金プラン
                             </Link>
                             もご確認ください。
@@ -253,10 +278,11 @@ interface TimelineProps {
 const Timeline = ({ steps }: TimelineProps) => (
     <div className="max-w-3xl space-y-4">
         {steps.map((step, i) => (
-            <div key={i} className="rounded-xl border bg-white px-5 py-4 shadow-card">
-                <p className="mb-1 font-bold text-primary-main">
-                    {step.date}
-                </p>
+            <div
+                key={i}
+                className="rounded-xl border bg-white px-5 py-4 shadow-card"
+            >
+                <p className="mb-1 font-bold text-primary-main">{step.date}</p>
                 <p className="mb-2 text-lg font-bold">{step.title}</p>
                 <p className="leading-relaxed whitespace-pre-wrap">
                     {step.description}
@@ -302,7 +328,8 @@ const FaqList = () => (
         {faqItems.map((item, i) => (
             <details
                 key={i}
-                className="group rounded-xl border border-gray-border bg-white shadow-card">
+                className="group rounded-xl border border-gray-border bg-white shadow-card"
+            >
                 <summary className="cursor-pointer list-none px-5 py-4 font-bold [&::-webkit-details-marker]:hidden">
                     <span className="flex items-center justify-between gap-3">
                         {item.question}
@@ -335,23 +362,26 @@ const badgeStyles = {
 const Section = ({ title, icon, badge, children }: SectionProps) => (
     <section className="mb-12">
         <div className="mb-5 flex flex-wrap items-center gap-3">
-            <div className="flex items-center gap-2 text-primary-main">{icon}</div>
+            <div className="flex items-center gap-2 text-primary-main">
+                {icon}
+            </div>
             <h2 className="text-xl font-bold sm:text-2xl">{title}</h2>
             {badge && (
                 <span
-                    className={`rounded-full px-3 py-1 text-sm font-bold ${badgeStyles[badge.color]}`}>
+                    className={`rounded-full px-3 py-1 text-sm font-bold ${badgeStyles[badge.color]}`}
+                >
                     {badge.label}
                 </span>
             )}
         </div>
-        <div className="[&>*:not(:last-child)]:mb-4 leading-relaxed">{children}</div>
+        <div className="[&>*:not(:last-child)]:mb-4 leading-relaxed">
+            {children}
+        </div>
     </section>
 );
 
 const ScenarioHeading = ({ children }: { children: React.ReactNode }) => (
     <p className="mb-3 font-bold">▼ {children}</p>
 );
-
-
 
 export default Page;

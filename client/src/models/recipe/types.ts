@@ -2,7 +2,10 @@ import { IImageWithFile, IRecipe, IRecipeStep } from '@/types';
 
 // レシピ編集画面のフォーム型
 // thumbnail/steps を編集用の型に差し替える
-export type RecipeEditFormData = Omit<IRecipe, 'thumbnail' | 'steps' | 'lastPlannedDate'> & {
+export type RecipeEditFormData = Omit<
+    IRecipe,
+    'thumbnail' | 'steps' | 'lastPlannedDate'
+> & {
     thumbnail: IImageWithFile | null;
     steps: RecipeStepEditFormData[];
 };

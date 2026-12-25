@@ -30,7 +30,8 @@ const StyledSelect = ({
                 id={name}
                 className={`py-2 pl-4 pr-10 w-full border rounded-lg border-gray-main appearance-none cursor-pointer
                     ${value === '' ? 'text-gray-placeholder' : 'text-black'}
-                `}>
+                `}
+            >
                 {isShowPlaceholder && (
                     <option value="">--選択してください--</option>
                 )}

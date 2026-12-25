@@ -1,4 +1,4 @@
-import { IMealPlan } from "@/types";
+import { IMealPlan } from '@/types';
 
 // 献立プラン編集画面のフォーム型
 // dateはURLクエリパラメータで管理するため、ここでは不要

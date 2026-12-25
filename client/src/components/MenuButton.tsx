@@ -9,7 +9,6 @@ import { colors } from '@/constants';
 import itemOpenStyles from '@/styles/itemOpen.module.css';
 import { ActionButton, ActionButtonButton } from '@/types';
 
-
 type Placement = 'top-right' | 'top-left' | 'bottom-right' | 'bottom-left';
 
 interface Props {
@@ -90,11 +89,20 @@ const MenuButton = ({
     return (
         <div className="relative leading-none" ref={containerRef}>
             {customButton ? (
-                React.cloneElement(customButton as React.ReactElement<{ onClick?: () => void }>, {
-                    onClick: () => setIsOpen(!isOpen),
-                })
+                React.cloneElement(
+                    customButton as React.ReactElement<{
+                        onClick?: () => void;
+                    }>,
+                    {
+                        onClick: () => setIsOpen(!isOpen),
+                    },
+                )
             ) : (
-                <button type="button" onClick={() => setIsOpen(!isOpen)} className="p-1 appearance-none rounded-full transition-colors hover:bg-gray-light">
+                <button
+                    type="button"
+                    onClick={() => setIsOpen(!isOpen)}
+                    className="p-1 appearance-none rounded-full transition-colors hover:bg-gray-light"
+                >
                     <EllipsisVertical
                         color={colors.gray.main}
                         className={className}
@@ -102,15 +110,22 @@ const MenuButton = ({
                 </button>
             )}
             <div
-                className={`z-10 absolute py-1 flex flex-col items-start text-sm md:text-base bg-white rounded border border-gray-main shadow-lg ${getPositionClass(placement)} ${isOpen ? itemOpenStyles.open : itemOpenStyles.close
-                    }`}>
+                className={`z-10 absolute py-1 flex flex-col items-start text-sm md:text-base bg-white rounded border border-gray-main shadow-lg ${getPositionClass(placement)} ${
+                    isOpen ? itemOpenStyles.open : itemOpenStyles.close
+                }`}
+            >
                 {actionButtons.map((v, idx) => {
                     const itemContent = (
                         <>
                             <LucideIconWrapper
                                 strokeWidth={1.5}
-                                color={v.color ? colors[v.color].main : colors.black}
-                                size={20}>
+                                color={
+                                    v.color
+                                        ? colors[v.color].main
+                                        : colors.black
+                                }
+                                size={20}
+                            >
                                 {v.icon}
                             </LucideIconWrapper>
                             {v.label}
@@ -126,7 +141,8 @@ const MenuButton = ({
                                 onClick={() => {
                                     setIsOpen(false);
                                 }}
-                                className={`${itemClassName} ${v.disabled ? 'opacity-50 pointer-events-none' : ''}`}>
+                                className={`${itemClassName} ${v.disabled ? 'opacity-50 pointer-events-none' : ''}`}
+                            >
                                 {itemContent}
                             </Link>
                         );
@@ -141,7 +157,8 @@ const MenuButton = ({
                                 setIsOpen(false);
                             }}
                             disabled={v.disabled}
-                            className={itemClassName}>
+                            className={itemClassName}
+                        >
                             {itemContent}
                         </button>
                     );

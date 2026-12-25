@@ -25,7 +25,9 @@ const BillingSuccessPage = () => {
                         className="text-success-main"
                         strokeWidth={2}
                     />
-                    <h2 className="text-xl font-bold">お支払いが完了しました</h2>
+                    <h2 className="text-xl font-bold">
+                        お支払いが完了しました
+                    </h2>
                     <p className="text-sm leading-relaxed text-gray-main">
                         ご購入ありがとうございます。プランや利用回数への反映には、数秒かかる場合があります。
                     </p>

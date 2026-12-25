@@ -2,10 +2,7 @@
 import React from 'react';
 import { ChevronRight } from 'lucide-react';
 
-import {
-    ShoppingCategoryEditForm,
-    TextButton,
-} from '@/components';
+import { ShoppingCategoryEditForm, TextButton } from '@/components';
 import { useDialog, useSnackbars } from '@/hooks';
 import {
     ShoppingList,
@@ -70,8 +67,7 @@ const ShoppingListPage: React.FC<Props> = ({ fetchItems, errorMessage }) => {
                     <div className="mb-7">
                         <ShoppingList ref={shoppingListRef} />
                     </div>
-                    <TextButton
-                        onClick={handleOpenCategorySettingDialog}>
+                    <TextButton onClick={handleOpenCategorySettingDialog}>
                         カテゴリーの追加・編集
                         <ChevronRight size={20} />
                     </TextButton>

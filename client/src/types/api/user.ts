@@ -19,7 +19,6 @@ export interface IPutUserRequest {
     avatar_image_id?: string;
 }
 
-
 //--------------------------------
 // データ型
 //--------------------------------
@@ -44,4 +43,3 @@ export interface IUser {
         image?: IImage;
     };
 }
-

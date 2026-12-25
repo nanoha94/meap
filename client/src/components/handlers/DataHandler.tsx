@@ -27,7 +27,9 @@ const DataHandler = ({ user, masterData, aiUsageStatus }: Props) => {
     const setIngredientUnits = useIngredientStore(state => state.setUnits);
     const setRecipeCategories = useRecipeStore(state => state.setCategories);
     const setMealCategories = useMealStore(state => state.setMealCategories);
-    const setShoppingCategories = useShoppingStore(state => state.setCategories);
+    const setShoppingCategories = useShoppingStore(
+        state => state.setCategories,
+    );
     const setLoginUser = useUserStore(state => state.setLoginUser);
     const setUsers = useUserStore(state => state.setUsers);
 
@@ -62,17 +64,22 @@ const DataHandler = ({ user, masterData, aiUsageStatus }: Props) => {
      * レシピカテゴリーをストアにセット
      */
     React.useEffect(() => {
-        if (masterData?.recipeCategories && masterData.recipeCategories.length > 0) {
+        if (
+            masterData?.recipeCategories &&
+            masterData.recipeCategories.length > 0
+        ) {
             setRecipeCategories(masterData.recipeCategories);
         }
     }, [masterData?.recipeCategories, setRecipeCategories]);
-
 
     /**
      * 食材単位をストアにセット
      */
     React.useEffect(() => {
-        if (masterData?.ingredientUnits && masterData.ingredientUnits.length > 0) {
+        if (
+            masterData?.ingredientUnits &&
+            masterData.ingredientUnits.length > 0
+        ) {
             setIngredientUnits(masterData.ingredientUnits);
         }
     }, [masterData?.ingredientUnits, setIngredientUnits]);
@@ -81,7 +88,10 @@ const DataHandler = ({ user, masterData, aiUsageStatus }: Props) => {
      * 献立カテゴリ―をストアにセット
      */
     React.useEffect(() => {
-        if (masterData?.mealCategories && masterData.mealCategories.length > 0) {
+        if (
+            masterData?.mealCategories &&
+            masterData.mealCategories.length > 0
+        ) {
             setMealCategories(masterData.mealCategories);
         }
     }, [masterData?.mealCategories, setMealCategories]);
@@ -90,11 +100,13 @@ const DataHandler = ({ user, masterData, aiUsageStatus }: Props) => {
      * 買い物カテゴリーをストアにセット
      */
     React.useEffect(() => {
-        if (masterData?.shoppingCategories && masterData.shoppingCategories.length > 0) {
+        if (
+            masterData?.shoppingCategories &&
+            masterData.shoppingCategories.length > 0
+        ) {
             setShoppingCategories(masterData.shoppingCategories);
         }
     }, [masterData?.shoppingCategories, setShoppingCategories]);
-
 
     return <></>;
 };

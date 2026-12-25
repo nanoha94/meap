@@ -19,8 +19,12 @@ export const useRecipeCategoryApi = () => {
     // store
     const storeCategories = useRecipeStore(state => state.categories);
     const setCategories = useRecipeStore(state => state.setCategories);
-    const incrementLoadingCount = useGlobalStore(state => state.incrementLoadingCount);
-    const decrementLoadingCount = useGlobalStore(state => state.decrementLoadingCount);
+    const incrementLoadingCount = useGlobalStore(
+        state => state.incrementLoadingCount,
+    );
+    const decrementLoadingCount = useGlobalStore(
+        state => state.decrementLoadingCount,
+    );
 
     // hook
     const { addSnackbar } = useSnackbars();
@@ -70,7 +74,9 @@ export const useRecipeCategoryApi = () => {
                             ),
                         )
                     ) {
-                        updateCategories.push(categories[i] as IPutRecipeCategoryRequest);
+                        updateCategories.push(
+                            categories[i] as IPutRecipeCategoryRequest,
+                        );
                     }
                 }
                 // まだDBにレコードがない場合は、作成リクエスト
@@ -95,7 +101,6 @@ export const useRecipeCategoryApi = () => {
                 createRequest = axios.post(`/recipe-categories/bulk`, {
                     data: createCategories,
                 });
-
             }
 
             // 更新リクエスト
@@ -106,7 +111,6 @@ export const useRecipeCategoryApi = () => {
             }
 
             return { createRequest, updateRequest };
-
         },
         [storeCategories],
     );
@@ -115,28 +119,30 @@ export const useRecipeCategoryApi = () => {
      * レシピカテゴリー一覧を取得してストアに反映する
      * @returns ストア反映に成功したとき true
      */
-    const fetchRecipeCategories = React.useCallback(async (): Promise<boolean> => {
-        try {
-            const { data } = await axios.get<IGetRecipeCategoryIndexResponse>(
-                '/recipe-categories',
-            );
-            if (data.success && data.data) {
-                setCategories(data.data);
-                return true;
+    const fetchRecipeCategories =
+        React.useCallback(async (): Promise<boolean> => {
+            try {
+                const { data } =
+                    await axios.get<IGetRecipeCategoryIndexResponse>(
+                        '/recipe-categories',
+                    );
+                if (data.success && data.data) {
+                    setCategories(data.data);
+                    return true;
+                }
+                addSnackbar(
+                    'error',
+                    'レシピカテゴリーの再取得に失敗しました。表示が古い場合はページを再読み込みしてください。',
+                );
+                return false;
+            } catch {
+                addSnackbar(
+                    'error',
+                    'レシピカテゴリーの再取得に失敗しました。表示が古い場合はページを再読み込みしてください。',
+                );
+                return false;
             }
-            addSnackbar(
-                'error',
-                'レシピカテゴリーの再取得に失敗しました。表示が古い場合はページを再読み込みしてください。',
-            );
-            return false;
-        } catch {
-            addSnackbar(
-                'error',
-                'レシピカテゴリーの再取得に失敗しました。表示が古い場合はページを再読み込みしてください。',
-            );
-            return false;
-        }
-    }, [addSnackbar, setCategories]);
+        }, [addSnackbar, setCategories]);
 
     /**
      * レシピカテゴリーを一括更新
@@ -147,8 +153,10 @@ export const useRecipeCategoryApi = () => {
         async (categories: IRecipeCategory[]) => {
             // 重複リクエスト防止
             // 更新データがない場合は処理を終了
-            if (isBulkUpdateRequestRef.current ||
-                JSON.stringify(categories) === JSON.stringify(storeCategories)) {
+            if (
+                isBulkUpdateRequestRef.current ||
+                JSON.stringify(categories) === JSON.stringify(storeCategories)
+            ) {
                 return false;
             }
 
@@ -167,7 +175,8 @@ export const useRecipeCategoryApi = () => {
             }
 
             // 作成・更新リクエスト
-            const { createRequest, updateRequest } = generateCreateUpdateRequest(categories);
+            const { createRequest, updateRequest } =
+                generateCreateUpdateRequest(categories);
             if (createRequest) {
                 requests.push(createRequest);
             }

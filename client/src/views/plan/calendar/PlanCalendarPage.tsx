@@ -20,7 +20,13 @@ interface Props {
     date: string;
 }
 
-const PlanCalendarPage = ({ fetchMealPlans, errorMessage, year, month, date }: Props) => {
+const PlanCalendarPage = ({
+    fetchMealPlans,
+    errorMessage,
+    year,
+    month,
+    date,
+}: Props) => {
     // store
     const mealCategories = useMealStore(state => state.mealCategories);
     const setMealPlans = useMealStore(state => state.setMealPlans);
@@ -28,7 +34,9 @@ const PlanCalendarPage = ({ fetchMealPlans, errorMessage, year, month, date }: P
     // hook
     const router = useRouter();
     const { addSnackbar } = useSnackbars();
-    const [selectedDate, setSelectedDate] = React.useState<Dayjs>(() => dayjs(date));
+    const [selectedDate, setSelectedDate] = React.useState<Dayjs>(() =>
+        dayjs(date),
+    );
 
     /**
      * 献立表のドットを生成
@@ -36,12 +44,19 @@ const PlanCalendarPage = ({ fetchMealPlans, errorMessage, year, month, date }: P
      */
     const dots = React.useMemo(() => {
         const daysInMonth = 31;
-        const result: string[][] = Array.from({ length: daysInMonth }, () => []);
+        const result: string[][] = Array.from(
+            { length: daysInMonth },
+            () => [],
+        );
         (fetchMealPlans ?? []).forEach(mealPlan => {
             const day = dayjs(mealPlan.date).date();
             const index = day - 1;
             if (index >= 0 && index < daysInMonth) {
-                const colors = mealPlan?.meals?.map(meal => mealCategories?.find(c => c.id === meal.categoryId)?.colorCodeHex ?? '');
+                const colors = mealPlan?.meals?.map(
+                    meal =>
+                        mealCategories?.find(c => c.id === meal.categoryId)
+                            ?.colorCodeHex ?? '',
+                );
                 result[index] = Array.from(new Set(colors));
             }
         });
@@ -53,7 +68,9 @@ const PlanCalendarPage = ({ fetchMealPlans, errorMessage, year, month, date }: P
      * @returns IMealPlan | undefined
      */
     const mealPlan: IMealPlan | undefined = React.useMemo(() => {
-        return fetchMealPlans?.find(v => v.date === selectedDate.format('YYYY-MM-DD'));
+        return fetchMealPlans?.find(
+            v => v.date === selectedDate.format('YYYY-MM-DD'),
+        );
     }, [fetchMealPlans, selectedDate]);
 
     /**
@@ -75,9 +92,9 @@ const PlanCalendarPage = ({ fetchMealPlans, errorMessage, year, month, date }: P
     }, [fetchMealPlans, setMealPlans]);
 
     /**
-      * エラーメッセージを表示
-      * @returns void
-      */
+     * エラーメッセージを表示
+     * @returns void
+     */
     React.useEffect(() => {
         if (errorMessage) {
             addSnackbar('error', errorMessage);
@@ -92,9 +109,12 @@ const PlanCalendarPage = ({ fetchMealPlans, errorMessage, year, month, date }: P
         }
     }, [selectedDate]);
 
-    const onDateSelect = React.useCallback((d: Dayjs | ((prev: Dayjs) => Dayjs)) => {
-        setSelectedDate(prev => (typeof d === 'function' ? d(prev) : d));
-    }, []);
+    const onDateSelect = React.useCallback(
+        (d: Dayjs | ((prev: Dayjs) => Dayjs)) => {
+            setSelectedDate(prev => (typeof d === 'function' ? d(prev) : d));
+        },
+        [],
+    );
 
     return (
         <>
@@ -105,35 +125,58 @@ const PlanCalendarPage = ({ fetchMealPlans, errorMessage, year, month, date }: P
                     year={year}
                     month={month}
                     onMonthChange={(y, m, dayOverride) => {
-                        const inTargetMonth = dayjs().year(y).month(m - 1);
+                        const inTargetMonth = dayjs()
+                            .year(y)
+                            .month(m - 1);
                         const lastDay = inTargetMonth.endOf('month').date();
                         const dayNum =
                             dayOverride !== undefined
                                 ? Math.min(dayOverride, lastDay)
                                 : Math.min(selectedDate.date(), lastDay);
-                        const newDate = inTargetMonth.date(dayNum).format('YYYY-MM-DD');
+                        const newDate = inTargetMonth
+                            .date(dayNum)
+                            .format('YYYY-MM-DD');
                         router.push(`/plan?date=${newDate}`);
                     }}
                     selectedDate={selectedDate}
                     onDateSelect={onDateSelect}
                 />
                 <div className="pt-5 flex flex-col gap-y-3">
-                    <div className="px-3 flex items-center justify-between gap-x-1"><div className={`text-base font-bold ${getDayOfWeekTextColor(selectedDate.day())}`}>{selectedDate.locale('ja').format('MM/DD')}<span className="ml-1 text-xs">{selectedDate.locale('ja').format('(ddd)')}</span>
-                    </div>
-                        <TextButton
-                            href={editPagePath}>
+                    <div className="px-3 flex items-center justify-between gap-x-1">
+                        <div
+                            className={`text-base font-bold ${getDayOfWeekTextColor(selectedDate.day())}`}
+                        >
+                            {selectedDate.locale('ja').format('MM/DD')}
+                            <span className="ml-1 text-xs">
+                                {selectedDate.locale('ja').format('(ddd)')}
+                            </span>
+                        </div>
+                        <TextButton href={editPagePath}>
                             献立を作成・編集
                             <ChevronRight size={20} />
                         </TextButton>
                     </div>
-                    {!mealPlan
-                        ? <p className="px-3">登録されている献立はありません。</p>
-                        : mealCategories?.map(v => {
-                            const mealPlanItems = mealPlan.meals.filter(m => m.categoryId === v.id);
-                            return mealPlanItems && mealPlanItems.length > 0 &&
-                                <MealCard key={v.id} mealPlanId={mealPlan.id} mealPlanItems={mealPlanItems} mealCategory={v} editPagePath={editPagePath} />;
+                    {!mealPlan ? (
+                        <p className="px-3">登録されている献立はありません。</p>
+                    ) : (
+                        mealCategories?.map(v => {
+                            const mealPlanItems = mealPlan.meals.filter(
+                                m => m.categoryId === v.id,
+                            );
+                            return (
+                                mealPlanItems &&
+                                mealPlanItems.length > 0 && (
+                                    <MealCard
+                                        key={v.id}
+                                        mealPlanId={mealPlan.id}
+                                        mealPlanItems={mealPlanItems}
+                                        mealCategory={v}
+                                        editPagePath={editPagePath}
+                                    />
+                                )
+                            );
                         })
-                    }
+                    )}
                 </div>
             </main>
         </>

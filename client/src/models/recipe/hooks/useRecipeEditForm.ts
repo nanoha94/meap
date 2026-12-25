@@ -1,4 +1,4 @@
-"use client";
+'use client';
 
 import React from 'react';
 import { useRouter } from 'next/navigation';
@@ -34,12 +34,16 @@ export const formatIngredientCategories = (
     return categories
         .filter(category => category.name.trim().length > 0)
         .map((category, idx) => {
-            const isNew = category.id?.startsWith(TMP_ID_PREFIX.INGREDIENT_CATEGORY);
+            const isNew = category.id?.startsWith(
+                TMP_ID_PREFIX.INGREDIENT_CATEGORY,
+            );
             return {
                 ...(category.id && !isNew ? { id: category.id } : {}),
                 name: category.name,
                 order: idx,
-                ...(includeIsDefault ? { isDefault: category.isDefault ?? false } : {}),
+                ...(includeIsDefault
+                    ? { isDefault: category.isDefault ?? false }
+                    : {}),
             };
         });
 };
@@ -72,8 +76,8 @@ export const formatIngredientItems = (
                 v.categoryId && !isTmpCategory
                     ? { categoryId: v.categoryId }
                     : category?.name
-                        ? { categoryName: category.name }
-                        : {};
+                      ? { categoryName: category.name }
+                      : {};
 
             return {
                 ...(v.id && !isNew ? { id: v.id } : {}),
@@ -106,7 +110,8 @@ const buildDuplicateIngredientErrors = (
         if (name === '') return;
         const key = `${name}|${ingredient.unit?.id ?? ''}|${ingredient.categoryId ?? ''}`;
         if (seen.has(key)) {
-            out[`ingredients.${index}.name`] = '同じ材料名と単位の組み合わせが重複しています。';
+            out[`ingredients.${index}.name`] =
+                '同じ材料名と単位の組み合わせが重複しています。';
         } else {
             seen.add(key);
         }
@@ -116,11 +121,14 @@ const buildDuplicateIngredientErrors = (
 
 /**
  * デフォルト値を取得 （fetchedRecipeが渡ってきた場合はそれをベースにデフォルト値を取得）
- * @param fetchedRecipe 
- * @param initialOwnerUserId 
+ * @param fetchedRecipe
+ * @param initialOwnerUserId
  * @returns デフォルト値
  */
-const getDefaultValues = (fetchedRecipe?: IRecipe, initialOwnerUserId?: string): RecipeEditFormData => ({
+const getDefaultValues = (
+    fetchedRecipe?: IRecipe,
+    initialOwnerUserId?: string,
+): RecipeEditFormData => ({
     ...DEFAULT_RECIPE_EDIT_FORM_DATA,
     ...fetchedRecipe,
     ownerUserId: fetchedRecipe?.ownerUserId ?? initialOwnerUserId ?? '',
@@ -129,17 +137,17 @@ const getDefaultValues = (fetchedRecipe?: IRecipe, initialOwnerUserId?: string):
         : [createDefaultRecipeIngredientCategory()],
     thumbnail: fetchedRecipe?.thumbnail
         ? {
-            ...fetchedRecipe.thumbnail,
-            file: null,
-        }
+              ...fetchedRecipe.thumbnail,
+              file: null,
+          }
         : null,
     steps: (fetchedRecipe?.steps ?? []).map(step => ({
         ...step,
         image: step.image
             ? {
-                ...step.image,
-                file: null,
-            }
+                  ...step.image,
+                  file: null,
+              }
             : null,
     })),
 });
@@ -149,9 +157,15 @@ const getDefaultValues = (fetchedRecipe?: IRecipe, initialOwnerUserId?: string):
  * @param steps 手順
  * @returns 比較用の手順
  */
-const normalizeStepsForCompare = (steps: RecipeEditFormData['steps'] | IRecipe['steps']) =>
+const normalizeStepsForCompare = (
+    steps: RecipeEditFormData['steps'] | IRecipe['steps'],
+) =>
     steps
-        .filter(step => step.instruction !== '' || (step.image?.id ?? step.image?.src ?? '') !== '')
+        .filter(
+            step =>
+                step.instruction !== '' ||
+                (step.image?.id ?? step.image?.src ?? '') !== '',
+        )
         .map((step, index) => ({
             instruction: step.instruction,
             imageId: step.image?.id ?? null,
@@ -159,13 +173,14 @@ const normalizeStepsForCompare = (steps: RecipeEditFormData['steps'] | IRecipe['
             order: index,
         }));
 
-
 /**
  * レシピを比較用のデータに変換
  * @param recipe レシピ
  * @returns 比較用のデータ
  */
-const normalizeRecipeForCompare = (recipe: Omit<RecipeEditFormData, 'id' | 'cookingTime'>) => {
+const normalizeRecipeForCompare = (
+    recipe: Omit<RecipeEditFormData, 'id' | 'cookingTime'>,
+) => {
     const ingredientCategories = recipe.ingredientCategories ?? [];
 
     return {
@@ -178,12 +193,18 @@ const normalizeRecipeForCompare = (recipe: Omit<RecipeEditFormData, 'id' | 'cook
         hasThumbnailFile: !!recipe.thumbnail?.file,
         categoryIds: recipe.categories.map(category => category.id).sort(),
         ingredientCategories: formatIngredientCategories(ingredientCategories),
-        ingredients: formatIngredientItems(recipe.ingredients, ingredientCategories),
+        ingredients: formatIngredientItems(
+            recipe.ingredients,
+            ingredientCategories,
+        ),
         steps: normalizeStepsForCompare(recipe.steps),
     };
 };
 
-export const useRecipeEditForm = (initialOwnerUserId: string, fetchedRecipe?: IRecipe) => {
+export const useRecipeEditForm = (
+    initialOwnerUserId: string,
+    fetchedRecipe?: IRecipe,
+) => {
     const methods = useForm<RecipeEditFormData>({
         defaultValues: getDefaultValues(fetchedRecipe, initialOwnerUserId),
     });
@@ -204,7 +225,10 @@ export const useRecipeEditForm = (initialOwnerUserId: string, fetchedRecipe?: IR
     const watchedThumbnail = useWatch({ control, name: 'thumbnail' });
     const watchedCategories = useWatch({ control, name: 'categories' });
     const watchedIngredients = useWatch({ control, name: 'ingredients' });
-    const watchedIngredientCategories = useWatch({ control, name: 'ingredientCategories' });
+    const watchedIngredientCategories = useWatch({
+        control,
+        name: 'ingredientCategories',
+    });
     const watchedSteps = useWatch({ control, name: 'steps' });
     const watchedOwnerUserId = useWatch({ control, name: 'ownerUserId' });
     const editMode: EditMode = fetchedRecipe
@@ -262,7 +286,8 @@ export const useRecipeEditForm = (initialOwnerUserId: string, fetchedRecipe?: IR
                     ingredient.name?.trim() &&
                     !ingredient.quantityDisplay?.trim()
                 ) {
-                    next[`ingredients.${index}.quantityDisplay`] = '数量を入力してください';
+                    next[`ingredients.${index}.quantityDisplay`] =
+                        '数量を入力してください';
                 }
             });
         }
@@ -303,8 +328,11 @@ export const useRecipeEditForm = (initialOwnerUserId: string, fetchedRecipe?: IR
             };
 
             if (
-                JSON.stringify(normalizeRecipeForCompare(getDefaultValues(fetchedRecipe, initialOwnerUserId))) ===
-                JSON.stringify(normalizeRecipeForCompare(currentRecipe))
+                JSON.stringify(
+                    normalizeRecipeForCompare(
+                        getDefaultValues(fetchedRecipe, initialOwnerUserId),
+                    ),
+                ) === JSON.stringify(normalizeRecipeForCompare(currentRecipe))
             ) {
                 return true;
             }
@@ -346,14 +374,21 @@ export const useRecipeEditForm = (initialOwnerUserId: string, fetchedRecipe?: IR
                 ingredientCategories,
                 editMode === EDIT_MODE.CREATE,
             ),
-            ingredients: formatIngredientItems(data.ingredients, ingredientCategories),
+            ingredients: formatIngredientItems(
+                data.ingredients,
+                ingredientCategories,
+            ),
             ...(isAiImportedRef.current ? { source: 'ai_imported' } : {}),
             // stepsはstoreRecipe()/updateRecipe()でフォーマットする
         };
 
         let id: string | null = null;
         if (editMode === EDIT_MODE.CREATE) {
-            id = await storeRecipe(sendData, data.thumbnail?.file ?? null, data.steps);
+            id = await storeRecipe(
+                sendData,
+                data.thumbnail?.file ?? null,
+                data.steps,
+            );
         } else {
             id = await updateRecipe(
                 { ...sendData, id: data.id },
@@ -370,7 +405,9 @@ export const useRecipeEditForm = (initialOwnerUserId: string, fetchedRecipe?: IR
     /**
      * ref を読む送信処理は、描画中ではなく submit 時に handleSubmit へ渡す
      */
-    const handleFormSubmit: React.SubmitEventHandler<HTMLFormElement> = event => {
+    const handleFormSubmit: React.SubmitEventHandler<
+        HTMLFormElement
+    > = event => {
         void handleSubmit(onSubmit)(event);
     };
 

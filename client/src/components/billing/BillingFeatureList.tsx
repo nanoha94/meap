@@ -18,7 +18,8 @@ const BillingFeatureList = ({
     if (variant === 'bullet') {
         return (
             <ul
-                className={`mt-1 flex flex-col gap-y-1 pl-4 ${className ?? ''}`}>
+                className={`mt-1 flex flex-col gap-y-1 pl-4 ${className ?? ''}`}
+            >
                 {features.map(feature => (
                     <li key={feature}>・{feature}</li>
                 ))}
@@ -31,7 +32,8 @@ const BillingFeatureList = ({
             {features.map(feature => (
                 <li
                     key={feature}
-                    className="flex items-start gap-x-2 leading-relaxed">
+                    className="flex items-start gap-x-2 leading-relaxed"
+                >
                     <Check
                         className="mt-1 text-primary-main"
                         strokeWidth={3}

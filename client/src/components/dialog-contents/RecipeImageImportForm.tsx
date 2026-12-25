@@ -95,16 +95,14 @@ const RecipeImageImportForm: React.FC<Props> = ({
     return (
         <form
             onSubmit={handleSubmit(onSubmit)}
-            className="w-full flex flex-col gap-y-10">
+            className="w-full flex flex-col gap-y-10"
+        >
             <div className="flex flex-col gap-y-4">
                 <p className="text-sm">
                     JPEG・PNG・WebP形式の画像に対応しています。
                 </p>
                 <div className="w-full mx-auto max-w-sm">
-                    <ImageEditField
-                        control={control}
-                        name="image"
-                    />
+                    <ImageEditField control={control} name="image" />
                 </div>
                 <AiUsageConfirmation />
             </div>
@@ -113,12 +111,11 @@ const RecipeImageImportForm: React.FC<Props> = ({
                     type={BUTTON_TYPE.BUTTON}
                     colorVariant={COLOR_VARIANT.GRAY}
                     variant={BUTTON_VARIANT.OUTLINED}
-                    onClick={() => closeDialog()}>
+                    onClick={() => closeDialog()}
+                >
                     戻る
                 </Button>
-                <Button
-                    type={BUTTON_TYPE.SUBMIT}
-                    disabled={!hasSelectedFile}>
+                <Button type={BUTTON_TYPE.SUBMIT} disabled={!hasSelectedFile}>
                     レシピを読み込む
                 </Button>
             </div>

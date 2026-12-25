@@ -14,7 +14,8 @@ const LegalContactCard = () => {
                 <dd>
                     <a
                         href={`mailto:${LEGAL.SUPPORT_EMAIL}`}
-                        className="text-primary-main underline">
+                        className="text-primary-main underline"
+                    >
                         {LEGAL.SUPPORT_EMAIL}
                     </a>
                 </dd>

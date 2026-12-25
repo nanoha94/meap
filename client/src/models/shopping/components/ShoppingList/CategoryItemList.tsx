@@ -2,10 +2,18 @@
 
 import React from 'react';
 import { useDroppable } from '@dnd-kit/core';
-import { SortableContext, verticalListSortingStrategy } from '@dnd-kit/sortable';
+import {
+    SortableContext,
+    verticalListSortingStrategy,
+} from '@dnd-kit/sortable';
 import { CirclePlus, Trash2, X } from 'lucide-react';
 
-import { MenuButton, ShoppingItemEditForm, Sortable, TextButton } from '@/components';
+import {
+    MenuButton,
+    ShoppingItemEditForm,
+    Sortable,
+    TextButton,
+} from '@/components';
 import { useAlertDialog, useDialog } from '@/hooks';
 import { ActionButton, IShoppingCategory, IShoppingItem } from '@/types';
 import { SHOPPING_ALERT_DIALOG_CONFIGS } from '../../constants';
@@ -75,23 +83,22 @@ const CategoryItemList: React.FC<Props> = ({
     /**
      * メニューボタン押下時に開くアクションボタン設定
      */
-    const actionButtonConfigs: ActionButton[] =
-        [
-            {
-                label: 'チェック解除',
-                icon: <X />,
-                disabled: items.every(v => !v.isChecked),
-                onClick: () => {
-                    handleAllClearChecked(items);
-                },
+    const actionButtonConfigs: ActionButton[] = [
+        {
+            label: 'チェック解除',
+            icon: <X />,
+            disabled: items.every(v => !v.isChecked),
+            onClick: () => {
+                handleAllClearChecked(items);
             },
-            {
-                label: 'チェック済みを削除',
-                icon: <Trash2 />,
-                disabled: items.every(v => !v.isChecked),
-                onClick: openDeleteCheckDialog,
-            },
-        ];
+        },
+        {
+            label: 'チェック済みを削除',
+            icon: <Trash2 />,
+            disabled: items.every(v => !v.isChecked),
+            onClick: openDeleteCheckDialog,
+        },
+    ];
 
     return (
         <>
@@ -104,7 +111,7 @@ const CategoryItemList: React.FC<Props> = ({
                         className="w-5 h-5"
                     />
                 </div>
-                <div className='pl-5 pr-4 py-4 flex flex-col gap-y-4'>
+                <div className="pl-5 pr-4 py-4 flex flex-col gap-y-4">
                     <SortableContext
                         items={items.map(item => item.id)}
                         id={category.id}
@@ -112,36 +119,52 @@ const CategoryItemList: React.FC<Props> = ({
                     >
                         <div
                             ref={setDroppableNodeRef}
-                            className="flex flex-col gap-y-4">
-                            {items.length > 0 ? (items.map(
-                                item =>
-                                    !!item && (
-                                        <Sortable key={item.id} id={item.id}>
-                                            <ShoppingItemCard item={item} syncPendingItems={syncPendingItems} />
-                                        </Sortable>
-                                    ),
-                            )) : <p>登録されているアイテムはありません</p>}
+                            className="flex flex-col gap-y-4"
+                        >
+                            {items.length > 0 ? (
+                                items.map(
+                                    item =>
+                                        !!item && (
+                                            <Sortable
+                                                key={item.id}
+                                                id={item.id}
+                                            >
+                                                <ShoppingItemCard
+                                                    item={item}
+                                                    syncPendingItems={
+                                                        syncPendingItems
+                                                    }
+                                                />
+                                            </Sortable>
+                                        ),
+                                )
+                            ) : (
+                                <p>登録されているアイテムはありません</p>
+                            )}
                         </div>
-                    </SortableContext >
+                    </SortableContext>
                     <TextButton
                         type={BUTTON_TYPE.BUTTON}
                         onClick={async () => {
                             await syncPendingItems();
                             openDialog({
                                 title: '買い物アイテムを追加',
-                                children: <ShoppingItemEditForm
-                                    editingItem={undefined}
-                                    editMode={EDIT_MODE.CREATE}
-                                    defaultCategoryId={category.id}
-                                />
+                                children: (
+                                    <ShoppingItemEditForm
+                                        editingItem={undefined}
+                                        editMode={EDIT_MODE.CREATE}
+                                        defaultCategoryId={category.id}
+                                    />
+                                ),
                             });
                         }}
-                        className="!border-none !bg-transparent hover:!bg-gray-light">
+                        className="!border-none !bg-transparent hover:!bg-gray-light"
+                    >
                         <CirclePlus size={20} />
                         アイテムを追加
                     </TextButton>
                 </div>
-            </div >
+            </div>
         </>
     );
 };

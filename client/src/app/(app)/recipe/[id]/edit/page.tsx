@@ -14,7 +14,8 @@ interface PageWithDataProps {
     id: string;
 }
 const PageWithData = async ({ id }: PageWithDataProps) => {
-    const { data: recipe, errorMessage } = await fetchData<IGetRecipeShowResponse>(`/recipes/${id}`);
+    const { data: recipe, errorMessage } =
+        await fetchData<IGetRecipeShowResponse>(`/recipes/${id}`);
 
     return (
         <RecipeEditPage
