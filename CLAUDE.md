@@ -20,6 +20,8 @@ npm run build
 
 client に自動テストはない。変更後は lint と型チェックを通す。
 
+整形は `client/.prettierrc.json` の Prettier に合わせる。`client/src` の `.ts` / `.tsx` は、Edit / Write の後に hook が自動で整形する。
+
 server（`server/` で実行）:
 
 ```bash
