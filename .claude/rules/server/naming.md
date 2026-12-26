@@ -35,7 +35,9 @@ Laravel 由来の `resolve()` は、そのためだけに変更しない。
 | 一括 | `bulkStore` / `bulkUpdate` / `bulkDestroy` | `bulkCreate` / `bulkUpdate` / `bulkDelete` |
 
 FormRequest のクラス名は `{対象}{Controller のメソッド名}Request`（例: `ShoppingItemBulkStoreRequest`）。
-真偽値を返すメソッドは `is` / `has` で始める。
+真偽値を返すメソッドは `is` / `has` で始める。`onGracePeriod` など既存の名前は、そのためだけに変更しない。
+
+Model の状態を変えるメソッドは、カラムの操作ではなく業務上の行為を名前にする（例: `decrementAiMonthlyRemaining()` ではなく `consumeAiUsage()`）。
 
 ## フィールド名
 
@@ -44,6 +46,6 @@ FormRequest のクラス名は `{対象}{Controller のメソッド名}Request`�
 | DB のカラム | snake_case。真偽値は `is_`、日時は `_at` | `category_id`, `is_checked`, `published_at` |
 | リクエストボディ・レスポンス | camelCase | `categoryId`, `isChecked` |
 | GET のクエリパラメータ | snake_case | `recipe_name`, `category_ids` |
-| client の型（`src/types/api/`） | API のキーと同じ | `categoryId` |
+| client の型（`src/features/<機能>/types/api.ts`。移行前は `src/types/api/`） | API のキーと同じ | `categoryId` |
 
 同じものには、既存のカラムや API キーと同じ名前を使う。言い換えた別名を作らない。

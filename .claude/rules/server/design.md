@@ -16,6 +16,41 @@ paths:
 - Group は `$this->getUserGroup($request)` で取得する
 - レスポンスは `ApiResponse` トレイトのメソッド（`indexResponse` / `createdResponse` / `deletedResponse` など）で返す。`response()->json()` を直接書かない
 
+## 処理の置き場所
+
+| 処理 | 置き場所 | 例 |
+|---|---|---|
+| 1 つのモデルの値だけで決まる判定・計算・状態の変更 | Model | `Subscription::isActive()` |
+| 決まった選択肢と、それに付随する値 | Enum | `GroupPlan::monthlyLimit()` |
+| DB の行に対応しない値のまとまり | `Data/` | `ParsedRecipe` |
+| 取得、保存、トランザクション、複数モデルの連携、外部 API、レスポンスの整形 | Service | `MealPlanService::update()` |
+
+## Model（`Models/`）
+
+- 状態を変えるメソッドは属性の変更だけを行う。`save()`、行ロック、トランザクションは Service が持つ
+- `HttpException`、`__()`、Request を使わない。できるかどうかを真偽値で返し、エラーは Service が投げる
+- Service を呼ばない
+- `Models/` にサブフォルダを作らず、クラス名も変えない。`image_mappings.related_model` にクラス名（`App\Models\Recipe` など）を保存しているため、変えると既存の画像の紐づけが切れる
+
+例外は、`Group` の削除時に `ImageService` を呼ぶ処理だけにする。どの経路で世帯を削除しても画像が後始末されるようにするためで、新しい処理の前例にしない。
+
+`Group::createGroup()` と `Group::refreshGroupSize()` はこの規約に合っていないが、`docs/ドメインモデル移行計画.md` で Service に移す。
+
+```php
+// Model: ルールだけを持つ
+public function hasAiUsageRemaining(): bool
+{
+    return $this->ai_monthly_remaining > 0 || $this->ai_pack_remaining > 0;
+}
+
+// Service: ロック、エラー、保存を受け持つ
+if (! $lockedGroup->hasAiUsageRemaining()) {
+    throw new HttpException(/* ... */);
+}
+$lockedGroup->consumeAiUsage();
+$lockedGroup->save();
+```
+
 ## Service（`Services/`）
 
 - Group に属するデータの CRUD は `AbstractDomainService` を継承する。標準の処理で足りる部分は再実装せず、`getSelectColumns` / `getWithColumns` / `getCreateFields` / `formatIndexResponse` などの差し替えで対応する

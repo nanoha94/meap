@@ -5,6 +5,59 @@ paths:
 
 # Client コーディング規約
 
+## ディレクトリ構成
+
+機能（ドメイン）に属するものは `src/features/<機能>/` にまとめ、ルート直下の各フォルダにはアプリ全体で使うものだけを置く。機能の一覧と依存の向きは `.claude/rules/domain-model.md` に従う。
+
+```
+src/
+├─ app/                  ルーティングとデータ取得（画面の見た目は書かない）
+├─ views/                すべての画面コンポーネント
+├─ features/<機能>/
+│  ├─ api/               API 呼び出し（useRecipeApi.ts など）
+│  ├─ components/        その機能のコンポーネント
+│  ├─ hooks/             フォームなど、React の state や effect を使う処理
+│  ├─ stores/            Zustand の store
+│  ├─ constants/
+│  ├─ utils/             その機能の知識が必要な、React に依存しない関数
+│  ├─ types/             api.ts（リクエスト・レスポンス）、form.ts（入力値）など
+│  └─ index.ts           外部に公開するもの
+├─ components/           elements/（部品）、layouts/（レイアウト）などの共通部品
+├─ hooks/  stores/  constants/  utils/
+├─ lib/                  axios などのライブラリの設定
+└─ types/                どの機能にも属さない型（API の共通レスポンスなど）
+```
+
+- 必要なフォルダとファイルだけを作る
+- ルート直下の共通フォルダは `features/` を import しない。例外は、アプリ全体を組み立てる `components/handlers/`、`components/navigation/`、`components/LoginLinks.tsx` と、複数の機能の型をまとめる `types/api/master.ts`
+- 判定や計算はコンポーネントに書かず、`utils/` の関数にする
+- 残り回数や契約状態など、server が判定するルールを client で作り直さない。API が返す値を使う
+
+## ファイルの分け方
+
+- どのディレクトリでも、中身が分かる名前のファイルに用途ごとに分ける。1 つだけでも名前を付ける
+- `index.ts` は再 export だけに使う
+- `page.tsx` など、Next.js が名前を決めるファイルは除く
+
+## 型の置き場所
+
+export する型は `types/`（機能に属するものは `features/<機能>/types/`）に置く。そのファイルの中だけで使う型（Props など）は、ファイル内に定義する。
+
+外部ライブラリの型も同じで、使う機能が 1 つなら `features/<機能>/types/`、複数なら `src/types/` に、ライブラリ名のファイル（`square.ts` など）で置く。`vendor/` フォルダは作らない。
+
+定数から作る型も `types/` に置き、定数は `import type` で参照する。
+
+```ts
+// features/billing/types/plan.ts
+import type { BILLING_PLAN } from '../constants/plan';
+
+export type BillingPlan = (typeof BILLING_PLAN)[keyof typeof BILLING_PLAN];
+```
+
+## 移行中の扱い
+
+既存のコードは `docs/ドメインモデル移行計画.md` に沿って移し、別の作業のついでに移さない。移行が終わるまで、既存の場所（`src/models/<機能>/`、`src/types/api/` など）にある機能への追加は、同じ場所の同じ形に合わせる。
+
 ## ファイル内の順序
 
 1. ディレクティブ（必要な場合のみ）: `'use client';` を 1 行目にシングルクォートで書き、直後に空行を 1 行入れる
