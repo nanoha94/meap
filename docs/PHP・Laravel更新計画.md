@@ -14,7 +14,7 @@ PHP と Laravel を同時に上げると、問題が起きたときに原因を�
 
 | # | 内容 | 状態 |
 |---|---|---|
-| 1 | PHP 8.3 → 8.4（Laravel 11 のまま） | 未着手 |
+| 1 | PHP 8.3 → 8.4（Laravel 11 のまま） | ローカル確認済み。コミット、ステージング、本番は未実施 |
 | 2 | Laravel 11 → 12 | 未着手 |
 | 3 | Laravel 12 → 13 | 未着手 |
 | 4 | PHP 8.4 → 8.5 | 未着手 |
@@ -54,6 +54,27 @@ PHP と Laravel を同時に上げると、問題が起きたときに原因を�
 ## 引き継ぎ
 
 （段階を終えるたびに、次のセッションで必要なことを書く）
+
+### 段階 1（2026-12-27 にローカルで確認）
+
+結果:
+
+- ローカルは PHP 8.4.28（Ubuntu の PPA）、本番用イメージは 8.4.29（`php:8.4.29-fpm-bookworm`）
+- 全テストは更新前後とも 1231 件成功（6375 assertions）
+- テスト実行時の非推奨は 0 件。構文チェックで出るのは、依存ライブラリの開発用コード（`apimatic/jsonmapper` の `tests/`、`hamcrest`）の 2 件だけ
+- 本番用イメージは、ビルド、起動、空の DB へのマイグレーション、`/up` の応答を確認した
+- `composer.lock` は `content-hash` と PHP の制約だけを変えた（パッケージの版は変えていない）
+- `server/docker/8.4/php.ini` は 8.3 の内容に `opcache.jit = disable` を足したもの。指定がないと、Xdebug と競合して起動時に警告が出る
+
+残り:
+
+- ステージングでの確認（手順 5）と本番への反映（手順 6）。終わったら状態を「完了」にする
+- このブランチを取り込んだ環境では、`./vendor/bin/sail build laravel.test` でイメージを作り直す
+
+次の段階で使うこと:
+
+- テスト中の非推奨は、Laravel が既定で無視する。確認するときは、コンテナに `LOG_DEPRECATIONS_WHILE_TESTING=true` と `LOG_DEPRECATIONS_CHANNEL=single` を渡して実行し、`storage/logs/laravel.log` を見る（ファイルがなければ 0 件）
+- `server/docker/8.3/` は残している
 
 ## 参考
 
