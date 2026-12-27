@@ -70,5 +70,5 @@ MealCategoryController のテストケースの詳細仕様を示します。献
 
 ```bash
 cd server
-./vendor/bin/sail test tests/Feature/Api/MealCategoryControllerTest.php --stop-on-failure
+./vendor/bin/sail test tests/Cases/Api/MealCategoryControllerTest.php --stop-on-failure
 ```

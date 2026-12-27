@@ -1,86 +1,163 @@
 # meap
 
-## 環境構築
+献立・レシピ・買い物リストを世帯単位で管理する Web アプリです。
 
-local-ssl-proxyのインストール
+| ディレクトリ | 内容 | デプロイ先 |
+| --- | --- | --- |
+| `client/` | フロントエンド（Next.js / React / TypeScript） | Vercel |
+| `server/` | API（Laravel / PostgreSQL） | Railway |
+| `docs/` | 運用手順・方針 | - |
 
-```
-npm install -g local-ssl-proxy
-```
+## 環境構築（初回のみ）
 
-mkcertのインストール([chocolatey](https://chocolatey.org/install)を使用する場合)
+### 必要なもの
 
-```
+- Node.js（対応バージョンは `client/package.json` の `engines` を参照）
+- Docker Desktop
+- WSL2（Windows の場合。Laravel Sail は PowerShell や Git Bash から直接は動きません）
+- [mkcert](https://github.com/FiloSottile/mkcert)
+
+### 1. 証明書の作成
+
+フロントエンドとバックエンドの両方が、`certificates/` の証明書を使って HTTPS で動きます。
+
+mkcert のインストール（[Chocolatey](https://chocolatey.org/install) を使用する場合）:
+
+```powershell
 choco install mkcert
 ```
 
-証明書のインストール
+ローカル認証局を登録し、リポジトリ直下で localhost 用の証明書を作成します。
 
-```
+```powershell
 mkcert -install
-```
-
-証明書を作成するディレクトリを用意して移動
-
-```
 mkdir certificates
 cd certificates
-```
-
-localhost用の鍵と証明書を作成
-
-```
 mkcert localhost
+```
+
+### 2. フロントエンド
+
+```powershell
+cd client
+npm install
+copy .env.example .env.local
+```
+
+課金画面を使う場合は、`.env.local` の `NEXT_PUBLIC_SQUARE_*` に Square Sandbox の値を設定します。
+
+### 3. バックエンド
+
+以降の `server/` のコマンドは、Windows では WSL のターミナルで実行します。
+
+```bash
+cd server
+cp .env.example .env
+```
+
+`.env` の次の項目を変更します。
+
+- `APP_URL=https://localhost:8000`、`FRONTEND_URL=https://localhost:3000`（`.env.example` の値は `http` のため）
+- `DB_HOST` / `DB_PORT` / `DB_DATABASE` / `DB_USERNAME` / `DB_PASSWORD` のコメントアウトを外す
+- AI・Google ログイン・Square を使う場合は、それぞれのキーを設定する
+
+依存パッケージをインストールし、コンテナを起動して初期化します。
+
+```bash
+docker run --rm -u "$(id -u):$(id -g)" -v "$(pwd):/var/www/html" -w /var/www/html \
+    laravelsail/php83-composer:latest composer install --ignore-platform-reqs
+bash docker-up.sh
+./vendor/bin/sail artisan key:generate
+./vendor/bin/sail artisan migrate --seed
+./vendor/bin/sail artisan storage:link
 ```
 
 ## 環境立ち上げ
 
 ### フロントエンド
 
-```
+```powershell
 cd client
 npm run dev
-npx local-ssl-proxy --key ..\certificates\localhost-key.pem --cert ..\certificates\localhost.pem  --source 3000 --target 3001
 ```
+
+Next.js（ポート 3001）と SSL プロキシ（3000 → 3001）が同時に起動します。
 
 ### バックエンド
 
-```
+```bash
 cd server
-./vendor/bin/sail up -d
+bash docker-up.sh     # 起動（完了後に主な URL を表示）
+bash docker-down.sh   # 停止
 ```
 
-## 課金（Square）
+### ローカルの URL
 
-- **アカウント設定（Phase 0）:** [docs/Square*アカウント設定*手順.md](docs/Square_アカウント設定_手順.md) / [チェックリスト](docs/Square_Phase0_チェックリスト.md)
-- **Webhook:** [docs/Square*課金\_Webhook*手順.md](docs/Square_課金_Webhook_手順.md)
-  - **ローカル:** 受信しない。`SQUARE_WEBHOOK_*` は空。申込とパック購入は API で確認する
-  - **ステージング:** Sandbox 購読を `https://dev.api.meap-app.com/square/webhook` へ。Signature key と `SQUARE_WEBHOOK_NOTIFICATION_URL` は Railway
-  - **本番:** Production 購読を `https://api.meap-app.com/square/webhook` へ
-- **ブラウザ E2E:** [docs/Square*課金\_E2E*手順.md](docs/Square_課金_E2E_手順.md)
+| 画面 | URL |
+| --- | --- |
+| フロントエンド | https://localhost:3000 |
+| API | https://localhost:8000 |
+| Swagger UI | https://localhost:8000/api/documentation |
+| pgAdmin | https://localhost:8080 |
+| Mailpit | http://localhost:8025 |
 
-## Railway 本番
+Swagger UI の定義は `./vendor/bin/sail artisan l5-swagger:generate` で生成します。
 
-- 本番 Docker デプロイでは **Start Command を設定しない**（`ENTRYPOINT` の `docker-entrypoint.sh` に任せる）。詳細は [docs/Railway\_本番マイグレーション手順.md](docs/Railway_本番マイグレーション手順.md)。
+## 確認コマンド
 
-### CORS
+```powershell
+# client/
+npm run lint
+npx tsc --noEmit
+```
 
-API の CORS 許可オリジンは `server/config/cors.php` で設定しています。
+```bash
+# server/
+./vendor/bin/sail test
+```
 
-- **本番・開発共通:** `FRONTEND_URL` のみが許可されます。Railway の API 環境変数（本番）や `server/.env`（ローカル開発）にフロントの URL を設定してください。
+## 環境変数の注意点
 
-### マイグレーション
+- **CORS:** API が許可するオリジンは `FRONTEND_URL` だけです（`server/config/cors.php`）。ローカルは `server/.env`、ステージングと本番は Railway の環境変数で、フロントエンドの URL を設定します。
+- **`NEXT_PUBLIC_*`:** ビルド時に埋め込まれるため、Vercel で値を変えたら再デプロイが必要です。
 
-本番環境でのマイグレーションは、必ず次のコマンドを使用してください。
+## Railway
+
+- **Start Command は設定しない**でください。設定すると `ENTRYPOINT` の `docker-entrypoint.sh` が実行されず、起動に失敗します。
+- 本番のマイグレーションには、必ず次のコマンドを使います。
 
 ```bash
 php artisan migrate --force --no-interaction
 ```
 
-- 本番では `--force` が必須
-- `migrate:reset` / `migrate:refresh` / `migrate:fresh` は実行しない
-- `--seed` は原則実行しない（必要時は対象 Seeder を限定）
+- 本番で `migrate:reset` / `migrate:refresh` / `migrate:fresh` は実行しません。
+- `--seed` は原則使いません。必要な場合は対象の Seeder を限定します。
 
-詳細手順とトラブルシュートは以下を参照:
+詳細は [Railway 本番マイグレーション手順](docs/Railway_本番マイグレーション手順.md) を参照してください。
 
-- [docs/Railway\_本番マイグレーション手順.md](docs/Railway_本番マイグレーション手順.md)
+## 課金（Square）
+
+Webhook の受信先は環境ごとに異なります。
+
+| 環境 | Square | Webhook |
+| --- | --- | --- |
+| ローカル | Sandbox | 受信しない（`SQUARE_WEBHOOK_*` は空にする）。申込とパック購入は API の応答で確認する |
+| ステージング | Sandbox | `https://dev.api.meap-app.com/square/webhook` |
+| 本番 | Production | `https://api.meap-app.com/square/webhook` |
+
+ステージングと本番の Signature key と `SQUARE_WEBHOOK_NOTIFICATION_URL` は、Railway の環境変数に設定します。
+
+## ドキュメント
+
+- リリース・運用
+  - [ステージングと本番公開の方針](docs/ステージングと本番公開_方針.md)
+  - [Railway 本番マイグレーション手順](docs/Railway_本番マイグレーション手順.md)
+  - [メンテナンス中画面の表示制御](docs/メンテナンス中画面_表示制御.md)
+  - [通知運用ガイドライン](docs/通知運用ガイドライン.md)
+- Square
+  - [アカウント設定](docs/Square_アカウント設定_手順.md) / [Phase 0 チェックリスト](docs/Square_Phase0_チェックリスト.md)
+  - [課金・Webhook 手順](docs/Square_課金_Webhook_手順.md)
+  - [課金 E2E 手順](docs/Square_課金_E2E_手順.md)
+  - [買い切りパック返金手順](docs/Square_買い切りパック返金_手順.md)
+- 機能仕様
+  - [レシピ公開機能 仕様書](server/docs/公開機能_仕様書.md)

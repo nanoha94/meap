@@ -6,7 +6,7 @@ import {
     fetchDataParallel,
     type FetchDataResult,
 } from '@/lib/apiClient';
-import BillingPage from '@/pages/settings/billing/BillingPage';
+import BillingPage from '@/views/settings/billing/BillingPage';
 import {
     IBillingInvoices,
     IBillingStatus,
@@ -51,7 +51,10 @@ const BillingPageWithData = async () => {
     } else {
         const [
             { data: billingStatusResponse, errorMessage: billingStatusError },
-            { data: billingInvoicesResponse, errorMessage: billingInvoicesError },
+            {
+                data: billingInvoicesResponse,
+                errorMessage: billingInvoicesError,
+            },
         ] = parallelData;
 
         if (billingStatusResponse?.success) {
@@ -64,13 +67,13 @@ const BillingPageWithData = async () => {
 
         fetchErrorMessages = [
             billingStatusError ||
-            (billingStatusResponse && !billingStatusResponse.success
-                ? billingStatusResponse.message
-                : ''),
+                (billingStatusResponse && !billingStatusResponse.success
+                    ? billingStatusResponse.message
+                    : ''),
             billingInvoicesError ||
-            (billingInvoicesResponse && !billingInvoicesResponse.success
-                ? billingInvoicesResponse.message
-                : ''),
+                (billingInvoicesResponse && !billingInvoicesResponse.success
+                    ? billingInvoicesResponse.message
+                    : ''),
         ].filter(Boolean);
     }
 

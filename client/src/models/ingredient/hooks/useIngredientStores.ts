@@ -1,10 +1,10 @@
-"use client";
+'use client';
 import { create } from 'zustand';
 
 import { IIngredientUnit } from '@/types';
 
 interface IngredientState {
-   // state
+    // state
     units: IIngredientUnit[];
 
     // setter func

@@ -140,7 +140,9 @@ const ImageEditField = <T extends FieldValues>({
                 control={control}
                 name={name}
                 render={({ field: { onChange, value } }) => {
-                    const handleDrop = (event: React.DragEvent<HTMLDivElement>) => {
+                    const handleDrop = (
+                        event: React.DragEvent<HTMLDivElement>,
+                    ) => {
                         event.preventDefault();
                         setIsDragOver(false);
                         const file = event.dataTransfer.files[0];
@@ -154,7 +156,8 @@ const ImageEditField = <T extends FieldValues>({
                             onDragOver={handleDragOver}
                             onDragLeave={handleDragLeave}
                             onDrop={handleDrop}
-                            className={`relative w-full h-auto transition-opacity ${styleConfig.containerClass} ${styleConfig.imageRounded}`}>
+                            className={`relative w-full h-auto transition-opacity ${styleConfig.containerClass} ${styleConfig.imageRounded}`}
+                        >
                             {value?.src && value?.src?.length > 0 ? (
                                 <>
                                     <Image
@@ -162,17 +165,20 @@ const ImageEditField = <T extends FieldValues>({
                                         alt={name}
                                         width={value.width}
                                         height={value.height}
-                                        className={`absolute top-0 left-0 w-full h-full object-cover border-2 border-dashed ${styleConfig.imageRounded} ${isDragOver
-                                            ? 'border-primary-main'
-                                            : 'border-transparent'
-                                            }`}
+                                        className={`absolute top-0 left-0 w-full h-full object-cover border-2 border-dashed ${styleConfig.imageRounded} ${
+                                            isDragOver
+                                                ? 'border-primary-main'
+                                                : 'border-transparent'
+                                        }`}
                                     />
                                     <div
-                                        className={`absolute top-0 left-0 w-full h-full flex items-center justify-center ${styleConfig.overlayIconContainerClass}`}>
+                                        className={`absolute top-0 left-0 w-full h-full flex items-center justify-center ${styleConfig.overlayIconContainerClass}`}
+                                    >
                                         <div className="relative group">
                                             <label
                                                 htmlFor={inputId}
-                                                className={`${styleConfig.overlayIconClass} inline-block cursor-pointer text-white rounded-full bg-gray-main/80 transition-opacity hover:opacity-70`}>
+                                                className={`${styleConfig.overlayIconClass} inline-block cursor-pointer text-white rounded-full bg-gray-main/80 transition-opacity hover:opacity-70`}
+                                            >
                                                 <ImagePlus
                                                     size={
                                                         styleConfig.iconSmSize
@@ -193,7 +199,8 @@ const ImageEditField = <T extends FieldValues>({
                                                         value,
                                                     )
                                                 }
-                                                className={`${styleConfig.overlayIconClass} cursor-pointer text-white rounded-full bg-gray-main/80 transition-opacity hover:opacity-70`}>
+                                                className={`${styleConfig.overlayIconClass} cursor-pointer text-white rounded-full bg-gray-main/80 transition-opacity hover:opacity-70`}
+                                            >
                                                 <Trash2
                                                     size={
                                                         styleConfig.iconSmSize
@@ -209,15 +216,19 @@ const ImageEditField = <T extends FieldValues>({
                             ) : (
                                 <label
                                     htmlFor={inputId}
-                                    className={`absolute top-0 left-0 p-2 w-full h-full flex flex-col items-center justify-center cursor-pointer border-2 border-dashed ${styleConfig.imageRounded} hover:opacity-70 transition-colors ${isDragOver
-                                        ? 'border-primary-main'
-                                        : 'border-transparent'
-                                        } ${styleConfig.labelClass}`}>
+                                    className={`absolute top-0 left-0 p-2 w-full h-full flex flex-col items-center justify-center cursor-pointer border-2 border-dashed ${styleConfig.imageRounded} hover:opacity-70 transition-colors ${
+                                        isDragOver
+                                            ? 'border-primary-main'
+                                            : 'border-transparent'
+                                    } ${styleConfig.labelClass}`}
+                                >
                                     <ImagePlus
                                         size={styleConfig.iconMdSize}
                                         strokeWidth={1.5}
                                     />
-                                    <span className="text-center">ドラッグ&ドロップでも追加できます</span>
+                                    <span className="text-center">
+                                        ドラッグ&ドロップでも追加できます
+                                    </span>
                                 </label>
                             )}
                             <input

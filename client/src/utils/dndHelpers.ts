@@ -150,20 +150,26 @@ export const getItemsInCategory = <TItem extends { categoryId: string }>(
  * @param categoryId カテゴリーID
  * @returns カテゴリーに属するアイテムの最後の直後インデックス
  */
-export const getInsertIndexForCategory = <TItem extends { categoryId: string }, TCategory extends { id: string }>(
+export const getInsertIndexForCategory = <
+    TItem extends { categoryId: string },
+    TCategory extends { id: string },
+>(
     array: TItem[],
     categories: TCategory[],
     categoryId: string,
 ): number => {
     const lastInCategory = array.reduce<number>(
-        (lastIdx, meal, idx) => (meal.categoryId === categoryId ? idx : lastIdx),
+        (lastIdx, meal, idx) =>
+            meal.categoryId === categoryId ? idx : lastIdx,
         -1,
     );
     if (lastInCategory >= 0) return lastInCategory + 1;
     // カテゴリに1件もない場合は、カテゴリ順でそのカテゴリが始まる位置を算出
     const categoryIndex = categories.findIndex(c => c.id === categoryId);
-    return categories.slice(0, categoryIndex).reduce(
-        (sum, c) => sum + array.filter(m => m.categoryId === c.id).length,
-        0,
-    );
+    return categories
+        .slice(0, categoryIndex)
+        .reduce(
+            (sum, c) => sum + array.filter(m => m.categoryId === c.id).length,
+            0,
+        );
 };

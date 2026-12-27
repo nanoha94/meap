@@ -288,5 +288,5 @@ RecipeController のテストケースの詳細仕様を示します。料理の
 
 ```bash
 cd server
-./vendor/bin/sail test tests/Feature/Api/RecipeControllerTest.php --stop-on-failure
+./vendor/bin/sail test tests/Cases/Api/RecipeControllerTest.php --stop-on-failure
 ```

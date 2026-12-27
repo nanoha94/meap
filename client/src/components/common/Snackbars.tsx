@@ -56,7 +56,8 @@ interface SnackbarProps {
 const Snackbar = ({ snackbar, removeSnackbar }: SnackbarProps) => {
     return (
         <div
-            className={`py-3 pl-5 pr-3 flex justify-between gap-x-8 ${textColorClass(snackbar.type)} ${bgColorClass(snackbar.type)} border-2 ${borderColorClass(snackbar.type)} rounded-lg ${snackbar.isOpen ? itemOpenStyles.open : itemOpenStyles.close}`}>
+            className={`py-3 pl-5 pr-3 flex justify-between gap-x-8 ${textColorClass(snackbar.type)} ${bgColorClass(snackbar.type)} border-2 ${borderColorClass(snackbar.type)} rounded-lg ${snackbar.isOpen ? itemOpenStyles.open : itemOpenStyles.close}`}
+        >
             <div className="flex gap-x-2">
                 {snackbar.type === 'success' ? (
                     <CircleCheck />

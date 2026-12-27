@@ -84,7 +84,8 @@ const DndSortableList = <T extends { id: string }>({
                         type === DND_SORTABLE_LIST_TYPE.GRID
                             ? rectSortingStrategy
                             : verticalListSortingStrategy
-                    }>
+                    }
+                >
                     {items.map((item, index) => (
                         <Sortable key={item.id} id={itemIds[index]}>
                             {renderItem(item, index)}

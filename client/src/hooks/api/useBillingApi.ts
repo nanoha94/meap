@@ -52,94 +52,94 @@ export const useBillingApi = () => {
     /**
      * 課金・サブスクリプション状態を API から取得する（state は更新しない）
      */
-    const loadBillingStatus = React.useCallback(async (): Promise<
-        IBillingStatus | null
-    > => {
-        if (isFetchBillingStatusRef.current) {
-            return null;
-        }
-
-        try {
-            isFetchBillingStatusRef.current = true;
-            incrementLoadingCount();
-
-            const { data: responseData } =
-                await axios.get<IGetBillingStatusResponse>('/billing/status');
-
-            if (responseData.success && responseData.data) {
-                return responseData.data;
+    const loadBillingStatus =
+        React.useCallback(async (): Promise<IBillingStatus | null> => {
+            if (isFetchBillingStatusRef.current) {
+                return null;
             }
 
-            return null;
-        } catch (error) {
-            handleApiError(error);
-            return null;
-        } finally {
-            isFetchBillingStatusRef.current = false;
-            decrementLoadingCount();
-        }
-    }, [handleApiError, incrementLoadingCount, decrementLoadingCount]);
+            try {
+                isFetchBillingStatusRef.current = true;
+                incrementLoadingCount();
+
+                const { data: responseData } =
+                    await axios.get<IGetBillingStatusResponse>(
+                        '/billing/status',
+                    );
+
+                if (responseData.success && responseData.data) {
+                    return responseData.data;
+                }
+
+                return null;
+            } catch (error) {
+                handleApiError(error);
+                return null;
+            } finally {
+                isFetchBillingStatusRef.current = false;
+                decrementLoadingCount();
+            }
+        }, [handleApiError, incrementLoadingCount, decrementLoadingCount]);
 
     /**
      * 課金・サブスクリプション状態を取得し、state に反映する
      */
-    const fetchBillingStatus = React.useCallback(async (): Promise<
-        IBillingStatus | null
-    > => {
-        const status = await loadBillingStatus();
+    const fetchBillingStatus =
+        React.useCallback(async (): Promise<IBillingStatus | null> => {
+            const status = await loadBillingStatus();
 
-        if (status) {
-            setBillingStatus(status);
-        }
+            if (status) {
+                setBillingStatus(status);
+            }
 
-        return status;
-    }, [loadBillingStatus]);
+            return status;
+        }, [loadBillingStatus]);
 
     /**
      * 請求履歴・次回お支払い予定を API から取得する（state は更新しない）
      */
-    const loadInvoices = React.useCallback(async (): Promise<
-        IBillingInvoices | null
-    > => {
-        if (isFetchInvoicesRef.current) {
-            return null;
-        }
-
-        try {
-            isFetchInvoicesRef.current = true;
-            incrementLoadingCount();
-
-            const { data: responseData } =
-                await axios.get<IGetBillingInvoicesResponse>('/billing/invoices');
-
-            if (responseData.success && responseData.data) {
-                return responseData.data;
+    const loadInvoices =
+        React.useCallback(async (): Promise<IBillingInvoices | null> => {
+            if (isFetchInvoicesRef.current) {
+                return null;
             }
 
-            return null;
-        } catch (error) {
-            handleApiError(error);
-            return null;
-        } finally {
-            isFetchInvoicesRef.current = false;
-            decrementLoadingCount();
-        }
-    }, [handleApiError, incrementLoadingCount, decrementLoadingCount]);
+            try {
+                isFetchInvoicesRef.current = true;
+                incrementLoadingCount();
+
+                const { data: responseData } =
+                    await axios.get<IGetBillingInvoicesResponse>(
+                        '/billing/invoices',
+                    );
+
+                if (responseData.success && responseData.data) {
+                    return responseData.data;
+                }
+
+                return null;
+            } catch (error) {
+                handleApiError(error);
+                return null;
+            } finally {
+                isFetchInvoicesRef.current = false;
+                decrementLoadingCount();
+            }
+        }, [handleApiError, incrementLoadingCount, decrementLoadingCount]);
 
     /**
      * 請求履歴・次回お支払い予定を取得し、state に反映する
      */
-    const fetchInvoices = React.useCallback(async (): Promise<
-        IBillingInvoices | null
-    > => {
-        const invoices = await loadInvoices();
+    const fetchInvoices =
+        React.useCallback(async (): Promise<IBillingInvoices | null> => {
+            const invoices = await loadInvoices();
 
-        if (invoices) {
-            setBillingInvoices(invoices);
-        }
+            if (invoices) {
+                setBillingInvoices(invoices);
+            }
 
-        return invoices;
-    }, [loadInvoices]);
+            return invoices;
+        }, [loadInvoices]);
 
     /**
      * サブスクリプションを開始する。
@@ -174,7 +174,7 @@ export const useBillingApi = () => {
                     addSnackbar(
                         'success',
                         responseData.message ||
-                        'サブスクリプションを開始しました。',
+                            'サブスクリプションを開始しました。',
                     );
                     return true;
                 }
@@ -220,7 +220,7 @@ export const useBillingApi = () => {
                 addSnackbar(
                     'success',
                     responseData.message ||
-                    'サブスクリプションの解約を受け付けました。',
+                        'サブスクリプションの解約を受け付けました。',
                 );
                 return true;
             }
@@ -274,7 +274,7 @@ export const useBillingApi = () => {
                     addSnackbar(
                         'success',
                         responseData.message ||
-                        '買い切りパックを購入しました。',
+                            '買い切りパックを購入しました。',
                     );
                     return true;
                 }
@@ -319,8 +319,7 @@ export const useBillingApi = () => {
                 void fetchInvoices();
                 addSnackbar(
                     'success',
-                    responseData.message ||
-                    'プラン変更予定を取り消しました。',
+                    responseData.message || 'プラン変更予定を取り消しました。',
                 );
                 return true;
             }
@@ -346,7 +345,10 @@ export const useBillingApi = () => {
      * verificationToken は CreateCard 後方互換用で、渡されたときだけ body に含める。
      */
     const updateCard = React.useCallback(
-        async (cardToken: string, verificationToken?: string): Promise<boolean> => {
+        async (
+            cardToken: string,
+            verificationToken?: string,
+        ): Promise<boolean> => {
             if (isUpdateCardRef.current) {
                 return false;
             }
@@ -368,8 +370,7 @@ export const useBillingApi = () => {
                     setBillingStatus(responseData.data);
                     addSnackbar(
                         'success',
-                        responseData.message ||
-                        '支払い方法を更新しました。',
+                        responseData.message || '支払い方法を更新しました。',
                     );
                     return true;
                 }

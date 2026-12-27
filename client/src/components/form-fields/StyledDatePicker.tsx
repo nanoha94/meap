@@ -1,4 +1,4 @@
-"use client";
+'use client';
 import React from 'react';
 import { createPortal } from 'react-dom';
 import { ja } from 'date-fns/locale/ja';
@@ -14,33 +14,40 @@ interface Props {
     hasError?: boolean;
     minDate?: Date | null;
     maxDate?: Date | null;
-    onChange: (date: Date | null, event?: React.MouseEvent<HTMLElement> | React.KeyboardEvent<HTMLElement> | undefined) => void;
+    onChange: (
+        date: Date | null,
+        event?:
+            | React.MouseEvent<HTMLElement>
+            | React.KeyboardEvent<HTMLElement>
+            | undefined,
+    ) => void;
 }
 
 /**
  * 日付選択フィールド
  * @param value - 日付
  * @param onChange - 日付変更時のコールバック
- * @returns 
+ * @returns
  */
-const ReadOnlyInput = React.forwardRef<HTMLInputElement, React.InputHTMLAttributes<HTMLInputElement>>(
-    ({ value, onClick, onKeyDown, ...props }, ref) => (
-        <input
-            ref={ref}
-            value={value ?? ""}
-            onClick={onClick}
-            onKeyDown={(e) => {
-                if (e.key !== "Escape") {
-                    e.preventDefault();
-                }
-                onKeyDown?.(e);
-            }}
-            {...props}
-            readOnly
-        />
-    )
-);
-ReadOnlyInput.displayName = "ReadOnlyInput";
+const ReadOnlyInput = React.forwardRef<
+    HTMLInputElement,
+    React.InputHTMLAttributes<HTMLInputElement>
+>(({ value, onClick, onKeyDown, ...props }, ref) => (
+    <input
+        ref={ref}
+        value={value ?? ''}
+        onClick={onClick}
+        onKeyDown={e => {
+            if (e.key !== 'Escape') {
+                e.preventDefault();
+            }
+            onKeyDown?.(e);
+        }}
+        {...props}
+        readOnly
+    />
+));
+ReadOnlyInput.displayName = 'ReadOnlyInput';
 
 /**
  * カレンダーのヘッダー
@@ -49,7 +56,7 @@ ReadOnlyInput.displayName = "ReadOnlyInput";
  * @param increaseMonth - 次の月へ移動
  * @param prevMonthButtonDisabled - 前の月へ移動が無効かどうか
  * @param nextMonthButtonDisabled - 次の月へ移動が無効かどうか
- * @returns 
+ * @returns
  */
 const CalendarCustomHeader = ({
     monthDate,
@@ -96,9 +103,16 @@ const CalendarCustomHeader = ({
  * @param hasError - エラー時は枠線を alert 色にする
  * @param minDate - 選択可能な最小日付
  * @param maxDate - 選択可能な最大日付
- * @returns 
+ * @returns
  */
-const StyledDatePicker = ({ value, hasClearButton = false, hasError = false, minDate, maxDate, onChange }: Props) => {
+const StyledDatePicker = ({
+    value,
+    hasClearButton = false,
+    hasError = false,
+    minDate,
+    maxDate,
+    onChange,
+}: Props) => {
     const hasValue = value !== null && value !== undefined;
 
     const handleClear = (e: React.MouseEvent<HTMLButtonElement>) => {
@@ -124,12 +138,14 @@ const StyledDatePicker = ({ value, hasClearButton = false, hasError = false, min
                 renderCustomHeader={CalendarCustomHeader}
                 popperClassName="react-datepicker-popper z-[60]"
                 popperContainer={({ children }) => {
-                    if (typeof document === "undefined") {
-                        return <div className="z-[60] relative">{children}</div>;
+                    if (typeof document === 'undefined') {
+                        return (
+                            <div className="z-[60] relative">{children}</div>
+                        );
                     }
                     return createPortal(
                         <div className="z-[60] relative">{children}</div>,
-                        document.body
+                        document.body,
                     );
                 }}
             />
@@ -140,15 +156,15 @@ const StyledDatePicker = ({ value, hasClearButton = false, hasError = false, min
                     className="absolute p-1 right-2 top-1/2 -translate-y-1/2 rounded-full transition-colors bg-alert-main hover:bg-alert-light"
                     aria-label="日付をクリア"
                 >
-                    <X color="white"
-                        size={16}
-                        strokeWidth={3} />
+                    <X color="white" size={16} strokeWidth={3} />
                 </button>
             ) : (
                 <div className="absolute p-1 right-2 top-1/2 -translate-y-1/2 rounded-full transition-colors pointer-events-none group-hover:bg-gray-light">
-                    <Calendar color={colors.gray.main}
+                    <Calendar
+                        color={colors.gray.main}
                         size={24}
-                        strokeWidth={1.5} />
+                        strokeWidth={1.5}
+                    />
                 </div>
             )}
         </div>

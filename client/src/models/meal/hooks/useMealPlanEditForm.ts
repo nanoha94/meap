@@ -1,10 +1,15 @@
-"use client";
+'use client';
 import React from 'react';
 import { useRouter } from 'next/navigation';
 import { useFieldArray, useForm, useWatch } from 'react-hook-form';
 
 import { EDIT_MODE, EditMode, TMP_ID_PREFIX } from '@/constants';
-import { IMealCategory, IMealPlan, IMealPlanItem, IPostPutMealPlanRequest } from '@/types';
+import {
+    IMealCategory,
+    IMealPlan,
+    IMealPlanItem,
+    IPostPutMealPlanRequest,
+} from '@/types';
 import { MealPlanEditFormData } from '../types';
 import { useMealPlanApi } from './useMealPlanApi';
 import { useMealStore } from './useMealStores';
@@ -19,9 +24,10 @@ const getDefaultValues = (
     fetchMealPlan: IMealPlan | undefined,
     mealCategories: IMealCategory[],
 ): MealPlanEditFormData => {
-    const meals = mealCategories.flatMap((category) => {
-        const categoryMeals = (fetchMealPlan?.meals ?? [])
-            .filter((m) => m.categoryId === category.id);
+    const meals = mealCategories.flatMap(category => {
+        const categoryMeals = (fetchMealPlan?.meals ?? []).filter(
+            m => m.categoryId === category.id,
+        );
         return categoryMeals;
     });
     return {
@@ -30,11 +36,16 @@ const getDefaultValues = (
     };
 };
 
-const normalizeForCompare = (items: IMealPlanItem[]): Omit<IMealPlanItem, 'id'>[] =>
+const normalizeForCompare = (
+    items: IMealPlanItem[],
+): Omit<IMealPlanItem, 'id'>[] =>
     // eslint-disable-next-line @typescript-eslint/no-unused-vars
     items.map(({ id, ...rest }) => rest);
 
-export const useMealPlanEditForm = (selectedDate: string, fetchMealPlan?: IMealPlan) => {
+export const useMealPlanEditForm = (
+    selectedDate: string,
+    fetchMealPlan?: IMealPlan,
+) => {
     // store
     const mealCategories = useMealStore(state => state.mealCategories);
 
@@ -49,7 +60,9 @@ export const useMealPlanEditForm = (selectedDate: string, fetchMealPlan?: IMealP
     const { storeMealPlan, updateMealPlan } = useMealPlanApi();
 
     // state
-    const editMode: EditMode = fetchMealPlan ? EDIT_MODE.UPDATE : EDIT_MODE.CREATE;
+    const editMode: EditMode = fetchMealPlan
+        ? EDIT_MODE.UPDATE
+        : EDIT_MODE.CREATE;
 
     // 非同期で fetchMealPlan が渡ってきたときにフォームを再設定（useFieldArray に反映される）
     React.useEffect(() => {
@@ -62,7 +75,10 @@ export const useMealPlanEditForm = (selectedDate: string, fetchMealPlan?: IMealP
      */
     const isDisabledSendButton = React.useMemo(() => {
         const current = (watchedMeals ?? []) as IMealPlanItem[];
-        return JSON.stringify(normalizeForCompare(fetchMealPlan?.meals ?? [])) === JSON.stringify(normalizeForCompare(current));
+        return (
+            JSON.stringify(normalizeForCompare(fetchMealPlan?.meals ?? [])) ===
+            JSON.stringify(normalizeForCompare(current))
+        );
     }, [fetchMealPlan?.meals, watchedMeals]);
 
     /**
@@ -71,7 +87,7 @@ export const useMealPlanEditForm = (selectedDate: string, fetchMealPlan?: IMealP
      */
     const onSubmit = async (data: MealPlanEditFormData) => {
         const filteredMeals = data.meals.filter(
-            (meal) => meal.recipeId && meal.recipeId.length > 0,
+            meal => meal.recipeId && meal.recipeId.length > 0,
         );
 
         // categoryId でグループ化し、各グループの recipeId を recipeIds 配列に集約
@@ -86,7 +102,10 @@ export const useMealPlanEditForm = (selectedDate: string, fetchMealPlan?: IMealP
                         recipes: [],
                     };
                 }
-                acc[key].recipes.push({ id: meal.recipeId, order: acc[key].recipes.length });
+                acc[key].recipes.push({
+                    id: meal.recipeId,
+                    order: acc[key].recipes.length,
+                });
                 return acc;
             },
             {} as Record<
@@ -95,7 +114,7 @@ export const useMealPlanEditForm = (selectedDate: string, fetchMealPlan?: IMealP
                     id: string;
                     categoryId: string;
                     order: number;
-                    recipes: { id: string, order: number }[]
+                    recipes: { id: string; order: number }[];
                 }
             >,
         );

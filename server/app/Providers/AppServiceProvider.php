@@ -52,7 +52,10 @@ class AppServiceProvider extends ServiceProvider
 
         // パスワードリセットURLの設定
         ResetPassword::createUrlUsing(function (object $notifiable, string $token) {
-            return config('app.frontend_url') . "/password/reset/$token?email={$notifiable->getEmailForPasswordReset()}";
+            // email の "+" が空白と解釈されないようにエンコードする
+            $email = urlencode($notifiable->getEmailForPasswordReset());
+
+            return config('app.frontend_url') . "/password/reset/$token?email=$email";
         });
 
         // パスワードのバリデーションルールを設定

@@ -1,5 +1,5 @@
-import { RECIPES_PER_PAGE } from "./constants";
-import { RecipeFilterFormData } from "./types";
+import { RECIPES_PER_PAGE } from './constants';
+import { RecipeFilterFormData } from './types';
 
 type GetQueryStringOptions = { forApi?: boolean };
 
@@ -11,24 +11,35 @@ type GetQueryStringOptions = { forApi?: boolean };
  * @returns URLSearchParams
  */
 const getQueryString = (
-    sortOptions: { sort: string, order: string },
+    sortOptions: { sort: string; order: string },
     filterOptions: RecipeFilterFormData,
     options: GetQueryStringOptions = {},
 ) => {
     const query = new URLSearchParams();
     query.set('sort', sortOptions.sort);
     query.set('order', sortOptions.order);
-    if (filterOptions.recipeName?.trim()) query.set('recipe_name', filterOptions.recipeName.trim());
-    if (filterOptions.ingredientName?.trim()) query.set('ingredient_name', filterOptions.ingredientName.trim());
+    if (filterOptions.recipeName?.trim())
+        query.set('recipe_name', filterOptions.recipeName.trim());
+    if (filterOptions.ingredientName?.trim())
+        query.set('ingredient_name', filterOptions.ingredientName.trim());
     if (filterOptions.categoryIds?.length) {
         if (options.forApi) {
-            for (const id of filterOptions.categoryIds) query.append('category_ids[]', id);
+            for (const id of filterOptions.categoryIds)
+                query.append('category_ids[]', id);
         } else {
             query.set('category_ids', filterOptions.categoryIds.join(','));
         }
     }
-    if (filterOptions.lastPlannedDateFrom?.trim()) query.set('last_planned_date_from', filterOptions.lastPlannedDateFrom.trim());
-    if (filterOptions.lastPlannedDateTo?.trim()) query.set('last_planned_date_to', filterOptions.lastPlannedDateTo.trim());
+    if (filterOptions.lastPlannedDateFrom?.trim())
+        query.set(
+            'last_planned_date_from',
+            filterOptions.lastPlannedDateFrom.trim(),
+        );
+    if (filterOptions.lastPlannedDateTo?.trim())
+        query.set(
+            'last_planned_date_to',
+            filterOptions.lastPlannedDateTo.trim(),
+        );
     return query;
 };
 
@@ -39,7 +50,11 @@ const getQueryString = (
  * @param page ページ番号
  * @returns クエリ文字列
  */
-export const getApiQueryString = (sortOptions: { sort: string, order: string }, filterOptions: RecipeFilterFormData, page?: number) => {
+export const getApiQueryString = (
+    sortOptions: { sort: string; order: string },
+    filterOptions: RecipeFilterFormData,
+    page?: number,
+) => {
     const query = getQueryString(sortOptions, filterOptions, { forApi: true });
 
     if (page) {
@@ -56,11 +71,14 @@ export const getApiQueryString = (sortOptions: { sort: string, order: string }, 
  * @param page ページ番号
  * @returns クエリ文字列
  */
-export const getBrowserQueryString = (sortOptions: { sort: string, order: string }, filterOptions: RecipeFilterFormData, page?: number) => {
+export const getBrowserQueryString = (
+    sortOptions: { sort: string; order: string },
+    filterOptions: RecipeFilterFormData,
+    page?: number,
+) => {
     const query = getQueryString(sortOptions, filterOptions);
     if (page) {
         query.set('page', page.toString());
     }
     return query.toString();
 };
-

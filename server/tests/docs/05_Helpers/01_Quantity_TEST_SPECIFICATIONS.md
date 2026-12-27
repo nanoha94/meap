@@ -52,5 +52,5 @@ cd server
 
 ```bash
 cd server
-./vendor/bin/sail test tests/Unit/Helpers/QuantityTest.php --stop-on-failure
+./vendor/bin/sail test tests/Cases/Helpers/QuantityTest.php --stop-on-failure
 ```

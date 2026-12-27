@@ -1,5 +1,5 @@
 import React, { Suspense } from 'react';
-import AccountPage from '@/pages/settings/account/AccountPage';
+import AccountPage from '@/views/settings/account/AccountPage';
 
 import { Loading } from '@/components';
 import { fetchData } from '@/lib/apiClient';
@@ -9,8 +9,8 @@ interface AccountWithDataProps {
     token: string;
 }
 const AccountWithData = async ({ token }: AccountWithDataProps) => {
-
-    const { data: invitationDetail, errorMessage } = await fetchData<IGetInvitationDetailResponse>(`/invitations/${token}`);
+    const { data: invitationDetail, errorMessage } =
+        await fetchData<IGetInvitationDetailResponse>(`/invitations/${token}`);
 
     return (
         <AccountPage
@@ -30,7 +30,11 @@ const Page = async ({ searchParams }: Props) => {
 
     return (
         <Suspense fallback={<Loading />}>
-            {token && token.length > 0 ? <AccountWithData token={token} /> : <AccountPage />}
+            {token && token.length > 0 ? (
+                <AccountWithData token={token} />
+            ) : (
+                <AccountPage />
+            )}
         </Suspense>
     );
 };

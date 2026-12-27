@@ -108,7 +108,8 @@ const LoginForm = () => {
                 <form
                     noValidate
                     onSubmit={handleSubmit(onSubmit)}
-                    className="flex flex-col gap-y-10">
+                    className="flex flex-col gap-y-10"
+                >
                     <div className="flex flex-col gap-y-4">
                         {/* メールアドレス */}
                         <VerticalRowField
@@ -118,9 +119,9 @@ const LoginForm = () => {
                             errorMessage={
                                 isErrorVisible.email
                                     ? ([
-                                        errors.email?.message,
-                                        ...(apiErrors?.email || []),
-                                    ].filter(Boolean) as string[])
+                                          errors.email?.message,
+                                          ...(apiErrors?.email || []),
+                                      ].filter(Boolean) as string[])
                                     : []
                             }
                             rules={{
@@ -130,7 +131,8 @@ const LoginForm = () => {
                                     message:
                                         'メールアドレスの形式で入力してください',
                                 },
-                            }}>
+                            }}
+                        >
                             {({ value, onChange, id }) => (
                                 <input
                                     id={id}
@@ -157,12 +159,13 @@ const LoginForm = () => {
                             errorMessage={
                                 isErrorVisible.password
                                     ? ([
-                                        errors.password?.message,
-                                        ...(apiErrors?.password || []),
-                                    ].filter(Boolean) as string[])
+                                          errors.password?.message,
+                                          ...(apiErrors?.password || []),
+                                      ].filter(Boolean) as string[])
                                     : []
                             }
-                            rules={{ required: '必須項目です' }}>
+                            rules={{ required: '必須項目です' }}
+                        >
                             {({ value, onChange, id }) => (
                                 <input
                                     id={id}
@@ -197,7 +200,8 @@ const LoginForm = () => {
                             />
                             <label
                                 htmlFor="isKeepLogin"
-                                className="cursor-pointer">
+                                className="cursor-pointer"
+                            >
                                 ログイン状態を保持する
                             </label>
                         </div>
@@ -210,7 +214,8 @@ const LoginForm = () => {
                                     email: true,
                                     password: true,
                                 })
-                            }>
+                            }
+                        >
                             ログイン
                         </Button>
                         {!!(resetStatusMessage ?? loginStatus) && (
@@ -223,12 +228,14 @@ const LoginForm = () => {
                 <div className="flex flex-col items-center gap-y-4">
                     <Link
                         href={LINK_TO.REGISTER}
-                        className="font-bold text-primary-main underline transition-opacity hover:text-opacity-70">
+                        className="font-bold text-primary-main underline transition-opacity hover:text-opacity-70"
+                    >
                         アカウント登録はこちら
                     </Link>
                     <Link
                         href={LINK_TO.PASSWORD_RESET_REQUEST}
-                        className="font-bold text-primary-main underline transition-opacity hover:text-opacity-70">
+                        className="font-bold text-primary-main underline transition-opacity hover:text-opacity-70"
+                    >
                         パスワードをお忘れの方はこちら
                     </Link>
                 </div>

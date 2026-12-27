@@ -57,7 +57,8 @@ const TextButton = ({
             type={type}
             onClick={onClick}
             className={buttonClassName}
-            disabled={disabled}>
+            disabled={disabled}
+        >
             {children}
         </button>
     );

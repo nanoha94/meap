@@ -12,8 +12,8 @@ interface Props {
 }
 
 /**
- * LucideIconWrapper は LucideIcon の props をラップして、strokeWidth、color、size を指定できるようにしています。   
- * @param strokeWidth LucideIcon の strokeWidth を指定します。  
+ * LucideIconWrapper は LucideIcon の props をラップして、strokeWidth、color、size を指定できるようにしています。
+ * @param strokeWidth LucideIcon の strokeWidth を指定します。
  * @param color LucideIcon の color を指定します。  colors の中から指定できます。
  * @param size LucideIcon の size を指定します。
  * @param children LucideIcon の children を指定します。

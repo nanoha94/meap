@@ -1,4 +1,4 @@
-import { COLOR_VARIANT } from "@/constants";
+import { COLOR_VARIANT } from '@/constants';
 
 export type LabelColorVariant =
     | (typeof COLOR_VARIANT)['ACCENT']

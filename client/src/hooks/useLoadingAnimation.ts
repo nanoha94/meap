@@ -9,7 +9,9 @@ import { useGlobalStore } from '@/stores';
  */
 export const useLoadingAnimation = (condition: boolean = true) => {
     // store
-    const setLoadingCondition = useGlobalStore(state => state.setLoadingCondition);
+    const setLoadingCondition = useGlobalStore(
+        state => state.setLoadingCondition,
+    );
 
     React.useEffect(() => {
         setLoadingCondition(condition);

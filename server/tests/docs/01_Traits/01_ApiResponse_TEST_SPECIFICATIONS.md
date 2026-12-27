@@ -40,5 +40,5 @@
 
 ```bash
 cd server
-./vendor/bin/sail test tests/Feature/Traits/ApiResponseTest.php --stop-on-failure
+./vendor/bin/sail test tests/Cases/Traits/ApiResponseTest.php --stop-on-failure
 ```

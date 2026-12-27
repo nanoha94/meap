@@ -30,5 +30,5 @@
 
 ```bash
 cd server
-./vendor/bin/sail test tests/Feature/Traits/AutoComplementTest.php --stop-on-failure
+./vendor/bin/sail test tests/Cases/Traits/AutoComplementTest.php --stop-on-failure
 ```

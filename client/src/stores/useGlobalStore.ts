@@ -70,7 +70,9 @@ export const useGlobalStore = create<GlobalState>(set => ({
         if (typeof dialogsOrUpdater === 'function') {
             set(state => ({
                 alertDialogs: (
-                    dialogsOrUpdater as (prev: AlertDialogData[]) => AlertDialogData[]
+                    dialogsOrUpdater as (
+                        prev: AlertDialogData[],
+                    ) => AlertDialogData[]
                 )(state.alertDialogs),
             }));
         } else {

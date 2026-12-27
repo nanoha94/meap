@@ -65,7 +65,8 @@ const PasswordReset = () => {
             </p>
             <form
                 onSubmit={handleSubmit(onSubmit)}
-                className="flex flex-col gap-y-10">
+                className="flex flex-col gap-y-10"
+            >
                 <div className="flex flex-col gap-y-4">
                     {/* パスワード */}
                     <VerticalRowField
@@ -76,9 +77,9 @@ const PasswordReset = () => {
                         errorMessage={
                             isErrorVisible.password
                                 ? ([
-                                    errors.password?.message,
-                                    ...(apiErrors?.password || []),
-                                ].filter(Boolean) as string[])
+                                      errors.password?.message,
+                                      ...(apiErrors?.password || []),
+                                  ].filter(Boolean) as string[])
                                 : []
                         }
                         rules={{
@@ -87,7 +88,8 @@ const PasswordReset = () => {
                                 value: 8,
                                 message: '8文字以上で入力してください',
                             },
-                        }}>
+                        }}
+                    >
                         {({ value, onChange, id }) => (
                             <input
                                 id={id}
@@ -115,10 +117,10 @@ const PasswordReset = () => {
                         errorMessage={
                             isErrorVisible.passwordConfirmation
                                 ? ([
-                                    errors.passwordConfirmation?.message,
-                                    ...(apiErrors?.passwordConfirmation ||
-                                        []),
-                                ].filter(Boolean) as string[])
+                                      errors.passwordConfirmation?.message,
+                                      ...(apiErrors?.passwordConfirmation ||
+                                          []),
+                                  ].filter(Boolean) as string[])
                                 : []
                         }
                         rules={{
@@ -133,7 +135,8 @@ const PasswordReset = () => {
                                 }
                                 return true;
                             },
-                        }}>
+                        }}
+                    >
                         {({ value, onChange, id }) => (
                             <input
                                 id={id}
@@ -162,7 +165,8 @@ const PasswordReset = () => {
                                 password: true,
                                 passwordConfirmation: true,
                             })
-                        }>
+                        }
+                    >
                         パスワードを再設定する
                     </Button>
                     {!!apiStatus && (

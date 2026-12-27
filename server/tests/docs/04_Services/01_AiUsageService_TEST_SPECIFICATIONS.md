@@ -55,5 +55,5 @@ AI 利用回数の消費・返却・リセット・ステータス取得を担�
 
 ```bash
 cd server
-./vendor/bin/sail test tests/Feature/Services/AiUsageServiceTest.php --stop-on-failure
+./vendor/bin/sail test tests/Cases/Services/AiUsageServiceTest.php --stop-on-failure
 ```

@@ -59,10 +59,12 @@ const ShoppingItemCard = ({ item, syncPendingItems }: Props) => {
                 await syncPendingItems();
                 openDialog({
                     title: '買い物アイテムを編集',
-                    children: <ShoppingItemEditForm
-                        editingItem={item}
-                        editMode={EDIT_MODE.UPDATE}
-                    />
+                    children: (
+                        <ShoppingItemEditForm
+                            editingItem={item}
+                            editMode={EDIT_MODE.UPDATE}
+                        />
+                    ),
                 });
             },
         },
@@ -71,10 +73,13 @@ const ShoppingItemCard = ({ item, syncPendingItems }: Props) => {
             icon: <Trash2 />,
             onClick: async () => {
                 await syncPendingItems();
-                openAlertDialog(SHOPPING_ALERT_DIALOG_CONFIGS.deleteItem(name), () => {
-                    setStoreItems(storeItems.filter(v => v.id !== id));
-                    deleteShoppingItems([id]);
-                });
+                openAlertDialog(
+                    SHOPPING_ALERT_DIALOG_CONFIGS.deleteItem(name),
+                    () => {
+                        setStoreItems(storeItems.filter(v => v.id !== id));
+                        deleteShoppingItems([id]);
+                    },
+                );
             },
         },
         {
@@ -108,12 +113,15 @@ const ShoppingItemCard = ({ item, syncPendingItems }: Props) => {
                         />
                         <label
                             htmlFor={`checkbox-${id}`}
-                            className="relative pl-7 w-full h-full whitespace-nowrap cursor-pointer">
+                            className="relative pl-7 w-full h-full whitespace-nowrap cursor-pointer"
+                        >
                             <div
-                                className={`absolute top-1/2 -translate-y-1/2 left-0 w-5 h-5 rounded border-[1.5px] transition-colors ${isChecked
-                                    ? 'bg-primary-main border-[transparent]'
-                                    : 'bg-white border-gray-main'
-                                    }`}>
+                                className={`absolute top-1/2 -translate-y-1/2 left-0 w-5 h-5 rounded border-[1.5px] transition-colors ${
+                                    isChecked
+                                        ? 'bg-primary-main border-[transparent]'
+                                        : 'bg-white border-gray-main'
+                                }`}
+                            >
                                 {isChecked && (
                                     <Check
                                         strokeWidth={3.5}
@@ -130,7 +138,8 @@ const ShoppingItemCard = ({ item, syncPendingItems }: Props) => {
                         <MenuButton
                             actionButtons={actionButtonConfigs}
                             placement="top-right"
-                        /></div>
+                        />
+                    </div>
                 </div>
             </div>
         </>

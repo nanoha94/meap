@@ -258,7 +258,7 @@ class BillingService
             $this->groupPlanService->update($group, $groupPlan);
 
             // 初回請求周期の終了日を ai_usage_reset_at に反映（月間残数の満タン化は update() 側）
-            $periodEnd = SubscriptionHelper::periodEnd(
+            $periodEnd = SubscriptionSyncService::periodEnd(
                 $squareSubscription->getChargedThroughDate(),
                 $squareSubscription->getCanceledDate(),
             );
@@ -529,9 +529,9 @@ class BillingService
      */
     private function syncLocalSubscription(Group $group, SquareSubscription $squareSubscription): void
     {
-        SubscriptionHelper::upsertSubscriptionRecord(
+        SubscriptionSyncService::upsertSubscriptionRecord(
             $group,
-            SubscriptionHelper::normalizeFromSquare($squareSubscription),
+            SubscriptionSyncService::normalizeFromSquare($squareSubscription),
         );
     }
 

@@ -1,4 +1,12 @@
-import { IBaseApiResponseWithData, IMealCategory, IIngredientUnit, IRecipeCategory, IShoppingCategory, IShoppingTag, IUser } from '../api';
+import {
+    IBaseApiResponseWithData,
+    IMealCategory,
+    IIngredientUnit,
+    IRecipeCategory,
+    IShoppingCategory,
+    IShoppingTag,
+    IUser,
+} from '../api';
 
 export type IGetMasterResponse = IBaseApiResponseWithData<IMaster>;
 
@@ -10,4 +18,3 @@ export interface IMaster {
     shoppingCategories: IShoppingCategory[];
     shoppingTags: IShoppingTag[];
 }
-

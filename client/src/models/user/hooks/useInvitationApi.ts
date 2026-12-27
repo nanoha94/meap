@@ -9,13 +9,20 @@ import {
     IPostInvitaionResponse,
     IPostInvitationJoinResponse,
 } from '@/types';
-import { DELETE_CHECK_FOR_JOIN_GROUP_DIALOG_CONFIGS, JOIN_ERROR_TYPE } from '../constants';
+import {
+    DELETE_CHECK_FOR_JOIN_GROUP_DIALOG_CONFIGS,
+    JOIN_ERROR_TYPE,
+} from '../constants';
 import { useAccountNavigation } from './useAccountNavigation';
 
 export const useInvitationApi = () => {
     // store
-    const incrementLoadingCount = useGlobalStore(state => state.incrementLoadingCount);
-    const decrementLoadingCount = useGlobalStore(state => state.decrementLoadingCount);
+    const incrementLoadingCount = useGlobalStore(
+        state => state.incrementLoadingCount,
+    );
+    const decrementLoadingCount = useGlobalStore(
+        state => state.decrementLoadingCount,
+    );
 
     //hook
     const { addSnackbar } = useSnackbars();
@@ -25,15 +32,23 @@ export const useInvitationApi = () => {
 
     // fetchInvitationTokenのローディング状態（画面全体のローディングアニメーションは動作させたくないためローカル管理）
     const [isFetching, setIsFetching] = React.useState<boolean>(false);
-    const [invitationLink, setInvitationLink] = React.useState<string | null>(null);
-    const [tokenExpiresAt, setTokenExpiresAt] = React.useState<string | null>(null);
+    const [invitationLink, setInvitationLink] = React.useState<string | null>(
+        null,
+    );
+    const [tokenExpiresAt, setTokenExpiresAt] = React.useState<string | null>(
+        null,
+    );
 
     // 重複リクエスト防止用のフラグ
     const isFetchRequestRef = React.useRef(false);
     const isJoinRequestRef = React.useRef(false);
     /** useCallback 内からの再帰呼び出し用（宣言順の ESLint 回避） */
     const joinGroupRef = React.useRef<
-        ((invitationDetail: IInvitation, isDelete: boolean) => Promise<boolean>) | null
+        | ((
+              invitationDetail: IInvitation,
+              isDelete: boolean,
+          ) => Promise<boolean>)
+        | null
     >(null);
 
     /**
@@ -56,7 +71,8 @@ export const useInvitationApi = () => {
                 setIsFetching(true);
 
                 // 招待トークン発行
-                const res = await axios.post<IPostInvitaionResponse>('/invitations');
+                const res =
+                    await axios.post<IPostInvitaionResponse>('/invitations');
 
                 // レスポンスデータ
                 const responseData: IPostInvitaionResponse = res.data;
@@ -118,7 +134,8 @@ export const useInvitationApi = () => {
                 if (responseData.success) {
                     addSnackbar(
                         'success',
-                        responseData.message || 'リクエストが正常に完了しました',
+                        responseData.message ||
+                            'リクエストが正常に完了しました',
                     );
                     return true;
                 }
@@ -141,7 +158,8 @@ export const useInvitationApi = () => {
                 ) {
                     console.error(error.response?.data?.message);
 
-                    const errorType = error.response?.data?.error_type as keyof typeof JOIN_ERROR_TYPE;
+                    const errorType = error.response?.data
+                        ?.error_type as keyof typeof JOIN_ERROR_TYPE;
 
                     // ダイアログ表示中も他の参加処理を許可できるよう、この呼び出し分のロックだけ先に解放する（従来の finally タイミングに合わせる）
                     isJoinRequestRef.current = false;
@@ -149,11 +167,16 @@ export const useInvitationApi = () => {
 
                     return await new Promise<boolean>(resolve => {
                         openAlertDialog(
-                            DELETE_CHECK_FOR_JOIN_GROUP_DIALOG_CONFIGS[errorType],
+                            DELETE_CHECK_FOR_JOIN_GROUP_DIALOG_CONFIGS[
+                                errorType
+                            ],
                             () => {
                                 const retryJoinGroup = joinGroupRef.current;
                                 if (retryJoinGroup) {
-                                    void retryJoinGroup(invitationDetail, true).then(resolve);
+                                    void retryJoinGroup(
+                                        invitationDetail,
+                                        true,
+                                    ).then(resolve);
                                 } else {
                                     resolve(false);
                                 }

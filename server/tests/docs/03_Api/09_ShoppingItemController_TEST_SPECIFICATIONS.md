@@ -101,5 +101,5 @@ ShoppingItemController のテストケースの詳細仕様を示します。買
 
 ```bash
 cd server
-./vendor/bin/sail test tests/Feature/Api/ShoppingItemControllerTest.php --stop-on-failure
+./vendor/bin/sail test tests/Cases/Api/ShoppingItemControllerTest.php --stop-on-failure
 ```

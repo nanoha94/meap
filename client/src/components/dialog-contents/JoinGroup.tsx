@@ -9,7 +9,11 @@ import { useRouter } from 'next/navigation';
 import { Button } from '@/components';
 import { BUTTON_VARIANT, COLOR_VARIANT } from '@/constants';
 import { useDialog } from '@/hooks';
-import { useAccountNavigation, useInvitationApi, iconAvatarHtml } from '@/models/user';
+import {
+    useAccountNavigation,
+    useInvitationApi,
+    iconAvatarHtml,
+} from '@/models/user';
 import { IInvitation } from '@/types';
 
 interface Props {
@@ -55,9 +59,7 @@ const JoinGroup: React.FC<Props> = ({ invitationDetail, isDelete = false }) => {
         closeDialog(false);
     }, [invitationDetail, joinGroup, closeDialog, isDelete, router]);
 
-
     return (
-
         <div className="flex flex-col items-center gap-y-10">
             <div className="flex flex-col gap-y-5">
                 <p className="w-full">
@@ -65,26 +67,33 @@ const JoinGroup: React.FC<Props> = ({ invitationDetail, isDelete = false }) => {
                     さんに招待されています。参加しますか？
                 </p>
                 <div className="w-full flex flex-col items-center gap-y-1">
-                    <div className="max-w-[100px] w-full h-auto aspect-square 
-                                    rounded-full overflow-hidden">
+                    <div
+                        className="max-w-[100px] w-full h-auto aspect-square 
+                                    rounded-full overflow-hidden"
+                    >
                         {invitationDetail?.inviter?.avatar?.image ? (
                             <Image
                                 src={invitationDetail?.inviter.avatar.image.src}
                                 alt="avatar"
-                                width={invitationDetail?.inviter.avatar.image.width}
-                                height={invitationDetail?.inviter.avatar.image.height}
+                                width={
+                                    invitationDetail?.inviter.avatar.image.width
+                                }
+                                height={
+                                    invitationDetail?.inviter.avatar.image
+                                        .height
+                                }
                                 className="w-full h-full object-cover"
                             />
                         ) : (
                             <div
-
                                 dangerouslySetInnerHTML={{
                                     __html: iconAvatarHtml(
-                                        invitationDetail?.inviter.avatar
-                                            .seed ?? '',
+                                        invitationDetail?.inviter.avatar.seed ??
+                                            '',
                                     ),
                                 }}
-                            />)}
+                            />
+                        )}
                     </div>
                     <div className="text-sm">
                         {invitationDetail?.inviter.name}
@@ -96,12 +105,14 @@ const JoinGroup: React.FC<Props> = ({ invitationDetail, isDelete = false }) => {
                     <Button
                         colorVariant={COLOR_VARIANT.GRAY}
                         variant={BUTTON_VARIANT.OUTLINED}
-                        onClick={handleClose}>
+                        onClick={handleClose}
+                    >
                         キャンセル
                     </Button>
                     <Button
                         onClick={() => handleJoinGroup()}
-                        disabled={isExpired}>
+                        disabled={isExpired}
+                    >
                         参加する
                     </Button>
                 </div>

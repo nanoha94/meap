@@ -41,7 +41,8 @@ const Invitation: React.FC = () => {
                             onClick={() =>
                                 fetchInvitationToken(() => closeDialog(false))
                             }
-                            className="p-2 w-fit bg-gray-background rounded-full transition-colors hover:bg-gray-light">
+                            className="p-2 w-fit bg-gray-background rounded-full transition-colors hover:bg-gray-light"
+                        >
                             <RotateCw
                                 size={24}
                                 strokeWidth={2.5}
@@ -57,7 +58,8 @@ const Invitation: React.FC = () => {
                     </div>
                     <div className="flex flex-col items-center gap-y-2">
                         <TextButton
-                            onClick={() => copyToClipboard(invitationLink)}>
+                            onClick={() => copyToClipboard(invitationLink)}
+                        >
                             招待リンクをコピー
                             <Copy size={20} />
                         </TextButton>

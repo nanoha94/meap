@@ -4,7 +4,12 @@ import React from 'react';
 import Link from 'next/link';
 import { SubmitHandler, useForm } from 'react-hook-form';
 
-import { AuthHeading, Button, ButtonLink, VerticalRowField } from '@/components';
+import {
+    AuthHeading,
+    Button,
+    ButtonLink,
+    VerticalRowField,
+} from '@/components';
 import {
     BUTTON_TYPE,
     BUTTON_VARIANT,
@@ -66,7 +71,8 @@ const Page = () => {
                 <form
                     noValidate
                     onSubmit={handleSubmit(onSubmit)}
-                    className="flex flex-col gap-y-10">
+                    className="flex flex-col gap-y-10"
+                >
                     {/* Email Address */}
                     <VerticalRowField
                         control={control}
@@ -75,9 +81,9 @@ const Page = () => {
                         errorMessage={
                             isErrorVisible.email
                                 ? ([
-                                    errors.email?.message,
-                                    ...(apiErrors?.email || []),
-                                ].filter(Boolean) as string[])
+                                      errors.email?.message,
+                                      ...(apiErrors?.email || []),
+                                  ].filter(Boolean) as string[])
                                 : []
                         }
                         rules={{
@@ -87,7 +93,8 @@ const Page = () => {
                                 message:
                                     'メールアドレスの形式で入力してください',
                             },
-                        }}>
+                        }}
+                    >
                         {({ value, onChange, id }) => (
                             <input
                                 id={id}
@@ -110,7 +117,8 @@ const Page = () => {
                     <div className="flex flex-col gap-y-4">
                         <Button
                             type={BUTTON_TYPE.SUBMIT}
-                            onClick={() => setIsErrorVisible({ email: true })}>
+                            onClick={() => setIsErrorVisible({ email: true })}
+                        >
                             送信
                         </Button>
                         {!!apiStatus && (
@@ -121,12 +129,14 @@ const Page = () => {
                 <div className="flex flex-col items-center gap-y-4">
                     <Link
                         href={LINK_TO.REGISTER}
-                        className="font-bold text-primary-main underline transition-opacity hover:text-opacity-70">
+                        className="font-bold text-primary-main underline transition-opacity hover:text-opacity-70"
+                    >
                         アカウント登録はこちら
                     </Link>
                     <Link
                         href={LINK_TO.LOGIN}
-                        className="font-bold text-primary-main underline transition-opacity hover:text-opacity-70">
+                        className="font-bold text-primary-main underline transition-opacity hover:text-opacity-70"
+                    >
                         ログインはこちら
                     </Link>
                 </div>

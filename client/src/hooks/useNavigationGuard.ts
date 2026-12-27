@@ -34,7 +34,8 @@ export const useNavigationGuard = (shouldBlock: boolean) => {
         };
 
         window.addEventListener('beforeunload', handleBeforeUnload);
-        return () => window.removeEventListener('beforeunload', handleBeforeUnload);
+        return () =>
+            window.removeEventListener('beforeunload', handleBeforeUnload);
     }, [shouldBlock]);
 
     /**
@@ -62,17 +63,22 @@ export const useNavigationGuard = (shouldBlock: boolean) => {
                 '',
                 window.location.href,
             );
-            openAlertDialogRef.current(ALERT_DIALOG_CONFIGS.unsavedChanges(), () => {
-                window.removeEventListener('popstate', handlePopState);
-                // ダミー1つ + ユーザーが戻ろうとした先1つ分をまとめて戻す
-                window.history.go(-2);
-            });
+            openAlertDialogRef.current(
+                ALERT_DIALOG_CONFIGS.unsavedChanges(),
+                () => {
+                    window.removeEventListener('popstate', handlePopState);
+                    // ダミー1つ + ユーザーが戻ろうとした先1つ分をまとめて戻す
+                    window.history.go(-2);
+                },
+            );
         };
 
         window.addEventListener('popstate', handlePopState);
         return () => {
             window.removeEventListener('popstate', handlePopState);
-            const state = window.history.state as { __navGuardKey?: string } | null;
+            const state = window.history.state as {
+                __navGuardKey?: string;
+            } | null;
             // まだダミー上にいるときだけ back（router 遷移後は state が別物のため誤 back しない）
             if (state?.__navGuardKey === guardKey) {
                 window.history.back();
@@ -93,19 +99,27 @@ export const useNavigationGuard = (shouldBlock: boolean) => {
 
             try {
                 const url = new URL(anchor.href);
-                const origin = typeof window !== 'undefined' ? window.location.origin : '';
+                const origin =
+                    typeof window !== 'undefined' ? window.location.origin : '';
                 if (url.origin !== origin) return; // 外部リンクはそのまま
             } catch {
                 return;
             }
 
             const href = anchor.getAttribute('href');
-            if (!href || href.startsWith('#') || anchor.target === '_blank' || anchor.hasAttribute('download')) {
+            if (
+                !href ||
+                href.startsWith('#') ||
+                anchor.target === '_blank' ||
+                anchor.hasAttribute('download')
+            ) {
                 return;
             }
 
             const currentPath = pathname ?? window.location.pathname;
-            const linkPath = href.startsWith('/') ? href : new URL(anchor.href, origin).pathname;
+            const linkPath = href.startsWith('/')
+                ? href
+                : new URL(anchor.href, origin).pathname;
             if (linkPath === currentPath) return; // 同一ページはそのまま
 
             e.preventDefault();

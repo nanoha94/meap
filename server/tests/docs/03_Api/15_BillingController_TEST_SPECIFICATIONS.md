@@ -93,5 +93,5 @@
 
 ```bash
 cd server
-./vendor/bin/sail test tests/Feature/Api/BillingControllerTest.php --stop-on-failure
+./vendor/bin/sail test tests/Cases/Api/BillingControllerTest.php --stop-on-failure
 ```

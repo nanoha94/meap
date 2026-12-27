@@ -5,7 +5,7 @@ import { notFound } from 'next/navigation';
 import { Loading } from '@/components';
 import { fetchData } from '@/lib/apiClient';
 import { createRecipeDetailMetadata } from '@/lib/recipeMetadata';
-import RecipeDetailPage from '@/pages/recipe/detail/RecipeDetailPage';
+import RecipeDetailPage from '@/views/recipe/detail/RecipeDetailPage';
 import { IGetRecipeShowResponse } from '@/types';
 import { Metadata } from 'next';
 
@@ -22,7 +22,8 @@ interface PageWithDataProps {
     id: string;
 }
 const PageWithData = async ({ id }: PageWithDataProps) => {
-    const { data: recipe, errorMessage } = await fetchData<IGetRecipeShowResponse>(`/recipes/${id}`);
+    const { data: recipe, errorMessage } =
+        await fetchData<IGetRecipeShowResponse>(`/recipes/${id}`);
 
     if (errorMessage || !recipe) {
         notFound();

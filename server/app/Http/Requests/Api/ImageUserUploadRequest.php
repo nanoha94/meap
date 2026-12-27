@@ -3,6 +3,7 @@
 namespace App\Http\Requests\Api;
 
 use App\Http\Requests\BaseRequest;
+use App\Support\ValidationLimits;
 
 class ImageUserUploadRequest extends BaseRequest
 {
@@ -22,7 +23,7 @@ class ImageUserUploadRequest extends BaseRequest
     public function rules(): array
     {
         return [
-            'image' => 'required|file|image|mimes:jpeg,png,gif,webp|max:10240',
+            'image' => 'required|file|image|mimes:jpeg,png,gif,webp|max:' . ValidationLimits::IMAGE_MAX_KB,
         ];
     }
 
@@ -38,7 +39,7 @@ class ImageUserUploadRequest extends BaseRequest
             'image.file' => __('validation.file', ['attribute' => 'image']),
             'image.image' => __('validation.image', ['attribute' => 'image']),
             'image.mimes' => __('validation.mimes', ['attribute' => 'image', 'values' => 'jpeg,png,gif,webp']),
-            'image.max' => __('validation.max.file', ['attribute' => 'image', 'max' => 10240]),
+            'image.max' => __('validation.max.file', ['attribute' => 'image', 'max' => ValidationLimits::IMAGE_MAX_KB]),
         ];
     }
 

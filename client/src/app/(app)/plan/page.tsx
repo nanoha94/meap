@@ -4,7 +4,7 @@ import dayjs from 'dayjs';
 import { Loading } from '@/components';
 import { fetchData } from '@/lib/apiClient';
 import { getDateFromSearchParams } from '@/models/meal';
-import PlanCalendarPage from '@/pages/plan/calendar/PlanCalendarPage';
+import PlanCalendarPage from '@/views/plan/calendar/PlanCalendarPage';
 import { IGetMealPlanIndexResponse } from '@/types';
 
 interface PlanPageWithDataProps {
@@ -12,8 +12,8 @@ interface PlanPageWithDataProps {
 }
 
 const PlanPageWithData = async ({ searchParams }: PlanPageWithDataProps) => {
-    const resolvedParams = await Promise.resolve(searchParams);
-    const { date, year, month } = getDateFromSearchParams(resolvedParams);
+    const awaitedSearchParams = await Promise.resolve(searchParams);
+    const { date, year, month } = getDateFromSearchParams(awaitedSearchParams);
     const dateFrom = dayjs(date).startOf('month').format('YYYY-MM-DD');
     const dateTo = dayjs(date).endOf('month').format('YYYY-MM-DD');
     const { data: mealPlans, errorMessage } =

@@ -1,6 +1,6 @@
 import React from 'react';
 import { Suspense } from 'react';
-import RecipeEditPage from '@/pages/recipe/edit/RecipeEditPage';
+import RecipeEditPage from '@/views/recipe/edit/RecipeEditPage';
 
 import { Loading } from '@/components';
 import { fetchData } from '@/lib/apiClient';
@@ -14,7 +14,8 @@ interface PageWithDataProps {
     id: string;
 }
 const PageWithData = async ({ id }: PageWithDataProps) => {
-    const { data: recipe, errorMessage } = await fetchData<IGetRecipeShowResponse>(`/recipes/${id}`);
+    const { data: recipe, errorMessage } =
+        await fetchData<IGetRecipeShowResponse>(`/recipes/${id}`);
 
     return (
         <RecipeEditPage

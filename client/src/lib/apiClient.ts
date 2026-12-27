@@ -18,7 +18,7 @@ export class ApiClientError extends Error {
 }
 
 /** SSR から API へ接続するとき、localhost が IPv6 経由になり遅延しやすいため 127.0.0.1 に寄せる */
-function resolveServerSideApiBaseUrl(baseUrl: string): string {
+function normalizeServerSideApiBaseUrl(baseUrl: string): string {
     try {
         const url = new URL(baseUrl);
         if (url.hostname === 'localhost') {
@@ -55,12 +55,11 @@ export async function apiClient<T>(
     path: string,
     options: ApiClientOptions = {},
 ): Promise<T> {
-    const baseUrl = resolveServerSideApiBaseUrl(
+    const baseUrl = normalizeServerSideApiBaseUrl(
         process.env.NEXT_PUBLIC_BACKEND_URL || 'https://localhost:8000',
     );
     const frontendUrl =
-        process.env.NEXT_PUBLIC_FRONTEND_URL ||
-        'https://localhost:3000';
+        process.env.NEXT_PUBLIC_FRONTEND_URL || 'https://localhost:3000';
 
     const cookieStore = await cookies();
     const cookieHeader = cookieStore
@@ -75,8 +74,12 @@ export async function apiClient<T>(
         ...(cookieHeader && { Cookie: cookieHeader }),
     };
 
-    const { body, suppressUnauthorizedLog, suppressNotFoundLog, ...restOptions } =
-        options;
+    const {
+        body,
+        suppressUnauthorizedLog,
+        suppressNotFoundLog,
+        ...restOptions
+    } = options;
     let finalBody: BodyInit | null | undefined;
 
     // bodyがプレーンなオブジェクトの場合、JSONに変換してContent-Typeを設定
@@ -137,10 +140,16 @@ export async function apiClient<T>(
             response.status == API_STATUS_CODE.UNAUTHORIZED ||
             response.status === API_STATUS_CODE.CONFLICT
         ) {
-            throw new ApiClientError('AUTHENTICATION_REQUIRED', response.status);
+            throw new ApiClientError(
+                'AUTHENTICATION_REQUIRED',
+                response.status,
+            );
         }
 
-        throw new ApiClientError(`Request failed with status ${response.status}`, response.status);
+        throw new ApiClientError(
+            `Request failed with status ${response.status}`,
+            response.status,
+        );
     }
 
     // No Contentの場合は空のオブジェクトを返す
@@ -261,8 +270,8 @@ export async function fetchData<T>(
                 error instanceof Error
                     ? error.message
                     : typeof error === 'string'
-                        ? error
-                        : 'データの取得に失敗しました';
+                      ? error
+                      : 'データの取得に失敗しました';
         }
     } finally {
         // タイムアウトタイマーをクリア
@@ -271,7 +280,11 @@ export async function fetchData<T>(
         }
     }
 
-    return { data, errorMessage, ...(statusCode !== undefined && { statusCode }) };
+    return {
+        data,
+        errorMessage,
+        ...(statusCode !== undefined && { statusCode }),
+    };
 }
 
 /**
@@ -310,8 +323,8 @@ export async function fetchDataParallel<T extends unknown[]>(
                 error instanceof Error
                     ? error.message
                     : typeof error === 'string'
-                        ? error
-                        : 'データの取得に失敗しました';
+                      ? error
+                      : 'データの取得に失敗しました';
         }
     } finally {
         // タイムアウトタイマーをクリア

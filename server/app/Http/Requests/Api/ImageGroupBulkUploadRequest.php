@@ -3,6 +3,7 @@
 namespace App\Http\Requests\Api;
 
 use App\Http\Requests\Api\BaseApiRequest;
+use App\Support\ValidationLimits;
 
 class ImageGroupBulkUploadRequest extends BaseApiRequest
 {
@@ -30,7 +31,7 @@ class ImageGroupBulkUploadRequest extends BaseApiRequest
     {
         return [
             'images' => 'array|min:1|max:20|required',
-            'images.*' => 'file|image|mimes:jpeg,png,gif,webp|max:10240|required',
+            'images.*' => 'file|image|mimes:jpeg,png,gif,webp|max:' . ValidationLimits::IMAGE_MAX_KB . '|required',
         ];
     }
 
@@ -49,7 +50,7 @@ class ImageGroupBulkUploadRequest extends BaseApiRequest
             'images.*.file' => __('validation.file', ['attribute' => 'images.*']),
             'images.*.image' => __('validation.image', ['attribute' => 'images.*']),
             'images.*.mimes' => __('validation.mimes', ['attribute' => 'images.*', 'values' => 'jpeg,png,gif,webp']),
-            'images.*.max' => __('validation.max.file', ['attribute' => 'images.*', 'max' => 10240]),
+            'images.*.max' => __('validation.max.file', ['attribute' => 'images.*', 'max' => ValidationLimits::IMAGE_MAX_KB]),
             'images.*.required' => __('validation.required', ['attribute' => 'images.*']),
         ];
     }

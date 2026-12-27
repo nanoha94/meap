@@ -1,12 +1,12 @@
 'use client';
 
-import dayjs, { Dayjs } from "dayjs";
-import React from "react";
-import { useForm, useWatch } from "react-hook-form";
+import dayjs, { Dayjs } from 'dayjs';
+import React from 'react';
+import { useForm, useWatch } from 'react-hook-form';
 
-import { StyledDatePicker } from "@/components/form-fields";
-import { VerticaFromToField } from "@/components/react-hook-form";
-import { MealPlanFilterFormData } from "@/models/meal";
+import { StyledDatePicker } from '@/components/form-fields';
+import { VerticaFromToField } from '@/components/react-hook-form';
+import { MealPlanFilterFormData } from '@/models/meal';
 
 interface Props {
     search: (filterOptions: MealPlanFilterFormData) => void;
@@ -14,8 +14,16 @@ interface Props {
 }
 
 const MealPlanSearchForm: React.FC<Props> = ({ search, updateDateList }) => {
-    const { control, getValues, trigger, formState: { errors }, } = useForm<MealPlanFilterFormData>({
-        defaultValues: { dateFrom: dayjs().format('YYYY-MM-DD'), dateTo: dayjs().format('YYYY-MM-DD') },
+    const {
+        control,
+        getValues,
+        trigger,
+        formState: { errors },
+    } = useForm<MealPlanFilterFormData>({
+        defaultValues: {
+            dateFrom: dayjs().format('YYYY-MM-DD'),
+            dateTo: dayjs().format('YYYY-MM-DD'),
+        },
     });
     const watchedDateFrom = useWatch({ control, name: 'dateFrom' });
     const watchedDateTo = useWatch({ control, name: 'dateTo' });
@@ -42,12 +50,23 @@ const MealPlanSearchForm: React.FC<Props> = ({ search, updateDateList }) => {
         const run = async () => {
             const isValid = await trigger('dateTo');
             if (isValid) {
-                search({ dateFrom: watchedDateFrom, dateTo: watchedDateTo, includeIngredients: true });
+                search({
+                    dateFrom: watchedDateFrom,
+                    dateTo: watchedDateTo,
+                    includeIngredients: true,
+                });
                 updateDateList(dateList);
             }
         };
         run();
-    }, [watchedDateFrom, watchedDateTo, dateList, search, trigger, updateDateList]);
+    }, [
+        watchedDateFrom,
+        watchedDateTo,
+        dateList,
+        search,
+        trigger,
+        updateDateList,
+    ]);
 
     return (
         <VerticaFromToField
@@ -57,16 +76,25 @@ const MealPlanSearchForm: React.FC<Props> = ({ search, updateDateList }) => {
             label="期間で献立の絞り込み"
             getValues={getValues}
             trigger={trigger}
-            errorMessage={errors?.dateTo?.message ? [errors.dateTo.message] : undefined}
+            errorMessage={
+                errors?.dateTo?.message ? [errors.dateTo.message] : undefined
+            }
             rangeValidate={(from, to) => {
                 if (!from || !to) return true;
-                return from <= to ? true : '終了日は開始日より後の日付にしてください';
-            }}>
+                return from <= to
+                    ? true
+                    : '終了日は開始日より後の日付にしてください';
+            }}
+        >
             {({ value, onChange, hasError, isFrom, pairedFieldValue }) => {
-                const dateValue = value && typeof value === 'string' ? new Date(value) : undefined;
-                const pairedFieldData = pairedFieldValue && typeof pairedFieldValue === 'string'
-                    ? new Date(pairedFieldValue)
-                    : undefined;
+                const dateValue =
+                    value && typeof value === 'string'
+                        ? new Date(value)
+                        : undefined;
+                const pairedFieldData =
+                    pairedFieldValue && typeof pairedFieldValue === 'string'
+                        ? new Date(pairedFieldValue)
+                        : undefined;
                 return (
                     <StyledDatePicker
                         value={dateValue}
@@ -74,7 +102,9 @@ const MealPlanSearchForm: React.FC<Props> = ({ search, updateDateList }) => {
                         maxDate={isFrom ? pairedFieldData : undefined}
                         hasClearButton={true}
                         hasError={hasError}
-                        onChange={(d) => onChange(d ? dayjs(d).format('YYYY-MM-DD') : '')}
+                        onChange={d =>
+                            onChange(d ? dayjs(d).format('YYYY-MM-DD') : '')
+                        }
                     />
                 );
             }}

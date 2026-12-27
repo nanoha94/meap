@@ -157,18 +157,15 @@ const featureShowcaseItems = [
 const aiComingSoonItems = [
     {
         title: 'AIでレシピ画像を生成',
-        body:
-            'レシピの内容から、料理のイメージ画像をAIが生成します。見た目の分かりやすいレシピに整えられます。',
+        body: 'レシピの内容から、料理のイメージ画像をAIが生成します。見た目の分かりやすいレシピに整えられます。',
     },
     {
         title: 'AIでレシピを提案',
-        body:
-            '手持ちの食材などの条件をもとに、AIが新しいレシピを提案します。献立のヒントとして活用できます。',
+        body: '手持ちの食材などの条件をもとに、AIが新しいレシピを提案します。献立のヒントとして活用できます。',
     },
     {
         title: 'AIで献立を提案',
-        body:
-            '人数や期間などを指定すると、AIが数日分の献立を提案します。毎週の献立づくりをさらにラクにします。',
+        body: '人数や期間などを指定すると、AIが数日分の献立を提案します。毎週の献立づくりをさらにラクにします。',
     },
 ] as const;
 
@@ -212,7 +209,8 @@ const Home = () => {
                     <div className="flex w-full max-w-5xl items-center justify-between gap-4 py-3">
                         <Link
                             href={LINK_TO.LP}
-                            className="flex items-center gap-2 text-primary-main transition-opacity hover:opacity-80">
+                            className="flex items-center gap-2 text-primary-main transition-opacity hover:opacity-80"
+                        >
                             <Image
                                 src="/images/meap-logo.png"
                                 alt="meap"
@@ -230,7 +228,8 @@ const Home = () => {
             <main>
                 <section
                     className="relative overflow-hidden px-4 pb-14 pt-12 lg:px-6 lg:pb-24 lg:pt-16"
-                    aria-labelledby="hero-heading">
+                    aria-labelledby="hero-heading"
+                >
                     <div
                         className="pointer-events-none absolute -bottom-40 -right-40 h-[28rem] w-[28rem] rounded-full bg-secondary-light/40 blur-3xl sm:-bottom-28 sm:-right-28"
                         aria-hidden
@@ -251,7 +250,8 @@ const Home = () => {
                                 </p>
                                 <h1
                                     id="hero-heading"
-                                    className="mb-5 text-4xl font-bold leading-tight tracking-wide sm:text-5xl sm:leading-tight">
+                                    className="mb-5 text-4xl font-bold leading-tight tracking-wide sm:text-5xl sm:leading-tight"
+                                >
                                     毎日の献立作りが
                                     <br className="hidden lg:inline" />
                                     ラクになるアプリ
@@ -260,10 +260,11 @@ const Home = () => {
                                     『今日なに作ろう』に、もう悩まない。
                                 </p>
                                 <ul className="mb-8 flex list-none flex-wrap gap-2">
-                                    {heroBenefits.map((text) => (
+                                    {heroBenefits.map(text => (
                                         <li
                                             key={text}
-                                            className="flex items-center gap-2 rounded-full border border-primary-main bg-white px-4 py-2 text-base">
+                                            className="flex items-center gap-2 rounded-full border border-primary-main bg-white px-4 py-2 text-base"
+                                        >
                                             <Check
                                                 className="h-4 w-4 shrink-0 text-primary-main"
                                                 strokeWidth={4}
@@ -275,18 +276,21 @@ const Home = () => {
                                 </ul>
                                 <div
                                     id="start"
-                                    style={{ scrollMarginTop: '6rem' }}>
+                                    style={{ scrollMarginTop: '6rem' }}
+                                >
                                     <div className="flex flex-wrap items-center gap-3">
                                         <Link
                                             href={LINK_TO.REGISTER}
-                                            className={getLinkButtonClassName()}>
+                                            className={getLinkButtonClassName()}
+                                        >
                                             無料で登録する
                                         </Link>
                                         <Link
                                             href={LINK_TO.LOGIN}
                                             className={getLinkButtonClassName(
                                                 COLOR_VARIANT.GRAY,
-                                            )}>
+                                            )}
+                                        >
                                             ログイン
                                         </Link>
                                     </div>
@@ -319,12 +323,14 @@ const Home = () => {
 
                 <section
                     className="bg-white py-14 lg:py-20"
-                    aria-labelledby="pain-heading">
+                    aria-labelledby="pain-heading"
+                >
                     <div className="flex justify-center px-4 sm:px-6">
                         <div className="w-full max-w-5xl">
                             <h2
                                 id="pain-heading"
-                                className="mb-8 text-center text-2xl font-bold lg:mb-10 sm:text-3xl">
+                                className="mb-8 text-center text-2xl font-bold lg:mb-10 sm:text-3xl"
+                            >
                                 こんなお悩み、ありませんか？
                             </h2>
                             <div className="grid items-center gap-8 sm:grid-cols-[auto_minmax(0,34rem)] sm:justify-center sm:gap-10 lg:gap-14">
@@ -339,10 +345,11 @@ const Home = () => {
                                     />
                                 </div>
                                 <ul className="ml-2 list-none space-y-5 sm:ml-0">
-                                    {painPoints.map((text) => (
+                                    {painPoints.map(text => (
                                         <li
                                             key={text}
-                                            className="relative rounded-2xl bg-accent-background px-5 py-4 text-base leading-relaxed sm:text-lg">
+                                            className="relative rounded-2xl bg-accent-background px-5 py-4 text-base leading-relaxed sm:text-lg"
+                                        >
                                             {text}
                                             <span
                                                 className="absolute -left-[20px] top-1/2 hidden h-0 w-0 -translate-y-1/2 border-y-[7px] border-r-[20px] border-y-transparent border-r-accent-background sm:block"
@@ -367,7 +374,8 @@ const Home = () => {
                                 。
                             </p>
                             <p className="mt-3 text-center text-base leading-relaxed">
-                                買い物はまとめて1回に。食材を余らせず、作るときはレシピを見るだけです。<br />
+                                買い物はまとめて1回に。食材を余らせず、作るときはレシピを見るだけです。
+                                <br />
                                 複数のサイトに散らばっているレシピもmeapでまとめて管理できます。
                             </p>
                         </div>
@@ -376,12 +384,14 @@ const Home = () => {
 
                 <section
                     className="bg-primary-background py-14 lg:py-20"
-                    aria-labelledby="steps-heading">
+                    aria-labelledby="steps-heading"
+                >
                     <div className="flex justify-center px-4 sm:px-6">
                         <div className="w-full max-w-5xl">
                             <h2
                                 id="steps-heading"
-                                className="mb-8 text-2xl font-bold lg:mb-10 sm:text-3xl">
+                                className="mb-8 text-2xl font-bold lg:mb-10 sm:text-3xl"
+                            >
                                 使い方はシンプル、3 ステップ
                             </h2>
                             <ol className="grid list-none gap-6 sm:grid-cols-3 sm:gap-8">
@@ -396,8 +406,8 @@ const Home = () => {
                                     }) => (
                                         <li
                                             key={step}
-                                            className="relative rounded-2xl border border-gray-border bg-white p-6 shadow-card sm:p-7">
-
+                                            className="relative rounded-2xl border border-gray-border bg-white p-6 shadow-card sm:p-7"
+                                        >
                                             <p className="mb-1 text-base font-bold uppercase tracking-wide text-primary-main">
                                                 Step {step}
                                             </p>
@@ -429,7 +439,8 @@ const Home = () => {
                     id="features"
                     className="bg-white py-20 lg:py-28"
                     aria-labelledby="features-heading"
-                    style={{ scrollMarginTop: '4rem' }}>
+                    style={{ scrollMarginTop: '4rem' }}
+                >
                     <div className="flex justify-center px-4 sm:px-6">
                         <div className="w-full max-w-5xl">
                             <p className="mb-2 text-base font-bold uppercase tracking-wide text-primary-main">
@@ -437,7 +448,8 @@ const Home = () => {
                             </p>
                             <h2
                                 id="features-heading"
-                                className="mb-3 text-2xl font-bold sm:text-3xl">
+                                className="mb-3 text-2xl font-bold sm:text-3xl"
+                            >
                                 meapでできること
                             </h2>
                             <p className="mb-10 text-lg leading-relaxed lg:mb-12">
@@ -460,7 +472,8 @@ const Home = () => {
                                         return (
                                             <div
                                                 key={title}
-                                                className="flex flex-col gap-8 lg:flex-row lg:justify-center lg:gap-16">
+                                                className="flex flex-col gap-8 lg:flex-row lg:justify-center lg:gap-16"
+                                            >
                                                 <div className="w-full lg:pt-10 lg:max-w-[500px]">
                                                     <h3 className="mb-3 text-xl font-bold sm:text-2xl">
                                                         {title}
@@ -471,9 +484,11 @@ const Home = () => {
                                                     <DotList items={bullets} />
                                                 </div>
                                                 <div
-                                                    className={`flex justify-center lg:shrink-0 ${screenshotFirst ? 'lg:order-first' : ''}`}>
+                                                    className={`flex justify-center lg:shrink-0 ${screenshotFirst ? 'lg:order-first' : ''}`}
+                                                >
                                                     <div
-                                                        className={`w-full min-w-0 place-items-center gap-3 sm:flex sm:gap-5 ${multiScreenshot ? 'grid grid-cols-2' : ''}`}>
+                                                        className={`w-full min-w-0 place-items-center gap-3 sm:flex sm:gap-5 ${multiScreenshot ? 'grid grid-cols-2' : ''}`}
+                                                    >
                                                         {screenshots.map(
                                                             (
                                                                 screenshot,
@@ -508,12 +523,14 @@ const Home = () => {
                     id="ai-features"
                     className="bg-primary-background py-14 lg:py-20"
                     aria-labelledby="ai-features-heading"
-                    style={{ scrollMarginTop: '4rem' }}>
+                    style={{ scrollMarginTop: '4rem' }}
+                >
                     <div className="flex justify-center px-4 sm:px-6">
                         <div className="w-full max-w-5xl">
                             <h2
                                 id="ai-features-heading"
-                                className="mb-3 text-2xl font-bold sm:text-3xl">
+                                className="mb-3 text-2xl font-bold sm:text-3xl"
+                            >
                                 レシピ登録の手間は、AIにおまかせ。
                             </h2>
                             <p className="mb-10 text-lg leading-relaxed lg:mb-12">
@@ -521,7 +538,6 @@ const Home = () => {
                             </p>
 
                             <div className="mb-8 overflow-hidden rounded-2xl border border-gray-border bg-white p-6 shadow-card sm:p-8">
-
                                 <div>
                                     <h3 className="mb-3 text-lg font-bold sm:text-xl">
                                         画像/URLからレシピを読み込み
@@ -539,7 +555,8 @@ const Home = () => {
                                                 ].map((text, index) => (
                                                     <li
                                                         key={text}
-                                                        className="flex items-start gap-3 text-base leading-relaxed text-black">
+                                                        className="flex items-start gap-3 text-base leading-relaxed text-black"
+                                                    >
                                                         <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-primary-light text-sm font-bold text-primary-main">
                                                             {index + 1}
                                                         </span>
@@ -548,12 +565,14 @@ const Home = () => {
                                                 ))}
                                             </ol>
                                             <p className="mb-6 text-sm leading-relaxed">
-                                                ※ URL読み込みはテキスト形式のレシピページが対象です（動画・画像は非対応）。
+                                                ※
+                                                URL読み込みはテキスト形式のレシピページが対象です（動画・画像は非対応）。
                                             </p>
                                         </div>
                                         <div
                                             className="flex items-center justify-center rounded-xl border border-dashed border-gray-border bg-primary-background p-8"
-                                            aria-hidden>
+                                            aria-hidden
+                                        >
                                             <div className="flex items-start gap-3 sm:gap-4">
                                                 <div className="flex flex-col items-center gap-2">
                                                     <div className="flex h-14 items-center justify-center gap-2 rounded-xl bg-white px-4 shadow-card">
@@ -563,7 +582,8 @@ const Home = () => {
                                                         />
                                                         <span
                                                             className="text-sm"
-                                                            aria-hidden>
+                                                            aria-hidden
+                                                        >
                                                             /
                                                         </span>
                                                         <Link2
@@ -605,7 +625,6 @@ const Home = () => {
                                                 </div>
                                             </div>
                                         </div>
-
                                     </div>
                                 </div>
                             </div>
@@ -614,7 +633,8 @@ const Home = () => {
                                 AI機能は1回の実行につき利用回数を1回消費します。詳しくは
                                 <a
                                     href="#pricing"
-                                    className="px-[0.5rem] font-bold text-primary-main underline transition-opacity hover:opacity-80">
+                                    className="px-[0.5rem] font-bold text-primary-main underline transition-opacity hover:opacity-80"
+                                >
                                     料金プラン
                                 </a>
                                 をご確認ください。
@@ -635,7 +655,8 @@ const Home = () => {
                                         ({ title, body }) => (
                                             <li
                                                 key={title}
-                                                className="rounded-2xl border border-gray-border bg-white p-6 shadow-card sm:p-7">
+                                                className="rounded-2xl border border-gray-border bg-white p-6 shadow-card sm:p-7"
+                                            >
                                                 <h4 className="mb-2 text-lg font-bold sm:text-xl">
                                                     {title}
                                                 </h4>
@@ -655,7 +676,8 @@ const Home = () => {
                     id="pricing"
                     className="bg-white py-14 lg:py-20"
                     aria-labelledby="pricing-heading"
-                    style={{ scrollMarginTop: '4rem' }}>
+                    style={{ scrollMarginTop: '4rem' }}
+                >
                     <div className="flex justify-center px-4 sm:px-6">
                         <div className="w-full max-w-5xl">
                             <p className="mb-2 text-base font-bold uppercase tracking-wide text-primary-main">
@@ -663,11 +685,14 @@ const Home = () => {
                             </p>
                             <h2
                                 id="pricing-heading"
-                                className="mb-3 text-2xl font-bold sm:text-3xl">
+                                className="mb-3 text-2xl font-bold sm:text-3xl"
+                            >
                                 まずは月3回、無料でお試し
                             </h2>
                             <p className="mb-10 text-lg leading-relaxed lg:mb-12">
-                                AI機能はグループ単位で利用回数を管理します。<br />1人がプランに加入すれば、グループ内の全員がAI機能を使えます。
+                                AI機能はグループ単位で利用回数を管理します。
+                                <br />
+                                1人がプランに加入すれば、グループ内の全員がAI機能を使えます。
                             </p>
 
                             <ul className="mb-8 grid gap-6 sm:grid-cols-2 sm:gap-8 lg:mb-10">
@@ -681,10 +706,12 @@ const Home = () => {
                                     }) => (
                                         <li
                                             key={name}
-                                            className={`rounded-2xl border p-6 shadow-card sm:p-7 bg-primary-background ${highlight
-                                                ? 'border-primary-main'
-                                                : 'border-gray-border'
-                                                }`}>
+                                            className={`rounded-2xl border p-6 shadow-card sm:p-7 bg-primary-background ${
+                                                highlight
+                                                    ? 'border-primary-main'
+                                                    : 'border-gray-border'
+                                            }`}
+                                        >
                                             <div className="mb-1 flex flex-wrap items-center gap-2">
                                                 <h3 className="text-lg font-bold sm:text-xl">
                                                     {name}
@@ -722,13 +749,12 @@ const Home = () => {
                                     {addonPacks.map(({ count, price }) => (
                                         <li
                                             key={count}
-                                            className="rounded-lg border border-gray-border bg-white px-5 py-3 text-base">
+                                            className="rounded-lg border border-gray-border bg-white px-5 py-3 text-base"
+                                        >
                                             <span className="font-bold">
                                                 {count}回パック
                                             </span>
-                                            <span className="mx-2">
-                                                |
-                                            </span>
+                                            <span className="mx-2">|</span>
                                             <span className="font-bold text-accent-main">
                                                 {price}円
                                             </span>
@@ -743,11 +769,13 @@ const Home = () => {
 
                 <section
                     className="flex justify-center bg-accent-background px-4 py-14 sm:px-6 lg:py-20"
-                    aria-labelledby="cta-heading">
+                    aria-labelledby="cta-heading"
+                >
                     <div className="w-full max-w-5xl text-center">
                         <h2
                             id="cta-heading"
-                            className="mb-2 text-xl font-bold text-black sm:text-2xl">
+                            className="mb-2 text-xl font-bold text-black sm:text-2xl"
+                        >
                             今日の献立づくりから、はじめてみませんか？
                         </h2>
                         <p className="mb-6 text-base sm:text-lg">
@@ -755,7 +783,8 @@ const Home = () => {
                         </p>
                         <Link
                             href={LINK_TO.REGISTER}
-                            className={`${getLinkButtonClassName()} mx-auto`}>
+                            className={`${getLinkButtonClassName()} mx-auto`}
+                        >
                             アカウントを作成
                         </Link>
                     </div>
@@ -768,4 +797,3 @@ const Home = () => {
 };
 
 export default Home;
-

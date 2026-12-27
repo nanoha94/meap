@@ -25,7 +25,9 @@ export type IPutRecipeResponse = IBaseApiResponse;
 export type IDeleteRecipeResponse = IBaseApiResponse;
 
 // レシピカテゴリ一覧取得
-export type IGetRecipeCategoryIndexResponse = IBaseApiIndexResponse<IRecipeCategory[]>;
+export type IGetRecipeCategoryIndexResponse = IBaseApiIndexResponse<
+    IRecipeCategory[]
+>;
 
 //--------------------------------
 // リクエスト型
@@ -123,4 +125,7 @@ export interface IRecipe {
 }
 
 // 一覧用
-export type IRecipeListItem = Pick<IRecipe, 'id' | 'name' | 'categories' | 'thumbnail' | 'lastPlannedDate'>;
+export type IRecipeListItem = Pick<
+    IRecipe,
+    'id' | 'name' | 'categories' | 'thumbnail' | 'lastPlannedDate'
+>;

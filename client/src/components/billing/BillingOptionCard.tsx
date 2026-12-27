@@ -7,7 +7,7 @@ import { LabelColorVariant } from '@/types';
 
 interface BadgeProps {
     label: string;
-    colorVariant: LabelColorVariant
+    colorVariant: LabelColorVariant;
 }
 
 interface HeaderProps {
@@ -32,7 +32,8 @@ const BillingOptionCard = ({
     className,
 }: Props) => (
     <div
-        className={`relative flex flex-1 flex-col gap-y-4 rounded-lg p-4 bg-white ${className || 'border-gray-border border'}`}>
+        className={`relative flex flex-1 flex-col gap-y-4 rounded-lg p-4 bg-white ${className || 'border-gray-border border'}`}
+    >
         {badge && (
             <Label
                 label={badge.label}
@@ -45,9 +46,7 @@ const BillingOptionCard = ({
             <div className="text-center font-bold">{header.title}</div>
             <div className="text-2xl font-bold text-center">{header.price}</div>
             {header.subtitle && (
-                <div className="text-center">
-                    {header.subtitle}
-                </div>
+                <div className="text-center">{header.subtitle}</div>
             )}
         </div>
 

@@ -3,12 +3,15 @@ import React from 'react';
 import { useForm, useWatch } from 'react-hook-form';
 
 import { Button, StyledSelect, VerticalRowField } from '@/components';
-import { BUTTON_TYPE, BUTTON_VARIANT, COLOR_VARIANT, EDIT_MODE, EditMode } from '@/constants';
-import { useDialog, useNavigationGuard } from '@/hooks';
 import {
-    useShoppingItemApi,
-    useShoppingStore,
-} from '@/models/shopping';
+    BUTTON_TYPE,
+    BUTTON_VARIANT,
+    COLOR_VARIANT,
+    EDIT_MODE,
+    EditMode,
+} from '@/constants';
+import { useDialog, useNavigationGuard } from '@/hooks';
+import { useShoppingItemApi, useShoppingStore } from '@/models/shopping';
 import { IShoppingItem } from '@/types';
 
 interface Props {
@@ -32,7 +35,7 @@ const ShoppingItemEditForm: React.FC<Props> = ({
     const categories = useShoppingStore(state => state.categories);
     const items = useShoppingStore(state => state.items);
 
-    // hook 
+    // hook
     const { closeDialog, updateCurrentDialogConfig } = useDialog();
     const { storeShoppingItems, updateShoppingItems } = useShoppingItemApi();
     const emptyFormDefaults = React.useMemo(
@@ -57,22 +60,31 @@ const ShoppingItemEditForm: React.FC<Props> = ({
         if (watchName.length <= 0) return true;
         if (editMode === EDIT_MODE.UPDATE && editingItem) {
             const isSameName = watchName === (editingItem.name || '');
-            const resolvedCategoryId =
+            const initialCategoryId =
                 editingItem.categoryId ||
                 defaultCategoryId ||
                 categories.find(v => v.isDefault)?.id;
-            const isSameCategory = watchCategoryId === resolvedCategoryId;
+            const isSameCategory = watchCategoryId === initialCategoryId;
             return isSameName && isSameCategory;
         }
         return false;
-    }, [watchName, watchCategoryId, editMode, editingItem, categories, defaultCategoryId]);
+    }, [
+        watchName,
+        watchCategoryId,
+        editMode,
+        editingItem,
+        categories,
+        defaultCategoryId,
+    ]);
     useNavigationGuard(!isDisabledSendButton);
 
     /**
      * 閉じる前確認の要否をフォーム状態に合わせて更新
      */
     React.useEffect(() => {
-        updateCurrentDialogConfig({ isCheckBeforeClose: !isDisabledSendButton });
+        updateCurrentDialogConfig({
+            isCheckBeforeClose: !isDisabledSendButton,
+        });
     }, [isDisabledSendButton, updateCurrentDialogConfig]);
 
     /**
@@ -117,12 +129,14 @@ const ShoppingItemEditForm: React.FC<Props> = ({
     return (
         <form
             onSubmit={handleSubmit(onSubmit)}
-            className="w-full flex flex-col gap-y-10">
+            className="w-full flex flex-col gap-y-10"
+        >
             <div className="flex flex-col gap-y-4">
                 <VerticalRowField
                     control={control}
                     name="name"
-                    label="アイテム名/量">
+                    label="アイテム名/量"
+                >
                     {({ value, onChange, id }) => (
                         <input
                             autoFocus
@@ -140,7 +154,8 @@ const ShoppingItemEditForm: React.FC<Props> = ({
                 <VerticalRowField
                     control={control}
                     name="categoryId"
-                    label="カテゴリー">
+                    label="カテゴリー"
+                >
                     {({ value, onChange }) => (
                         <StyledSelect
                             value={value as string}
@@ -154,12 +169,17 @@ const ShoppingItemEditForm: React.FC<Props> = ({
             </div>
             <div className="mx-auto max-w-[320px] w-full flex gap-x-6">
                 <Button
-                    type={BUTTON_TYPE.BUTTON} colorVariant={COLOR_VARIANT.GRAY}
+                    type={BUTTON_TYPE.BUTTON}
+                    colorVariant={COLOR_VARIANT.GRAY}
                     variant={BUTTON_VARIANT.OUTLINED}
-                    onClick={() => closeDialog()}>
+                    onClick={() => closeDialog()}
+                >
                     戻る
                 </Button>
-                <Button type={BUTTON_TYPE.SUBMIT} disabled={isDisabledSendButton}>
+                <Button
+                    type={BUTTON_TYPE.SUBMIT}
+                    disabled={isDisabledSendButton}
+                >
                     {editMode === EDIT_MODE.CREATE ? '追加' : '保存'}
                 </Button>
             </div>

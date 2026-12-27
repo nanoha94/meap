@@ -31,8 +31,9 @@ const IngredientEditFields = ({ control, errors }: Props) => {
     // hook
     const { openDialog } = useDialog();
     /** ドラッグ中のみ setTmpItems で上書き。null のときは watch と同一（effect で watch に追従させない） */
-    const [tmpItemsDrag, setTmpItems] =
-        React.useState<IIngredientItem[] | null>(null);
+    const [tmpItemsDrag, setTmpItems] = React.useState<
+        IIngredientItem[] | null
+    >(null);
     const dndContextId = React.useId();
     const { getValues, setValue, watch } = useFormContext<RecipeEditFormData>();
     const { replace, update, remove } = useFieldArray<
@@ -55,10 +56,12 @@ const IngredientEditFields = ({ control, errors }: Props) => {
      */
     const handleSaveIngredientCategories = React.useCallback(
         (newCategories: IIngredientCategory[]) => {
-            const newCategoryIds = new Set(newCategories.map(category => category.id));
+            const newCategoryIds = new Set(
+                newCategories.map(category => category.id),
+            );
             const defaultCategory =
-                newCategories.find(category => category.isDefault)
-                ?? newCategories[0];
+                newCategories.find(category => category.isDefault) ??
+                newCategories[0];
 
             const currentIngredients = getValues('ingredients') ?? [];
             const reassignedIngredients = currentIngredients.map(ingredient => {
@@ -134,9 +137,9 @@ const IngredientEditFields = ({ control, errors }: Props) => {
                     updatedItems.map(v =>
                         v.id === activeId
                             ? {
-                                ...activeItem,
-                                categoryId: overCategoryId,
-                            }
+                                  ...activeItem,
+                                  categoryId: overCategoryId,
+                              }
                             : v,
                     ),
                 );
@@ -262,7 +265,8 @@ const IngredientEditFields = ({ control, errors }: Props) => {
                         collisionDetection={closestCenter}
                         onDragStart={handleDragStart}
                         onDragOver={handleDragOver}
-                        onDragEnd={handleDragEnd}>
+                        onDragEnd={handleDragEnd}
+                    >
                         {ingredientCategories.map(category => {
                             const items = getItemsInCategory(
                                 tmpItems,
@@ -290,11 +294,13 @@ const IngredientEditFields = ({ control, errors }: Props) => {
                                     errors={localIndex => {
                                         const idx = offsetIndex + localIndex;
                                         return (
-                                            errors?.[`ingredients.${idx}.name`]
-                                            ?? errors?.[
-                                            `ingredients.${idx}.quantityDisplay`
-                                            ]
-                                            ?? ''
+                                            errors?.[
+                                                `ingredients.${idx}.name`
+                                            ] ??
+                                            errors?.[
+                                                `ingredients.${idx}.quantityDisplay`
+                                            ] ??
+                                            ''
                                         );
                                     }}
                                 />
@@ -305,12 +311,13 @@ const IngredientEditFields = ({ control, errors }: Props) => {
                                 <GrippableHorizontalItem
                                     hasDeleteButton={true}
                                     isDisabledDeleteButton={true}
-                                    onDelete={() => { }}>
+                                    onDelete={() => {}}
+                                >
                                     <DialogField
                                         value={formatIngredient(activeItem)}
                                         placeholder={`${activeCategory?.name}を設定`}
                                         hasError={false}
-                                        onOpenDialog={() => { }}
+                                        onOpenDialog={() => {}}
                                     />
                                 </GrippableHorizontalItem>
                             )}
@@ -329,7 +336,8 @@ const IngredientEditFields = ({ control, errors }: Props) => {
                             />
                         ),
                     });
-                }}>
+                }}
+            >
                 材料カテゴリーの追加・編集
                 <ChevronRight size={20} />
             </TextButton>

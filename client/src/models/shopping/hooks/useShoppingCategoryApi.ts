@@ -17,8 +17,12 @@ import { useShoppingStore } from '../hooks';
 
 export const useShoppingCategoryApi = () => {
     // store
-    const incrementLoadingCount = useGlobalStore(state => state.incrementLoadingCount);
-    const decrementLoadingCount = useGlobalStore(state => state.decrementLoadingCount);
+    const incrementLoadingCount = useGlobalStore(
+        state => state.incrementLoadingCount,
+    );
+    const decrementLoadingCount = useGlobalStore(
+        state => state.decrementLoadingCount,
+    );
     const storeCategories = useShoppingStore(state => state.categories);
     const setCategories = useShoppingStore(state => state.setCategories);
 
@@ -122,28 +126,30 @@ export const useShoppingCategoryApi = () => {
      * 買い物カテゴリー一覧を取得してストアに反映する
      * @returns ストア反映に成功したとき true
      */
-    const fetchShoppingCategories = React.useCallback(async (): Promise<boolean> => {
-        try {
-            const { data } = await axios.get<IGetShoppingCategoryIndexResponse>(
-                '/shopping-categories',
-            );
-            if (data.success && data.data) {
-                setCategories(data.data);
-                return true;
+    const fetchShoppingCategories =
+        React.useCallback(async (): Promise<boolean> => {
+            try {
+                const { data } =
+                    await axios.get<IGetShoppingCategoryIndexResponse>(
+                        '/shopping-categories',
+                    );
+                if (data.success && data.data) {
+                    setCategories(data.data);
+                    return true;
+                }
+                addSnackbar(
+                    'error',
+                    '買い物カテゴリーの再取得に失敗しました。表示が古い場合はページを再読み込みしてください。',
+                );
+                return false;
+            } catch {
+                addSnackbar(
+                    'error',
+                    '買い物カテゴリーの再取得に失敗しました。表示が古い場合はページを再読み込みしてください。',
+                );
+                return false;
             }
-            addSnackbar(
-                'error',
-                '買い物カテゴリーの再取得に失敗しました。表示が古い場合はページを再読み込みしてください。',
-            );
-            return false;
-        } catch {
-            addSnackbar(
-                'error',
-                '買い物カテゴリーの再取得に失敗しました。表示が古い場合はページを再読み込みしてください。',
-            );
-            return false;
-        }
-    }, [addSnackbar, setCategories]);
+        }, [addSnackbar, setCategories]);
 
     /**
      * 買い物カテゴリーを一括更新
@@ -154,8 +160,10 @@ export const useShoppingCategoryApi = () => {
         async (categories: IShoppingCategory[]) => {
             // 重複リクエスト防止
             // 更新データがない場合は処理を終了
-            if (isBulkUpdateRequestRef.current ||
-                JSON.stringify(categories) === JSON.stringify(storeCategories)) {
+            if (
+                isBulkUpdateRequestRef.current ||
+                JSON.stringify(categories) === JSON.stringify(storeCategories)
+            ) {
                 return false;
             }
 

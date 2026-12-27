@@ -56,7 +56,8 @@ const EmailVerifyContent = () => {
                     </p>
                     <Button
                         onClick={handleResendEmail}
-                        disabled={loadingCount > 0}>
+                        disabled={loadingCount > 0}
+                    >
                         認証メールを再送する
                     </Button>
                     {message && <p className="text-alert-main">{message}</p>}

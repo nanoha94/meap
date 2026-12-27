@@ -2,11 +2,11 @@ export const LINK_TO = {
     LP: '/',
     PLAN: {
         TOP: '/plan',
-        EDIT: '/plan/edit'
+        EDIT: '/plan/edit',
     },
     RECIPE: {
         TOP: '/recipe',
-        NEW: '/recipe/new'
+        NEW: '/recipe/new',
     },
     SETTINGS: {
         TOP: '/settings',

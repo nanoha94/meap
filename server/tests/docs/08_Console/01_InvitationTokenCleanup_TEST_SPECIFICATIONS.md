@@ -16,5 +16,5 @@
 
 ```bash
 cd server
-./vendor/bin/sail test tests/Feature/Console/InvitationTokenCleanupTest.php --stop-on-failure
+./vendor/bin/sail test tests/Cases/Console/InvitationTokenCleanupTest.php --stop-on-failure
 ```

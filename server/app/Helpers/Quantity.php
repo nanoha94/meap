@@ -192,7 +192,7 @@ class Quantity
         ?string $quantityDisplay,
         bool $requiresQuantity,
     ): array {
-        return self::resolveQuantityPair($quantity, $quantityDisplay, $requiresQuantity, validateDisplay: false);
+        return self::buildQuantityPair($quantity, $quantityDisplay, $requiresQuantity, validateDisplay: false);
     }
 
     /**
@@ -207,7 +207,7 @@ class Quantity
         bool $requiresQuantity,
         string $errorKey = 'quantityDisplay',
     ): array {
-        return self::resolveQuantityPair(null, $quantityDisplay, $requiresQuantity, validateDisplay: true, errorKey: $errorKey);
+        return self::buildQuantityPair(null, $quantityDisplay, $requiresQuantity, validateDisplay: true, errorKey: $errorKey);
     }
 
     /**
@@ -217,7 +217,7 @@ class Quantity
      *
      * @throws ValidationException validateDisplay=true かつ不正入力時
      */
-    private static function resolveQuantityPair(
+    private static function buildQuantityPair(
         ?float $quantity,
         ?string $quantityDisplay,
         bool $requiresQuantity,

@@ -28,5 +28,5 @@ Google アカウントによるソーシャルログイン機能のテストス�
 
 ```bash
 cd server
-./vendor/bin/sail test tests/Feature/Auth/SocialLoginControllerTest.php --stop-on-failure
+./vendor/bin/sail test tests/Cases/Auth/SocialLoginControllerTest.php --stop-on-failure
 ```

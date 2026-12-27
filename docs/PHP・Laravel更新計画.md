@@ -1,0 +1,85 @@
+# PHP・Laravel 更新計画
+
+PHP 8.3 / Laravel 11 を、PHP 8.5 / Laravel 13 まで更新する計画。1 セッションで 1 段階だけ進める。全段階が終わったら、`docs/ドメインモデル移行計画.md` に進む。
+
+## 背景（2026-12-26 に調査）
+
+- Laravel 11 は 2026-03-12 にセキュリティ修正が終了した。対応する PHP は 8.2〜8.4
+- Laravel 12 のセキュリティ修正は 2027-02-24 まで。12 で止めず、13 まで上げる
+- PHP のセキュリティ修正は、8.3 が 2027-12-31、8.4 が 2028-12-31、8.5 が 2029-12-31 まで
+
+PHP と Laravel を同時に上げると、問題が起きたときに原因を切り分けにくいため、分けて上げる。
+
+## 段階
+
+| # | 内容 | 状態 |
+|---|---|---|
+| 1 | PHP 8.3 → 8.4（Laravel 11 のまま） | ローカル、ステージングは確認済み。本番は未反映 |
+| 2 | Laravel 11 → 12 | 未着手 |
+| 3 | Laravel 12 → 13 | 未着手 |
+| 4 | PHP 8.4 → 8.5 | 未着手 |
+
+### 1. PHP 8.3 → 8.4
+
+- `server/docker/8.3/Dockerfile.local` を元に、`server/docker/8.4/Dockerfile.local` を作る。`server/docker/8.4/Dockerfile` は別の構成なので、そのまま使わない
+- `server/docker-compose.yml` の `laravel.test` を 8.4 に変える（`context` と、`php.ini` のマウント元・マウント先）
+- `server/docker/production/Dockerfile` の `FROM` を 8.4 系に変える
+- `server/composer.json` の `php` を、使うバージョンに合わせる
+
+### 2. Laravel 11 → 12
+
+- 公式のアップグレードガイドに沿って `server/composer.json` と `server/composer.lock` を更新する
+
+### 3. Laravel 12 → 13
+
+- 公式のアップグレードガイドに沿って更新する
+- `pestphp/pest`、`laravel/sanctum`、`laravel/tinker`、`openai-php/laravel`、`darkaonline/l5-swagger` などが 13 に対応しているかを先に確認する
+
+### 4. PHP 8.4 → 8.5
+
+- 段階 1 と同じ箇所を 8.5 に変える。`server/docker/8.5/` はまだないため新しく作る
+- 2026-12-26 時点の lock では、`nette/schema`、`nette/utils`、`brianium/paratest` が 8.4 までの対応。8.5 に対応する版へ更新する
+- 本番 Dockerfile の `docker-php-ext-install` にある `opcache` が、8.5 でも指定が必要かを確認する
+
+## 各段階の手順
+
+1. 公式のアップグレードガイドとサポート期限を確認し直す
+2. 更新前に全テストを実行し、結果を控える
+3. 更新し、全テストを実行する。非推奨の警告も確認する
+4. 本番用イメージをローカルでビルドし、起動を確認する
+5. ステージングで、ログイン、レシピの保存と画像、AI 読み込み、課金（Square Sandbox）を確認する
+6. ユーザーの確認を取ってから、本番に反映する
+7. `CLAUDE.md` のバージョン表記と、上の表の状態を更新する
+
+## 引き継ぎ
+
+（段階を終えるたびに、次のセッションで必要なことを書く）
+
+### 段階 1（2026-12-27 にローカルで確認）
+
+結果:
+
+- ローカルは PHP 8.4.28（Ubuntu の PPA）、本番用イメージは 8.4.29（`php:8.4.29-fpm-bookworm`）
+- 全テストは更新前後とも 1231 件成功（6375 assertions）
+- テスト実行時の非推奨は 0 件。構文チェックで出るのは、依存ライブラリの開発用コード（`apimatic/jsonmapper` の `tests/`、`hamcrest`）の 2 件だけ
+- 本番用イメージは、ビルド、起動、空の DB へのマイグレーション、`/up` の応答を確認した
+- `composer.lock` は `content-hash` と PHP の制約だけを変えた（パッケージの版は変えていない）
+- `server/docker/8.4/php.ini` は 8.3 の内容に `opcache.jit = disable` を足したもの。指定がないと、Xdebug と競合して起動時に警告が出る
+
+残り:
+
+- ステージングは 2026-12-27 に `fb96074` で確認した。PHP 8.4.29、依存の PHP 要件、拡張モジュール、マイグレーションの状態は問題なし
+- ステージングの課金（Sandbox）は、スタンダードの申込が成功した。途中の失敗は、DB の顧客 ID と `SQUARE_PLAN_VARIATION_STANDARD` が現在の Square アカウントと合っていなかったためで、PHP の更新とは関係ない
+- ステージングのログイン、レシピの保存と画像、AI 読み込みも確認した（2026-12-27、ステージングの確認は完了）
+- 本番への反映（手順 6）。終わったら状態を「完了」にする
+- このブランチを取り込んだ環境では、`./vendor/bin/sail build laravel.test` でイメージを作り直す
+
+次の段階で使うこと:
+
+- テスト中の非推奨は、Laravel が既定で無視する。確認するときは、コンテナに `LOG_DEPRECATIONS_WHILE_TESTING=true` と `LOG_DEPRECATIONS_CHANNEL=single` を渡して実行し、`storage/logs/laravel.log` を見る（ファイルがなければ 0 件）
+- `server/docker/8.3/` は残している
+
+## 参考
+
+- [Laravel のサポート期限](https://laravel.com/docs/master/releases)
+- [PHP のサポート期限](https://www.php.net/supported-versions.php)

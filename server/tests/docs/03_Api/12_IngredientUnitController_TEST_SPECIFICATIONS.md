@@ -26,5 +26,5 @@ IngredientUnitController のテストケースの詳細仕様を示します。�
 
 ```bash
 cd server
-./vendor/bin/sail test tests/Feature/Api/IngredientUnitControllerTest.php --stop-on-failure
+./vendor/bin/sail test tests/Cases/Api/IngredientUnitControllerTest.php --stop-on-failure
 ```

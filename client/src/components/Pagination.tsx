@@ -1,7 +1,7 @@
-import { colors } from "@/constants";
-import { ChevronLeft, ChevronRight, Ellipsis } from "lucide-react";
+import { colors } from '@/constants';
+import { ChevronLeft, ChevronRight, Ellipsis } from 'lucide-react';
 
-type PageItem = number | "ellipsis";
+type PageItem = number | 'ellipsis';
 
 interface Props {
     pageSize: number;
@@ -32,7 +32,7 @@ const getPageNumbers = (pageSize: number, currentPage: number): PageItem[] => {
 
     for (let i = 0; i < sorted.length; i++) {
         if (i > 0 && sorted[i] - sorted[i - 1] > 1) {
-            result.push("ellipsis");
+            result.push('ellipsis');
         }
         result.push(sorted[i]);
     }
@@ -49,24 +49,40 @@ const Pagination = ({ pageSize, currentPage, onPageChange }: Props) => {
         <ul className="flex items-center justify-center gap-x-4">
             <li>
                 <button
-                    onClick={() => onPageChange(currentPage - 1)} disabled={currentPage <= 1}
-                    className="p-1 appearance-none rounded-full bg-white shadow-card transition-colors hover:bg-gray-light disabled:opacity-50 disabled:pointer-events-none">
+                    onClick={() => onPageChange(currentPage - 1)}
+                    disabled={currentPage <= 1}
+                    className="p-1 appearance-none rounded-full bg-white shadow-card transition-colors hover:bg-gray-light disabled:opacity-50 disabled:pointer-events-none"
+                >
                     <ChevronLeft color={colors.primary.main} size={24} />
                 </button>
             </li>
-            {pages.map((item) =>
-                typeof item === "number" ? (
+            {pages.map(item =>
+                typeof item === 'number' ? (
                     <li key={item}>
-                        <button onClick={() => onPageChange(item)} disabled={currentPage === item} className={`w-8 h-8 p-1 flex items-center justify-center appearance-none rounded-full shadow-card transition-colors hover:bg-gray-light disabled:opacity-50 disabled:pointer-events-none ${currentPage === item ? 'bg-primary-main text-white' : 'bg-white text-primary-main'}`}>{item}</button>
+                        <button
+                            onClick={() => onPageChange(item)}
+                            disabled={currentPage === item}
+                            className={`w-8 h-8 p-1 flex items-center justify-center appearance-none rounded-full shadow-card transition-colors hover:bg-gray-light disabled:opacity-50 disabled:pointer-events-none ${currentPage === item ? 'bg-primary-main text-white' : 'bg-white text-primary-main'}`}
+                        >
+                            {item}
+                        </button>
                     </li>
                 ) : (
                     <li key={item}>
-                        <span className="w-8 h-8 flex items-center justify-center select-none"><Ellipsis color={colors.gray.main} size={24} /></span>
+                        <span className="w-8 h-8 flex items-center justify-center select-none">
+                            <Ellipsis color={colors.gray.main} size={24} />
+                        </span>
                     </li>
-                )
+                ),
             )}
             <li>
-                <button onClick={() => onPageChange(currentPage + 1)} disabled={currentPage >= pageSize} className="p-1 appearance-none rounded-full bg-white shadow-card transition-colors hover:bg-gray-light disabled:opacity-50 disabled:pointer-events-none"><ChevronRight color={colors.primary.main} size={24} /></button>
+                <button
+                    onClick={() => onPageChange(currentPage + 1)}
+                    disabled={currentPage >= pageSize}
+                    className="p-1 appearance-none rounded-full bg-white shadow-card transition-colors hover:bg-gray-light disabled:opacity-50 disabled:pointer-events-none"
+                >
+                    <ChevronRight color={colors.primary.main} size={24} />
+                </button>
             </li>
         </ul>
     );

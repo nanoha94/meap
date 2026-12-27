@@ -52,7 +52,9 @@ export const useSnackbars = () => {
                 // 追加後、100ms後に表示（ふわっとアニメーションのため）
                 setTimeout(() => {
                     setSnackbars(prev =>
-                        prev.map(v => (v.id === id ? { ...v, isOpen: true } : v)),
+                        prev.map(v =>
+                            v.id === id ? { ...v, isOpen: true } : v,
+                        ),
                     );
                 }, 100);
 

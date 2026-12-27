@@ -1,15 +1,20 @@
-"use client";
-import React from "react";
-import { Trash2 } from "lucide-react";
-import { rectSortingStrategy, SortableContext } from "@dnd-kit/sortable";
-import { useDroppable } from "@dnd-kit/core";
+'use client';
+import React from 'react';
+import { Trash2 } from 'lucide-react';
+import { rectSortingStrategy, SortableContext } from '@dnd-kit/sortable';
+import { useDroppable } from '@dnd-kit/core';
 
-import { MenuButton, RecipeSelect, EmptyButton, Sortable } from "@/components";
-import { COLOR_VARIANT, TMP_ID_PREFIX } from "@/constants";
-import { useDialog } from "@/hooks";
-import { useRecipeApi } from "@/models/recipe";
-import { ActionButton, IMealCategory, IMealPlanItem, IRecipeListItem } from "@/types";
-import RecipeCard from "../RecipeCard";
+import { MenuButton, RecipeSelect, EmptyButton, Sortable } from '@/components';
+import { COLOR_VARIANT, TMP_ID_PREFIX } from '@/constants';
+import { useDialog } from '@/hooks';
+import { useRecipeApi } from '@/models/recipe';
+import {
+    ActionButton,
+    IMealCategory,
+    IMealPlanItem,
+    IRecipeListItem,
+} from '@/types';
+import RecipeCard from '../RecipeCard';
 
 interface Props {
     mealCategory: IMealCategory;
@@ -23,7 +28,9 @@ interface Props {
  * @param item 献立カードフィールドに表示する料理リストアイテム
  * @returns 献立カードフィールドに表示する料理リストアイテム
  */
-const mealPlanItemToRecipeListItem = (item: IMealPlanItem): IRecipeListItem => ({
+const mealPlanItemToRecipeListItem = (
+    item: IMealPlanItem,
+): IRecipeListItem => ({
     id: item.recipeId,
     name: item.recipeName,
     categories: [],
@@ -31,11 +38,15 @@ const mealPlanItemToRecipeListItem = (item: IMealPlanItem): IRecipeListItem => (
     lastPlannedDate: null,
 });
 
-
 /**
  * 献立カードフィールド
  */
-const MealCardField = ({ mealCategory, mealPlanItems, addItem, deleteItem }: Props) => {
+const MealCardField = ({
+    mealCategory,
+    mealPlanItems,
+    addItem,
+    deleteItem,
+}: Props) => {
     const { fetchRecipes } = useRecipeApi();
     const { openDialog, closeDialog } = useDialog();
     const { setNodeRef: setDroppableNodeRef } = useDroppable({
@@ -44,8 +55,8 @@ const MealCardField = ({ mealCategory, mealPlanItems, addItem, deleteItem }: Pro
     const prefix = TMP_ID_PREFIX.MEAL_PLAN_ITEM;
 
     /**
-    * メニューボタン押下時に開くアクションボタン設定
-    */
+     * メニューボタン押下時に開くアクションボタン設定
+     */
     const actionButtonConfigs: ActionButton[] = [
         {
             label: '削除する',
@@ -70,78 +81,105 @@ const MealCardField = ({ mealCategory, mealPlanItems, addItem, deleteItem }: Pro
     /**
      * 選択された料理をFieldに反映する
      */
-    const SaveSelectedItems = React.useCallback((selectedItems: IRecipeListItem[]) => {
-        const selectedIds = new Set(selectedItems.map((r) => r.id));
-        const existingRecipeIds = new Set(mealPlanItems.map((i) => i.recipeId));
+    const SaveSelectedItems = React.useCallback(
+        (selectedItems: IRecipeListItem[]) => {
+            const selectedIds = new Set(selectedItems.map(r => r.id));
+            const existingRecipeIds = new Set(
+                mealPlanItems.map(i => i.recipeId),
+            );
 
-        mealPlanItems.forEach((item) => {
-            if (!selectedIds.has(item.recipeId)) {
-                deleteItem(item);
-            }
-        });
+            mealPlanItems.forEach(item => {
+                if (!selectedIds.has(item.recipeId)) {
+                    deleteItem(item);
+                }
+            });
 
-        let nextOrder = mealPlanItems.filter((i) => selectedIds.has(i.recipeId)).length;
-        let addIndex = 0;
-        selectedItems.forEach((recipe) => {
-            // 重複しないように追加
-            if (!existingRecipeIds.has(recipe.id)) {
-                addItem({
-                    id: `${prefix}${Date.now()}-${addIndex}`,
-                    categoryId: mealCategory.id,
-                    order: nextOrder,
-                    recipeId: recipe.id,
-                    recipeName: recipe.name,
-                    recipeThumbnail: recipe.thumbnail,
-                    recipeOrder: nextOrder,
-                });
-                nextOrder++;
-                addIndex++;
-            }
-        });
-        closeDialog(false);
-    }, [mealPlanItems, mealCategory, addItem, deleteItem, closeDialog, prefix]);
+            let nextOrder = mealPlanItems.filter(i =>
+                selectedIds.has(i.recipeId),
+            ).length;
+            let addIndex = 0;
+            selectedItems.forEach(recipe => {
+                // 重複しないように追加
+                if (!existingRecipeIds.has(recipe.id)) {
+                    addItem({
+                        id: `${prefix}${Date.now()}-${addIndex}`,
+                        categoryId: mealCategory.id,
+                        order: nextOrder,
+                        recipeId: recipe.id,
+                        recipeName: recipe.name,
+                        recipeThumbnail: recipe.thumbnail,
+                        recipeOrder: nextOrder,
+                    });
+                    nextOrder++;
+                    addIndex++;
+                }
+            });
+            closeDialog(false);
+        },
+        [mealPlanItems, mealCategory, addItem, deleteItem, closeDialog, prefix],
+    );
 
     return (
         <div className="pl-3 pr-6 pt-2 pb-4 md:px-5 md:py-4 flex flex-col gap-y-5 bg-white md:rounded shadow-card">
             <div className="flex items-center justify-between">
                 <div
                     className="relative pl-4 text-xl before:content-[''] before:absolute before:top-1/2 before:left-0 before:translate-y-[-50%] before:block before:w-1 before:h-5/6 before:bg-[var(--category-color)] before:rounded-full"
-                    style={{ ["--category-color" as string]: mealCategory.colorCodeHex }}
+                    style={{
+                        ['--category-color' as string]:
+                            mealCategory.colorCodeHex,
+                    }}
                 >
                     {mealCategory.name}
                 </div>
                 {actionButtonConfigs.length > 0 && (
-                    <MenuButton actionButtons={actionButtonConfigs} placement="top-right" />
+                    <MenuButton
+                        actionButtons={actionButtonConfigs}
+                        placement="top-right"
+                    />
                 )}
             </div>
             <SortableContext
                 items={mealPlanItems.map(item => item.recipeId)}
                 id={mealCategory.id}
-                strategy={rectSortingStrategy}>
-                <div ref={setDroppableNodeRef} className="grid grid-cols-[repeat(auto-fill,_minmax(150px,_1fr))] md:grid-cols-[repeat(auto-fill,_minmax(180px,_1fr))] gap-5">
-                    {mealPlanItems.map((field) => (
+                strategy={rectSortingStrategy}
+            >
+                <div
+                    ref={setDroppableNodeRef}
+                    className="grid grid-cols-[repeat(auto-fill,_minmax(150px,_1fr))] md:grid-cols-[repeat(auto-fill,_minmax(180px,_1fr))] gap-5"
+                >
+                    {mealPlanItems.map(field => (
                         <Sortable key={field.recipeId} id={field.recipeId}>
                             <RecipeCard
                                 recipe={field}
                                 isGrippable={true}
                                 hasDeleteButton={true}
-                                onDelete={() => { deleteItem(field); }}
+                                onDelete={() => {
+                                    deleteItem(field);
+                                }}
                             />
                         </Sortable>
                     ))}
-                    <EmptyButton type="button" className="ml-8 !w-[calc(100%-32px)] !h-auto aspect-[4/3]" onClick={async () => {
-                        const result = await fetchRecipes();
-                        openDialog({
-                            title: '料理を検索',
-                            children: <RecipeSelect
-                                initFetchedRecipes={result}
-                                defaultItems={initialRecipesFromMealPlan}
-                                onSave={SaveSelectedItems}
-                            />,
+                    <EmptyButton
+                        type="button"
+                        className="ml-8 !w-[calc(100%-32px)] !h-auto aspect-[4/3]"
+                        onClick={async () => {
+                            const result = await fetchRecipes();
+                            openDialog({
+                                title: '料理を検索',
+                                children: (
+                                    <RecipeSelect
+                                        initFetchedRecipes={result}
+                                        defaultItems={
+                                            initialRecipesFromMealPlan
+                                        }
+                                        onSave={SaveSelectedItems}
+                                    />
+                                ),
 
-                            maxWidth: 1000,
-                        });
-                    }} />
+                                maxWidth: 1000,
+                            });
+                        }}
+                    />
                 </div>
             </SortableContext>
         </div>

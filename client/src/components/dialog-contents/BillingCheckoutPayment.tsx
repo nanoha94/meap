@@ -3,11 +3,7 @@
 import React from 'react';
 
 import { Button, SquareCardForm } from '@/components';
-import {
-    BUTTON_TYPE,
-    BUTTON_VARIANT,
-    COLOR_VARIANT,
-} from '@/constants';
+import { BUTTON_TYPE, BUTTON_VARIANT, COLOR_VARIANT } from '@/constants';
 import { useDialog, useSnackbars } from '@/hooks';
 import {
     BillingCheckoutOrderRow,
@@ -53,8 +49,7 @@ const BillingCheckoutPayment = ({
     const [isCardFormShown, setIsCardFormShown] = React.useState(
         !hasRegisteredCard || forceNewCard,
     );
-    const isDisabledSendButton =
-        isCardFormShown && !isCardFormComplete;
+    const isDisabledSendButton = isCardFormShown && !isCardFormComplete;
 
     const handleSubmit = React.useCallback(async () => {
         if (!isCardFormShown) {
@@ -86,10 +81,7 @@ const BillingCheckoutPayment = ({
     return (
         <div className="flex w-full flex-col gap-y-6">
             {orderRows.length > 0 && (
-                <OrderSummary
-                    rows={orderRows}
-                    note={orderNote}
-                />
+                <OrderSummary rows={orderRows} note={orderNote} />
             )}
 
             {forceNewCard && hasRegisteredCard && billingStatus && (
@@ -111,7 +103,8 @@ const BillingCheckoutPayment = ({
                             className="text-primary-main w-fit font-bold underline transition-opacity hover:opacity-80"
                             onClick={() => {
                                 setIsCardFormShown(true);
-                            }}>
+                            }}
+                        >
                             支払い方法を変更
                         </button>
                     </>
@@ -135,7 +128,8 @@ const BillingCheckoutPayment = ({
                     className="sm:w-fit sm:min-w-[120px]"
                     onClick={() => {
                         closeDialog(false);
-                    }}>
+                    }}
+                >
                     戻る
                 </Button>
                 <Button
@@ -144,7 +138,8 @@ const BillingCheckoutPayment = ({
                     disabled={isDisabledSendButton}
                     onClick={() => {
                         void handleSubmit();
-                    }}>
+                    }}
+                >
                     {submitButtonText}
                 </Button>
             </div>
@@ -169,14 +164,16 @@ const OrderSummary = ({ rows, note }: OrderSummaryProps) => (
                 return (
                     <div
                         key={row.label}
-                        className={`flex items-start justify-between gap-x-4 ${isLastRow
-                            ? ''
-                            : 'border-b border-gray-border pb-2'
-                            }`}>
+                        className={`flex items-start justify-between gap-x-4 ${
+                            isLastRow ? '' : 'border-b border-gray-border pb-2'
+                        }`}
+                    >
                         <dt>{row.label}</dt>
                         <dd
-                            className={`text-right font-bold ${row.emphasis === 'total' ? 'text-lg' : ''
-                                }`}>
+                            className={`text-right font-bold ${
+                                row.emphasis === 'total' ? 'text-lg' : ''
+                            }`}
+                        >
                             {row.value}
                         </dd>
                     </div>
@@ -213,9 +210,7 @@ const RegisteredCard = ({ billingStatus }: RegisteredCardProps) => {
                 </span>
             </p>
             {cardExpiration && (
-                <p className="mt-1">
-                    有効期限 {cardExpiration}
-                </p>
+                <p className="mt-1">有効期限 {cardExpiration}</p>
             )}
         </div>
     );

@@ -47,5 +47,5 @@
 
 ```bash
 cd server
-./vendor/bin/sail test tests/Feature/Auth/RegisteredUserControllerTest.php --stop-on-failure
+./vendor/bin/sail test tests/Cases/Auth/RegisteredUserControllerTest.php --stop-on-failure
 ```

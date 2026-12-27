@@ -1,14 +1,21 @@
 import React from 'react';
 
-import { BUTTON_TYPE, BUTTON_VARIANT, ButtonType, ButtonVariant, COLOR_VARIANT, PRIMARY_BUTTON_COLOR_CLASS } from '@/constants';
+import {
+    BUTTON_TYPE,
+    BUTTON_VARIANT,
+    ButtonType,
+    ButtonVariant,
+    COLOR_VARIANT,
+    PRIMARY_BUTTON_COLOR_CLASS,
+} from '@/constants';
 
 interface Props extends React.ButtonHTMLAttributes<HTMLButtonElement> {
     type?: ButtonType;
     variant?: ButtonVariant;
     colorVariant?:
-    | (typeof COLOR_VARIANT)['PRIMARY']
-    | (typeof COLOR_VARIANT)['GRAY']
-    | (typeof COLOR_VARIANT)['ALERT'];
+        | (typeof COLOR_VARIANT)['PRIMARY']
+        | (typeof COLOR_VARIANT)['GRAY']
+        | (typeof COLOR_VARIANT)['ALERT'];
     disabled?: boolean;
     className?: string;
 }

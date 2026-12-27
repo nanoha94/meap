@@ -36,18 +36,19 @@ const IngredientEditForm = ({
      * 閉じる前確認の要否をフォーム状態に合わせて更新
      */
     React.useEffect(() => {
-        updateCurrentDialogConfig({ isCheckBeforeClose: !isDisabledSendButton });
+        updateCurrentDialogConfig({
+            isCheckBeforeClose: !isDisabledSendButton,
+        });
     }, [isDisabledSendButton, updateCurrentDialogConfig]);
 
     return (
-        <form
-            onSubmit={onSubmit}
-            className="w-full flex flex-col gap-y-10">
+        <form onSubmit={onSubmit} className="w-full flex flex-col gap-y-10">
             <div className="mx-auto w-full flex flex-col gap-y-2">
                 <HorizontalRowField
                     control={control}
                     name="name"
-                    label="材料名">
+                    label="材料名"
+                >
                     {({ value, onChange, id }) => (
                         <input
                             autoFocus
@@ -69,7 +70,8 @@ const IngredientEditForm = ({
                         errors.quantityDisplay?.message
                             ? [errors.quantityDisplay.message]
                             : undefined
-                    }>
+                    }
+                >
                     {({ value, onChange, id }) => (
                         <input
                             type="text"
@@ -91,7 +93,8 @@ const IngredientEditForm = ({
                 <HorizontalRowField
                     control={control}
                     name="unit.id"
-                    label="単位">
+                    label="単位"
+                >
                     {({ value, onChange, id }) => (
                         <StyledSelect
                             value={value as string}
@@ -107,10 +110,14 @@ const IngredientEditForm = ({
                     type={BUTTON_TYPE.BUTTON}
                     colorVariant={COLOR_VARIANT.GRAY}
                     variant={BUTTON_VARIANT.OUTLINED}
-                    onClick={() => closeDialog()}>
+                    onClick={() => closeDialog()}
+                >
                     戻る
                 </Button>
-                <Button type={BUTTON_TYPE.SUBMIT} disabled={isDisabledSendButton}>
+                <Button
+                    type={BUTTON_TYPE.SUBMIT}
+                    disabled={isDisabledSendButton}
+                >
                     {actionButtonText}
                 </Button>
             </div>

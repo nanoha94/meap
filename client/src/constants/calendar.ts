@@ -7,7 +7,7 @@ export const DAY_OF_WEEK = {
     FRIDAY: 5,
     SATURDAY: 6,
 } as const;
-export type DayOfWeek = typeof DAY_OF_WEEK[keyof typeof DAY_OF_WEEK];
+export type DayOfWeek = (typeof DAY_OF_WEEK)[keyof typeof DAY_OF_WEEK];
 
 /**
  * 曜日に対応するテキスト色の Tailwind クラスを返す（日:赤, 土:青, その他:黒）

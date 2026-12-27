@@ -72,7 +72,7 @@ ssh-keygen -t ed25519 -C "railway-migrate" -f "$env:USERPROFILE\.ssh\railway_ed2
 ### 接続
 
 ```powershell
-railway ssh -i C:\Users\nanoha\.ssh\railway_ed25519
+railway ssh -i $env:USERPROFILE\.ssh\railway_ed25519
 ```
 
 接続成功時の例:

@@ -5,7 +5,6 @@ import type { NextRequest } from 'next/server';
 import { LINK_TO } from './constants/links';
 import { buildLoginRedirectUrl } from './utils/authHelpers';
 
-
 function isMaintenanceModeEnabled(): boolean {
     return process.env.NEXT_PUBLIC_MAINTENANCE_MODE === 'true';
 }
@@ -29,9 +28,7 @@ export function proxy(request: NextRequest) {
 
         // /maintenance と静的アセット以外はメンテナンス画面へ誘導
         if (!isAllowedDuringMaintenance) {
-            return NextResponse.redirect(
-                new URL(LINK_TO.MAINTENANCE, baseUrl),
-            );
+            return NextResponse.redirect(new URL(LINK_TO.MAINTENANCE, baseUrl));
         }
     }
 
@@ -39,9 +36,7 @@ export function proxy(request: NextRequest) {
     const hasAuthCookie =
         request.cookies.has('laravel_session') ||
         request.cookies.has('XSRF-TOKEN') ||
-        request.cookies
-            .getAll()
-            .some((c) => c.name.startsWith('remember_web_'));
+        request.cookies.getAll().some(c => c.name.startsWith('remember_web_'));
 
     // /email/verify: 認証 Cookie なしなら /login へ（許可された ?error= のみ引き継ぐ）
     if (pathname === LINK_TO.EMAIL_VERIFY) {

@@ -20,17 +20,17 @@ export type QuantityNotation =
 
 /** 既知の分数 */
 export const KNOWN_FRACTIONS: ReadonlyArray<{
-    numerator: number;   // 分子
+    numerator: number; // 分子
     denominator: number; // 分母
-    value: number;       // 分数の値
+    value: number; // 分数の値
 }> = [
-        { numerator: 1, denominator: 2, value: 1 / 2 },
-        { numerator: 1, denominator: 3, value: 1 / 3 },
-        { numerator: 2, denominator: 3, value: 2 / 3 },
-        { numerator: 1, denominator: 4, value: 1 / 4 },
-        { numerator: 3, denominator: 4, value: 3 / 4 },
-        { numerator: 1, denominator: 8, value: 1 / 8 },
-        { numerator: 3, denominator: 8, value: 3 / 8 },
-        { numerator: 5, denominator: 8, value: 5 / 8 },
-        { numerator: 7, denominator: 8, value: 7 / 8 },
-    ];
+    { numerator: 1, denominator: 2, value: 1 / 2 },
+    { numerator: 1, denominator: 3, value: 1 / 3 },
+    { numerator: 2, denominator: 3, value: 2 / 3 },
+    { numerator: 1, denominator: 4, value: 1 / 4 },
+    { numerator: 3, denominator: 4, value: 3 / 4 },
+    { numerator: 1, denominator: 8, value: 1 / 8 },
+    { numerator: 3, denominator: 8, value: 3 / 8 },
+    { numerator: 5, denominator: 8, value: 5 / 8 },
+    { numerator: 7, denominator: 8, value: 7 / 8 },
+];

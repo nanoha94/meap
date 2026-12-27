@@ -41,7 +41,8 @@ export const useDialog = () => {
         (isCheck?: boolean) => {
             const isCheckBeforeClose =
                 isCheck ??
-                useGlobalStore.getState().dialogs[0]?.config?.isCheckBeforeClose ??
+                useGlobalStore.getState().dialogs[0]?.config
+                    ?.isCheckBeforeClose ??
                 false;
             if (isCheckBeforeClose) {
                 openAlertDialog(ALERT_DIALOG_CONFIGS.unsavedChanges(), () => {

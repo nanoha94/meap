@@ -39,8 +39,7 @@ export const formatMaskedCardNumber = (
         BILLING_CARD_MASK_GROUPS[(brand ?? '').toLowerCase()] ??
         BILLING_DEFAULT_CARD_MASK_GROUPS;
     // 最後のセグメントの長さ
-    const lastSegmentLength =
-        maskSegmentLengths[maskSegmentLengths.length - 1];
+    const lastSegmentLength = maskSegmentLengths[maskSegmentLengths.length - 1];
     // 先頭のセグメントの長さ
     const maskedLeadingSegments = maskSegmentLengths
         .slice(0, -1)

@@ -26,5 +26,5 @@ ShoppingTagController のテストケースの詳細仕様を示します。買�
 
 ```bash
 cd server
-./vendor/bin/sail test tests/Feature/Api/ShoppingTagControllerTest.php --stop-on-failure
+./vendor/bin/sail test tests/Cases/Api/ShoppingTagControllerTest.php --stop-on-failure
 ```

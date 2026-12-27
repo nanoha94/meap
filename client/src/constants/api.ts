@@ -30,4 +30,5 @@ export const API_STATUS_CODE = {
     SERVICE_UNAVAILABLE: 503,
     GATEWAY_TIMEOUT: 504,
 } as const;
-export type ApiStatusCode = typeof API_STATUS_CODE[keyof typeof API_STATUS_CODE];
+export type ApiStatusCode =
+    (typeof API_STATUS_CODE)[keyof typeof API_STATUS_CODE];

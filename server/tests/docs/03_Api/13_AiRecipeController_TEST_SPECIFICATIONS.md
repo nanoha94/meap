@@ -41,5 +41,5 @@ AI レシピ解析 API（`POST /ai/recipes/parse-img`、`POST /ai/recipes/parse-
 
 ```bash
 cd server
-./vendor/bin/sail test tests/Feature/Api/AiRecipeControllerTest.php --stop-on-failure
+./vendor/bin/sail test tests/Cases/Api/AiRecipeControllerTest.php --stop-on-failure
 ```

@@ -37,5 +37,5 @@ Auth 関連のコントローラーテストファイル群で実装されてい
 
 ```bash
 cd server
-./vendor/bin/sail test tests/Feature/Auth/AuthenticatedSessionControllerTest.php --stop-on-failure
+./vendor/bin/sail test tests/Cases/Auth/AuthenticatedSessionControllerTest.php --stop-on-failure
 ```

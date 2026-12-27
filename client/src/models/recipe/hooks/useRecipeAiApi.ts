@@ -6,7 +6,11 @@ import { AI_TIMEOUT_MS } from '@/constants';
 import { useAiUsageApi, useApiErrorHandler, useSnackbars } from '@/hooks';
 import axios from '@/lib/axios';
 import { useGlobalStore } from '@/stores';
-import { IAiRecipeParseResponse, IParsedRecipe, IPostAiRecipeParseUrlRequest } from '@/types';
+import {
+    IAiRecipeParseResponse,
+    IParsedRecipe,
+    IPostAiRecipeParseUrlRequest,
+} from '@/types';
 
 /**
  * @name useRecipeAiApi
@@ -56,7 +60,7 @@ export const useRecipeAiApi = () => {
                     addSnackbar(
                         'success',
                         responseData.message ||
-                        '画像からレシピ情報を読み取りました。',
+                            '画像からレシピ情報を読み取りました。',
                     );
                     await fetchAiUsageStatus();
                     return responseData.data;
@@ -65,7 +69,7 @@ export const useRecipeAiApi = () => {
                 addSnackbar(
                     'error',
                     responseData.message ||
-                    '画像からのレシピ読み込みに失敗しました',
+                        '画像からのレシピ読み込みに失敗しました',
                 );
                 return null;
             } catch (error) {

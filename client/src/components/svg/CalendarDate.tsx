@@ -20,7 +20,8 @@ const CalendarDate = ({
             viewBox="0 0 37 36"
             fill="none"
             className={className}
-            xmlns="http://www.w3.org/2000/svg">
+            xmlns="http://www.w3.org/2000/svg"
+        >
             <path
                 d="M12.75 3V9"
                 stroke={strokeColor}

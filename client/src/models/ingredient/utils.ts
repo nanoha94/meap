@@ -21,14 +21,10 @@ export const formatIngredientQuantity = (item: IIngredientItem): string => {
     }
 
     if (item.unit.position === 'prefix') {
-        return quantityStr
-            ? `${item.unit.name}${quantityStr}`
-            : item.unit.name;
+        return quantityStr ? `${item.unit.name}${quantityStr}` : item.unit.name;
     }
 
-    return quantityStr
-        ? `${quantityStr}${item.unit.name}`
-        : item.unit.name;
+    return quantityStr ? `${quantityStr}${item.unit.name}` : item.unit.name;
 };
 
 /**

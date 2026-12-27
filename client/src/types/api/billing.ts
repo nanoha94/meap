@@ -5,7 +5,8 @@ import { IBaseApiResponseWithData } from './common';
 // レスポンス型
 //--------------------------------
 // 課金状態取得
-export type IGetBillingStatusResponse = IBaseApiResponseWithData<IBillingStatus>;
+export type IGetBillingStatusResponse =
+    IBaseApiResponseWithData<IBillingStatus>;
 
 // 課金サブスクリプション開始
 export type IPostBillingSubscripeResponse =

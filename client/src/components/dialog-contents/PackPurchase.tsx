@@ -4,11 +4,7 @@ import React from 'react';
 
 import { useRouter } from 'next/navigation';
 
-import {
-    BillingFeatureList,
-    BillingOptionCard,
-    Button,
-} from '@/components';
+import { BillingFeatureList, BillingOptionCard, Button } from '@/components';
 import {
     BILLING_PACK_OPTIONS,
     BILLING_PACK_TYPE,
@@ -30,20 +26,20 @@ interface Props {
 const buildPackOrderRows = (
     pack: BillingPackDetail,
 ): BillingCheckoutOrderRow[] => [
-        {
-            label: 'パック',
-            value: pack.label,
-        },
-        {
-            label: '付与 AI 利用回数',
-            value: `${pack.credits} 回`,
-        },
-        {
-            label: '今回のお支払い（税込）',
-            value: formatYen(pack.price),
-            emphasis: 'total',
-        },
-    ];
+    {
+        label: 'パック',
+        value: pack.label,
+    },
+    {
+        label: '付与 AI 利用回数',
+        value: `${pack.credits} 回`,
+    },
+    {
+        label: '今回のお支払い（税込）',
+        value: formatYen(pack.price),
+        emphasis: 'total',
+    },
+];
 
 const PackPurchase = ({ billingStatus }: Props) => {
     const router = useRouter();
@@ -135,18 +131,14 @@ interface PackColumnProps {
     onPurchase: () => void;
 }
 
-const PackColumn = ({
-    detail,
-    isRecommended,
-    onPurchase,
-}: PackColumnProps) => (
+const PackColumn = ({ detail, isRecommended, onPurchase }: PackColumnProps) => (
     <BillingOptionCard
         badge={
             isRecommended
                 ? {
-                    label: 'おすすめ',
-                    colorVariant: COLOR_VARIANT.ACCENT,
-                }
+                      label: 'おすすめ',
+                      colorVariant: COLOR_VARIANT.ACCENT,
+                  }
                 : undefined
         }
         header={{
@@ -163,16 +155,12 @@ const PackColumn = ({
     >
         <dl className="flex flex-col gap-y-4 text-sm">
             <div>
-                <dt className="mb-1 text-gray-main">
-                    付与される AI 利用回数
-                </dt>
+                <dt className="mb-1 text-gray-main">付与される AI 利用回数</dt>
                 <dd className="text-lg font-bold">{detail.credits} 回</dd>
             </div>
 
             <div>
-                <dt className="mb-1 text-gray-main">
-                    使用可能な AI 機能
-                </dt>
+                <dt className="mb-1 text-gray-main">使用可能な AI 機能</dt>
                 <dd>
                     <BillingFeatureList features={detail.features} />
                 </dd>

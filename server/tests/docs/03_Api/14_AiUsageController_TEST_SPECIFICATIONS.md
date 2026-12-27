@@ -18,5 +18,5 @@ AI 利用状況取得 API（`GET /ai/usage`）のテスト。課金周期に基�
 
 ```bash
 cd server
-./vendor/bin/sail test tests/Feature/Api/AiUsageControllerTest.php --stop-on-failure
+./vendor/bin/sail test tests/Cases/Api/AiUsageControllerTest.php --stop-on-failure
 ```

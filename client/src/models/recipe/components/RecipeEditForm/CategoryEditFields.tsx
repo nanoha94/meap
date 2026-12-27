@@ -3,7 +3,11 @@ import React from 'react';
 import { ChevronRight } from 'lucide-react';
 import { Control, Controller, useFormContext } from 'react-hook-form';
 
-import { CheckboxField, RecipeCategoryEditForm, TextButton } from '@/components';
+import {
+    CheckboxField,
+    RecipeCategoryEditForm,
+    TextButton,
+} from '@/components';
 import { useDialog } from '@/hooks';
 import { useRecipeStore } from '@/models/recipe/hooks';
 import { RecipeEditFormData } from '@/models/recipe/types';
@@ -51,7 +55,6 @@ const CategoryEditFields = ({ control }: Props) => {
         }
     };
 
-
     return (
         <>
             <div className="flex flex-col gap-y-3">
@@ -68,7 +71,18 @@ const CategoryEditFields = ({ control }: Props) => {
                                             v => v.id === category.id,
                                         );
                                         return (
-                                            <CheckboxField key={category.id} id={`checkbox-${category.id}`} checked={isChecked} onChange={() => handleChange(category, value)} label={category.name} />
+                                            <CheckboxField
+                                                key={category.id}
+                                                id={`checkbox-${category.id}`}
+                                                checked={isChecked}
+                                                onChange={() =>
+                                                    handleChange(
+                                                        category,
+                                                        value,
+                                                    )
+                                                }
+                                                label={category.name}
+                                            />
                                         );
                                     })}
                                 </div>
@@ -90,7 +104,8 @@ const CategoryEditFields = ({ control }: Props) => {
                             title: '料理カテゴリーを設定',
                             children: <RecipeCategoryEditForm />,
                         });
-                    }}>
+                    }}
+                >
                     カテゴリーの追加・編集
                     <ChevronRight size={20} />
                 </TextButton>

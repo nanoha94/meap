@@ -10,7 +10,13 @@ import {
     GrippableHorizontalItem,
     TextButton,
 } from '@/components';
-import { BUTTON_TYPE, BUTTON_VARIANT, COLOR_VARIANT, DND_SORTABLE_LIST_TYPE, TMP_ID_PREFIX } from '@/constants';
+import {
+    BUTTON_TYPE,
+    BUTTON_VARIANT,
+    COLOR_VARIANT,
+    DND_SORTABLE_LIST_TYPE,
+    TMP_ID_PREFIX,
+} from '@/constants';
 import { useDialog, useFocusItem, useNavigationGuard } from '@/hooks';
 import { useShoppingCategoryApi, useShoppingStore } from '@/models/shopping';
 import { IShoppingCategory } from '@/types';
@@ -29,8 +35,7 @@ const ShoppingCategoryEditForm: React.FC = () => {
 
     // hook
     const { closeDialog, updateCurrentDialogConfig } = useDialog();
-    const { bulkUpdateShoppingCategories } =
-        useShoppingCategoryApi();
+    const { bulkUpdateShoppingCategories } = useShoppingCategoryApi();
 
     const { control, handleSubmit, reset } = useForm<FormData>({
         defaultValues: {
@@ -49,11 +54,15 @@ const ShoppingCategoryEditForm: React.FC = () => {
     const { setFocusTargetId } = useFocusItem(watchedCategories);
 
     /**
-    * 送信ボタンの無効化判定
-    * カテゴリーが変更されていない場合は送信ボタンを無効化
-    */
+     * 送信ボタンの無効化判定
+     * カテゴリーが変更されていない場合は送信ボタンを無効化
+     */
     const isDisabledSendButton = React.useMemo(() => {
-        return JSON.stringify(watchedCategories.filter(item => item.name !== '')) === JSON.stringify(categories);
+        return (
+            JSON.stringify(
+                watchedCategories.filter(item => item.name !== ''),
+            ) === JSON.stringify(categories)
+        );
     }, [watchedCategories, categories]);
     useNavigationGuard(!isDisabledSendButton);
 
@@ -61,9 +70,10 @@ const ShoppingCategoryEditForm: React.FC = () => {
      * 閉じる前確認の要否をフォーム状態に合わせて更新
      */
     React.useEffect(() => {
-        updateCurrentDialogConfig({ isCheckBeforeClose: !isDisabledSendButton });
+        updateCurrentDialogConfig({
+            isCheckBeforeClose: !isDisabledSendButton,
+        });
     }, [isDisabledSendButton, updateCurrentDialogConfig]);
-
 
     /**
      * 空のカテゴリーを追加
@@ -127,7 +137,8 @@ const ShoppingCategoryEditForm: React.FC = () => {
     return (
         <form
             onSubmit={handleSubmit(onSubmit)}
-            className="w-full flex flex-col gap-y-10">
+            className="w-full flex flex-col gap-y-10"
+        >
             <div className="w-full flex flex-col gap-y-5">
                 <div className="flex flex-col gap-y-2">
                     <DndSortableList
@@ -141,14 +152,17 @@ const ShoppingCategoryEditForm: React.FC = () => {
                             <GrippableHorizontalItem
                                 hasDeleteButton={true}
                                 isDisabledDeleteButton={item.isDefault}
-                                onDelete={() => remove(index)}>
+                                onDelete={() => remove(index)}
+                            >
                                 <Controller
                                     control={control}
                                     name={`categories.${index}.name`}
                                     render={({ field }) => (
                                         <input
                                             {...field}
-                                            data-item-id={watchedCategories[index]?.id}
+                                            data-item-id={
+                                                watchedCategories[index]?.id
+                                            }
                                             type="text"
                                             placeholder="カテゴリー名を入力"
                                             className="py-2 px-4 flex-1 bg-white rounded-lg border border-gray-main"
@@ -162,7 +176,8 @@ const ShoppingCategoryEditForm: React.FC = () => {
                 <TextButton
                     type={BUTTON_TYPE.BUTTON}
                     onClick={addEmptyCategory}
-                    className="!border-none !bg-transparent hover:!bg-gray-light">
+                    className="!border-none !bg-transparent hover:!bg-gray-light"
+                >
                     <CirclePlus size={20} />
                     追加
                 </TextButton>
@@ -172,10 +187,16 @@ const ShoppingCategoryEditForm: React.FC = () => {
                     type={BUTTON_TYPE.BUTTON}
                     colorVariant={COLOR_VARIANT.GRAY}
                     variant={BUTTON_VARIANT.OUTLINED}
-                    onClick={() => closeDialog()}>
+                    onClick={() => closeDialog()}
+                >
                     戻る
                 </Button>
-                <Button type={BUTTON_TYPE.SUBMIT} disabled={isDisabledSendButton}>設定</Button>
+                <Button
+                    type={BUTTON_TYPE.SUBMIT}
+                    disabled={isDisabledSendButton}
+                >
+                    設定
+                </Button>
             </div>
         </form>
     );

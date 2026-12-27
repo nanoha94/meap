@@ -2,6 +2,8 @@
 
 namespace App\Http\Requests\Api;
 
+use App\Support\ValidationLimits;
+
 class AiRecipeParseRequest extends BaseApiRequest
 {
     /**
@@ -12,7 +14,7 @@ class AiRecipeParseRequest extends BaseApiRequest
     public function rules(): array
     {
         return [
-            'image' => 'required|file|image|mimes:jpeg,png,webp|max:10240',
+            'image' => 'required|file|image|mimes:jpeg,png,webp|max:' . ValidationLimits::IMAGE_MAX_KB,
         ];
     }
 
@@ -28,7 +30,7 @@ class AiRecipeParseRequest extends BaseApiRequest
             'image.file' => __('validation.file', ['attribute' => 'image']),
             'image.image' => __('validation.image', ['attribute' => 'image']),
             'image.mimes' => __('validation.mimes', ['attribute' => 'image', 'values' => 'jpeg,png,webp']),
-            'image.max' => __('validation.max.file', ['attribute' => 'image', 'max' => 10240]),
+            'image.max' => __('validation.max.file', ['attribute' => 'image', 'max' => ValidationLimits::IMAGE_MAX_KB]),
         ];
     }
 

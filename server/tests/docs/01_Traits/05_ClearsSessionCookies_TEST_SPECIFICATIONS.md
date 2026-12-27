@@ -16,5 +16,5 @@
 
 ```bash
 cd server
-./vendor/bin/sail test tests/Feature/Traits/ClearsSessionCookiesTest.php --stop-on-failure
+./vendor/bin/sail test tests/Cases/Traits/ClearsSessionCookiesTest.php --stop-on-failure
 ```

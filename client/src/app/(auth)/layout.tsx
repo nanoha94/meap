@@ -38,7 +38,8 @@ const AuthLayout = async ({ children }: Props) => {
                 <header className="px-5 py-4">
                     <Link
                         href={LINK_TO.LP}
-                        className="inline-block w-fit transition-opacity hover:opacity-80">
+                        className="inline-block w-fit transition-opacity hover:opacity-80"
+                    >
                         <Image
                             src="/images/meap-logo.png"
                             alt="meap"

@@ -9,8 +9,12 @@ import { IBaseApiResponse } from '@/types';
 
 export const useMealApi = () => {
     // store
-    const incrementLoadingCount = useGlobalStore(state => state.incrementLoadingCount);
-    const decrementLoadingCount = useGlobalStore(state => state.decrementLoadingCount);
+    const incrementLoadingCount = useGlobalStore(
+        state => state.incrementLoadingCount,
+    );
+    const decrementLoadingCount = useGlobalStore(
+        state => state.decrementLoadingCount,
+    );
 
     // hook
     const { addSnackbar } = useSnackbars();
@@ -33,13 +37,15 @@ export const useMealApi = () => {
             try {
                 isDeleteRequestRef.current = true;
                 incrementLoadingCount();
-                const { data: responseData } = await axios.delete<IBaseApiResponse>(
-                    `/meal-plans/${mealPlanId}/meals/${id}`,
-                );
+                const { data: responseData } =
+                    await axios.delete<IBaseApiResponse>(
+                        `/meal-plans/${mealPlanId}/meals/${id}`,
+                    );
                 if (responseData.success) {
                     addSnackbar(
                         'success',
-                        responseData.message || 'リクエストが正常に完了しました',
+                        responseData.message ||
+                            'リクエストが正常に完了しました',
                     );
                     return true;
                 }
@@ -56,10 +62,15 @@ export const useMealApi = () => {
                 decrementLoadingCount();
             }
         },
-        [incrementLoadingCount, decrementLoadingCount, addSnackbar, handleApiError],
+        [
+            incrementLoadingCount,
+            decrementLoadingCount,
+            addSnackbar,
+            handleApiError,
+        ],
     );
 
     return {
-        deleteMeal
+        deleteMeal,
     };
 };

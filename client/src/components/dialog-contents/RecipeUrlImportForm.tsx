@@ -30,13 +30,14 @@ const isValidUrl = (value: string): boolean => {
     }
 };
 
-const RecipeUrlImportForm: React.FC<Props> = ({
-    onImport,
-    hasFormContent,
-}) => {
+const RecipeUrlImportForm: React.FC<Props> = ({ onImport, hasFormContent }) => {
     const { closeDialog, updateCurrentDialogConfig } = useDialog();
     const { openAlertDialog } = useAlertDialog();
-    const { control, handleSubmit, formState: { errors } } = useForm<FormData>({
+    const {
+        control,
+        handleSubmit,
+        formState: { errors },
+    } = useForm<FormData>({
         defaultValues: { url: '' },
     });
     const watchUrl = useWatch({ control, name: 'url' });
@@ -101,9 +102,14 @@ const RecipeUrlImportForm: React.FC<Props> = ({
     return (
         <form
             onSubmit={handleSubmit(handleFormSubmit)}
-            className="w-full flex flex-col gap-y-10">
+            className="w-full flex flex-col gap-y-10"
+        >
             <div className="flex flex-col gap-y-4">
-                <p className='text-sm'>テキストで記載されたレシピページにのみ対応しています。<br />YouTube・Instagramなど、動画・画像のみで提供されているページは非対応です。</p>
+                <p className="text-sm">
+                    テキストで記載されたレシピページにのみ対応しています。
+                    <br />
+                    YouTube・Instagramなど、動画・画像のみで提供されているページは非対応です。
+                </p>
                 <VerticalRowField
                     control={control}
                     name="url"
@@ -116,7 +122,8 @@ const RecipeUrlImportForm: React.FC<Props> = ({
                     }}
                     errorMessage={
                         errors.url?.message ? [errors.url.message] : undefined
-                    }>
+                    }
+                >
                     {({ value, onChange, id }) => (
                         <input
                             autoFocus
@@ -136,10 +143,14 @@ const RecipeUrlImportForm: React.FC<Props> = ({
                     type={BUTTON_TYPE.BUTTON}
                     colorVariant={COLOR_VARIANT.GRAY}
                     variant={BUTTON_VARIANT.OUTLINED}
-                    onClick={() => closeDialog()}>
+                    onClick={() => closeDialog()}
+                >
                     戻る
                 </Button>
-                <Button type={BUTTON_TYPE.SUBMIT} disabled={isDisabledSendButton}>
+                <Button
+                    type={BUTTON_TYPE.SUBMIT}
+                    disabled={isDisabledSendButton}
+                >
                     レシピを読み込む
                 </Button>
             </div>
