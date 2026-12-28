@@ -15,9 +15,12 @@ class ImageGroupBulkUploadRequest extends BaseApiRequest
     protected function prepareForValidation(): void
     {
         // images配列からnull要素を除外
-        if ($this->has('images') && is_array($this->images)) {
+        // ファイルを含む $this->images を merge すると、入力値がファイルを上書きしたとみなされて失敗するため、入力値だけを対象にする
+        $images = $this->input('images');
+
+        if (is_array($images)) {
             $this->merge([
-                'images' => array_filter($this->images, fn($image) => $image !== null),
+                'images' => array_filter($images, fn($image) => $image !== null),
             ]);
         }
     }

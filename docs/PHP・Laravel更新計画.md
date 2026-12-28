@@ -14,8 +14,8 @@ PHP と Laravel を同時に上げると、問題が起きたときに原因を�
 
 | # | 内容 | 状態 |
 |---|---|---|
-| 1 | PHP 8.3 → 8.4（Laravel 11 のまま） | ローカル、ステージングは確認済み。本番は未反映 |
-| 2 | Laravel 11 → 12 | 未着手 |
+| 1 | PHP 8.3 → 8.4（Laravel 11 のまま） | 完了（2026-12-27） |
+| 2 | Laravel 11 → 12 | ローカル完了（2026-12-27）。ステージングと本番は未確認 |
 | 3 | Laravel 12 → 13 | 未着手 |
 | 4 | PHP 8.4 → 8.5 | 未着手 |
 
@@ -55,7 +55,7 @@ PHP と Laravel を同時に上げると、問題が起きたときに原因を�
 
 （段階を終えるたびに、次のセッションで必要なことを書く）
 
-### 段階 1（2026-12-27 にローカルで確認）
+### 段階 1（2026-12-27 に本番まで反映）
 
 結果:
 
@@ -66,18 +66,50 @@ PHP と Laravel を同時に上げると、問題が起きたときに原因を�
 - `composer.lock` は `content-hash` と PHP の制約だけを変えた（パッケージの版は変えていない）
 - `server/docker/8.4/php.ini` は 8.3 の内容に `opcache.jit = disable` を足したもの。指定がないと、Xdebug と競合して起動時に警告が出る
 
-残り:
+ステージングと本番:
 
 - ステージングは 2026-12-27 に `fb96074` で確認した。PHP 8.4.29、依存の PHP 要件、拡張モジュール、マイグレーションの状態は問題なし
 - ステージングの課金（Sandbox）は、スタンダードの申込が成功した。途中の失敗は、DB の顧客 ID と `SQUARE_PLAN_VARIATION_STANDARD` が現在の Square アカウントと合っていなかったためで、PHP の更新とは関係ない
 - ステージングのログイン、レシピの保存と画像、AI 読み込みも確認した（2026-12-27、ステージングの確認は完了）
-- 本番への反映（手順 6）。終わったら状態を「完了」にする
+- 本番は 2026-12-27 に反映した。PHP 8.4.29、`Debug Mode` は OFF、マイグレーションはすべて適用済みで、ログイン、レシピの表示と保存に問題はなく、アプリのエラーも出ていない
 - このブランチを取り込んだ環境では、`./vendor/bin/sail build laravel.test` でイメージを作り直す
 
 次の段階で使うこと:
 
+- 段階 2 は早めに着手する。2026-12-27 の `composer audit --locked --no-dev` では、21 パッケージに 153 件の勧告があった。そのうち `laravel/framework`（11.37.0）が 37 件で、すべて解消するには 12.77 以上か 13.46 以上が必要
+- Square のエラー内容（`code`、`detail`）はアプリのログに残らない（`BillingService::squareHttpException`）。原因は Square Developer Console の API Logs で確認する。ログに残す修正は、この計画とは別の作業にする
 - テスト中の非推奨は、Laravel が既定で無視する。確認するときは、コンテナに `LOG_DEPRECATIONS_WHILE_TESTING=true` と `LOG_DEPRECATIONS_CHANNEL=single` を渡して実行し、`storage/logs/laravel.log` を見る（ファイルがなければ 0 件）
 - `server/docker/8.3/` は残している
+
+### 段階 2（2026-12-27 にローカルで確認）
+
+結果:
+
+- `laravel/framework` を 11.37.0 から 12.78.0 にした。全パッケージを更新した。`composer.json` で変えた制約は `laravel/framework`（`^12.77`）、`openai-php/laravel`（`^0.22.0`）、`pestphp/pest-plugin-laravel`（`^3.2`）
+- 全テストは更新前が 1231 件成功、更新後が 1232 件成功（6377 assertions）。増えた 1 件はパスワード再設定トークンの有効期限
+- `composer audit --locked` の勧告は 0 件。廃止扱いのパッケージは `doctrine/annotations` の 1 件
+- テスト中の非推奨は `SessionGuard.php:656` の 1 種類（5 件）。パスワードのないユーザー（ソーシャルログイン）で出るフレームワーク内の警告で、アプリ側では直していない
+- 本番用イメージは、ビルド、起動、空の DB へのマイグレーション、`/up` の応答を確認した。Swagger の生成も確認した
+- `HasUuids` が生成する ID は UUIDv7 になった（既定のまま採用）。以前の順序付き UUIDv4 より辞書順で前に並ぶため、ID の順を作成順として使わない
+
+更新で直した不具合（下の 2 つは公式のアップグレードガイドに載っていない）:
+
+- `CustomPasswordBrokerManager`: 有効期限を秒に変換して渡す。直さないと再設定リンクが 60 秒で失効する
+- `ImageGroupBulkUploadRequest`: ファイルを入力値へ `merge` すると、アップロード失敗とみなされる（画像の一括アップロードがすべて 422）。入力値だけを `merge` する
+- `lang/*/validation.php` の `email`: 配列のままだと、不正なメールアドレスで 500 になるため文字列にした
+
+ステージングで確認すること:
+
+- ログイン（メールとソーシャル）と、更新前からのログイン状態が続くこと
+- パスワード再設定メールのリンク（発行から数分たってから使う）
+- 登録やログインで不正なメールアドレスを入れたときのエラー表示
+- レシピの保存、画像の一括アップロード、AI 読み込み（`openai-php/client` が 0.10 から 0.22 になった）
+- 課金（Square Sandbox）
+
+ローカルで取り込むときの注意:
+
+- `./vendor/bin/sail composer install` は、Windows 上のフォルダでは 600 秒の制限を超えることがある。`docker compose exec -u sail -e COMPOSER_PROCESS_TIMEOUT=0 laravel.test composer install` を使う
+- 以前に root で入れた `vendor/` が残っていると権限エラーになる。root で `vendor/` を削除してから入れ直す
 
 ## 参考
 

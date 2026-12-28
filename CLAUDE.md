@@ -3,7 +3,7 @@
 献立・レシピ・買い物リストを世帯（Group）単位で管理する Web アプリ。AI によるレシピ読み込みと Square 課金がある。
 
 - `client/`: Next.js 16（App Router）/ React 19 / TypeScript / Tailwind CSS 3。Vercel にデプロイ
-- `server/`: Laravel 11 / PHP 8.4 / PostgreSQL の JSON API。Railway にデプロイ
+- `server/`: Laravel 12 / PHP 8.4 / PostgreSQL の JSON API。Railway にデプロイ
 
 `client/README.md` と `server/README.md` はフレームワーク付属のままなので参考にしない。環境構築は `README.md` を参照。
 

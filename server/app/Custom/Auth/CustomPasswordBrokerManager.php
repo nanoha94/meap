@@ -69,7 +69,8 @@ class CustomPasswordBrokerManager extends PasswordBrokerManager
             $app['hash'],
             $config['table'],
             $key,
-            $config['expire'],
+            // config/auth.php の expire は分単位、秒単位に変換して渡す
+            ($config['expire'] ?? 60) * 60,
             $config['throttle'] ?? 0
         );
     }
