@@ -16,7 +16,7 @@ PHP と Laravel を同時に上げると、問題が起きたときに原因を�
 |---|---|---|
 | 1 | PHP 8.3 → 8.4（Laravel 11 のまま） | 完了（2026-12-27） |
 | 2 | Laravel 11 → 12 | 完了（2026-12-28） |
-| 3 | Laravel 12 → 13 | ローカル確認まで完了（2026-12-29）。ステージングと本番は未反映 |
+| 3 | Laravel 12 → 13 | 完了（2026-12-29） |
 | 4 | PHP 8.4 → 8.5 | 未着手 |
 
 ### 1. PHP 8.3 → 8.4
@@ -119,7 +119,7 @@ PHP と Laravel を同時に上げると、問題が起きたときに原因を�
 - `./vendor/bin/sail composer install` は、Windows 上のフォルダでは 600 秒の制限を超えることがある。`docker compose exec -u sail -e COMPOSER_PROCESS_TIMEOUT=0 laravel.test composer install` を使う
 - 以前に root で入れた `vendor/` が残っていると権限エラーになる。root で `vendor/` を削除してから入れ直す
 
-### 段階 3（2026-12-29 にローカル確認まで完了）
+### 段階 3（2026-12-29 に本番まで反映）
 
 結果:
 
@@ -141,10 +141,21 @@ PHP と Laravel を同時に上げると、問題が起きたときに原因を�
 - マスターデータの表示（2 回目以降はキャッシュから返る）
 - 課金（Square Sandbox）と Webhook
 
+ステージングは 2026-12-29 に `b19dccd` を確認した。
+
+- 動作確認は完了した
+- Laravel 13.49.0 が動いていて、アプリのログにエラーと警告はない
+- HTTP ログに 500 と 419 はない。Square Webhook は 200。パスワード再設定の呼び出しは、確認した範囲のログにない
+- アプリのログは Railway のログに出ず、コンテナ内の `storage/logs/laravel.log` にある
+
+本番は 2026-12-29 に反映した（`main` の `26d4bcf`、PR #32）。動作確認は完了した。
+
 次の段階で使うこと:
 
 - このブランチを取り込んだ環境では、`composer install` を実行する（手順は段階 2 の注意を参照）
-- 本番の現行版（Laravel 12.78.0）も、`egulias/email-validator` 4.0.5 と `league/commonmark` 2.11.5 の勧告に当たる。反映すれば解消する
+- Laravel 13 のセキュリティ修正は 2028-03-17 まで
+- Symfony が 8 系になった。段階 4 では、背景に挙げた 3 パッケージ以外も、PHP 8.5 への対応を確認し直す
+- Sandbox の日次プランは `DAAYOIL3TAFD7AKEUYITGTQ4`（名前に `daily (test)` を付けた）。課金の翌日確認で使う
 
 ## 参考
 
