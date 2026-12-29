@@ -16,7 +16,7 @@ PHP と Laravel を同時に上げると、問題が起きたときに原因を�
 |---|---|---|
 | 1 | PHP 8.3 → 8.4（Laravel 11 のまま） | 完了（2026-12-27） |
 | 2 | Laravel 11 → 12 | 完了（2026-12-28） |
-| 3 | Laravel 12 → 13 | 未着手 |
+| 3 | Laravel 12 → 13 | ローカル確認まで完了（2026-12-29）。ステージングと本番は未反映 |
 | 4 | PHP 8.4 → 8.5 | 未着手 |
 
 ### 1. PHP 8.3 → 8.4
@@ -118,6 +118,33 @@ PHP と Laravel を同時に上げると、問題が起きたときに原因を�
 
 - `./vendor/bin/sail composer install` は、Windows 上のフォルダでは 600 秒の制限を超えることがある。`docker compose exec -u sail -e COMPOSER_PROCESS_TIMEOUT=0 laravel.test composer install` を使う
 - 以前に root で入れた `vendor/` が残っていると権限エラーになる。root で `vendor/` を削除してから入れ直す
+
+### 段階 3（2026-12-29 にローカル確認まで完了）
+
+結果:
+
+- `laravel/framework` を 12.78.0 から 13.49.0 にした。`composer.json` で変えた制約は `laravel/framework`（`^13.46`）、`laravel/tinker`（`^3.0`）、`pestphp/pest`（`^4.4`）、`pestphp/pest-plugin-laravel`（`^4.1`）、`darkaonline/l5-swagger`（`^12.0.1`）
+- Symfony のコンポーネントは 8 系、PHPUnit は 12 になった
+- 更新後に公開された勧告に対応して、`egulias/email-validator` を 4.0.7、`league/commonmark` を 2.12.0 にした。`composer audit --locked` の勧告は 0 件
+- 全テストは更新前が 1232 件成功、更新後が 1233 件成功（6380 assertions）。増えた 1 件は、直列化したキャッシュからのマスターデータ取得。非推奨の記録は 0 件
+- `config/cache.php` に `serializable_classes => false` を追加した。キャッシュには配列とスカラー値だけを保存する（オブジェクトは復元できない）
+- `config/session.php` に `serialization => 'php'` を明記した（動作は変わらない）
+- CSRF のミドルウェアは `PreventRequestForgery` に置き換えた。同一オリジンのリクエストはトークンなしで通り、それ以外は従来どおりトークンを検査する
+- 本番用イメージは、ビルド、起動、空の DB へのマイグレーション、`/up` の応答を確認した。CSRF は、トークンなしのログインが 419、トークンありが 401（誤ったパスワード）、署名のない Square Webhook が 403
+- **Swagger 定義は生成できなくなった。** `l5-swagger` 12 は `@OA` コメントを読まない。対応は `docs/Swagger定義書き換え計画.md`
+
+ステージングで確認すること:
+
+- ログイン（メールとソーシャル）と、更新前からのログイン状態が続くこと
+- パスワード再設定メール（件名と本文、リンク）
+- レシピの保存、画像の一括アップロード、AI 読み込み
+- マスターデータの表示（2 回目以降はキャッシュから返る）
+- 課金（Square Sandbox）と Webhook
+
+次の段階で使うこと:
+
+- このブランチを取り込んだ環境では、`composer install` を実行する（手順は段階 2 の注意を参照）
+- 本番の現行版（Laravel 12.78.0）も、`egulias/email-validator` 4.0.5 と `league/commonmark` 2.11.5 の勧告に当たる。反映すれば解消する
 
 ## 参考
 

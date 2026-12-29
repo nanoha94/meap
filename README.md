@@ -101,7 +101,7 @@ bash docker-down.sh   # 停止
 | pgAdmin | https://localhost:8080 |
 | Mailpit | http://localhost:8025 |
 
-Swagger UI の定義は `./vendor/bin/sail artisan l5-swagger:generate` で生成します。
+Swagger UI の定義は `./vendor/bin/sail artisan l5-swagger:generate` で生成します。今は生成に失敗します（[Swagger 定義書き換え計画](docs/Swagger定義書き換え計画.md) の完了まで）。
 
 ## 確認コマンド
 

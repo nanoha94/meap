@@ -3,7 +3,7 @@
 献立・レシピ・買い物リストを世帯（Group）単位で管理する Web アプリ。AI によるレシピ読み込みと Square 課金がある。
 
 - `client/`: Next.js 16（App Router）/ React 19 / TypeScript / Tailwind CSS 3。Vercel にデプロイ
-- `server/`: Laravel 12 / PHP 8.4 / PostgreSQL の JSON API。Railway にデプロイ
+- `server/`: Laravel 13 / PHP 8.4 / PostgreSQL の JSON API。Railway にデプロイ
 
 `client/README.md` と `server/README.md` はフレームワーク付属のままなので参考にしない。環境構築は `README.md` を参照。
 
@@ -29,7 +29,7 @@ bash docker-up.sh     # コンテナの起動
 bash docker-down.sh   # コンテナの停止
 ./vendor/bin/sail test tests/Cases/Api/RecipeControllerTest.php
 ./vendor/bin/sail artisan migrate
-./vendor/bin/sail artisan l5-swagger:generate   # Swagger 定義を変更したとき
+./vendor/bin/sail artisan l5-swagger:generate   # Swagger 定義を変更したとき（今は失敗する。docs/Swagger定義書き換え計画.md）
 ```
 
 Sail は Git Bash や PowerShell から直接は動かない。Windows では WSL 経由で実行する:
@@ -70,7 +70,8 @@ wsl -d Ubuntu -- bash -c 'cd "/mnt/c/<リポジトリ>/server" && ./vendor/bin/s
 進行中の計画（この順に進める）:
 
 1. `docs/PHP・Laravel更新計画.md`
-2. `docs/ドメインモデル移行計画.md`
+2. `docs/Swagger定義書き換え計画.md`
+3. `docs/ドメインモデル移行計画.md`
 
 ## 変更に合わせて直すもの
 
