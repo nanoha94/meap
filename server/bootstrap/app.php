@@ -19,7 +19,7 @@ return Application::configure(basePath: dirname(__DIR__))
             'square/webhook',
         ]);
 
-        $middleware->validateCsrfTokens(except: [
+        $middleware->preventRequestForgery(except: [
             'square/*',
         ]);
 

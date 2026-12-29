@@ -5,6 +5,7 @@ use App\Models\Group;
 use App\Models\User;
 use App\Services\MasterService;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Cache;
 
 uses(RefreshDatabase::class);
 
@@ -86,7 +87,20 @@ test('3-16-2: 【マスターデータ取得】 レスポンスに全 6 種の�
     expect($data['shoppingCategories'])->not->toBeEmpty();
 });
 
-test('3-16-3: 【マスターデータ取得】 未認証', function () {
+test('3-16-3: 【マスターデータ取得】 直列化したキャッシュから同じ内容を返す', function () {
+    // 本番のキャッシュストアと同じく、値を直列化して保存する
+    config(['cache.stores.array.serialize' => true]);
+    Cache::forgetDriver('array');
+
+    $first = $this->actingAs($this->user)->get('/master');
+    expect(Cache::has("master:{$this->group->id}"))->toBeTrue();
+    $second = $this->actingAs($this->user)->get('/master');
+
+    $second->assertStatus(200);
+    expect($second->json('data'))->toBe($first->json('data'));
+});
+
+test('3-16-4: 【マスターデータ取得】 未認証', function () {
     $response = $this->get('/master');
 
     $response->assertStatus(401);
@@ -101,7 +115,7 @@ test('3-16-3: 【マスターデータ取得】 未認証', function () {
     $response->assertHeader('Content-Type', 'application/json');
 });
 
-test('3-16-4: 【マスターデータ取得】 メール未認証', function () {
+test('3-16-5: 【マスターデータ取得】 メール未認証', function () {
     $user = User::factory()->create([
         'email_verified_at' => null,
     ]);
@@ -120,7 +134,7 @@ test('3-16-4: 【マスターデータ取得】 メール未認証', function ()
     $response->assertHeader('Content-Type', 'application/json');
 });
 
-test('3-16-5: 【マスターデータ取得】 グループに所属していない', function () {
+test('3-16-6: 【マスターデータ取得】 グループに所属していない', function () {
     $user = User::factory()->create([
         'email_verified_at' => now(),
     ]);
@@ -139,7 +153,7 @@ test('3-16-5: 【マスターデータ取得】 グループに所属してい�
     $response->assertHeader('Content-Type', 'application/json');
 });
 
-test('3-16-6: 【マスターデータ取得】 複数のグループに所属している', function () {
+test('3-16-7: 【マスターデータ取得】 複数のグループに所属している', function () {
     $user = User::factory()->create([
         'email_verified_at' => now(),
     ]);
@@ -162,7 +176,7 @@ test('3-16-6: 【マスターデータ取得】 複数のグループに所属�
     $response->assertHeader('Content-Type', 'application/json');
 });
 
-test('3-16-7: 【マスターデータ取得】 サービス例外', function () {
+test('3-16-8: 【マスターデータ取得】 サービス例外', function () {
     $this->mock(MasterService::class, function ($mock) {
         $mock->shouldReceive('index')
             ->once()
