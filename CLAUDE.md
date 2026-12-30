@@ -69,9 +69,8 @@ wsl -d Ubuntu -- bash -c 'cd "/mnt/c/<リポジトリ>/server" && ./vendor/bin/s
 
 進行中の計画（この順に進める）:
 
-1. `docs/PHP・Laravel更新計画.md`
-2. `docs/Swagger定義書き換え計画.md`
-3. `docs/ドメインモデル移行計画.md`
+1. `docs/Swagger定義書き換え計画.md`
+2. `docs/ドメインモデル移行計画.md`
 
 ## 変更に合わせて直すもの
 
