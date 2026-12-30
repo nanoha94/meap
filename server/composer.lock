@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "09323530a0f7251b1c7c378e78429af2",
+    "content-hash": "b057a1d5410b80a5d1b8273ed6d54c5e",
     "packages": [
         {
             "name": "apimatic/core",
@@ -12225,7 +12225,7 @@
     "prefer-stable": true,
     "prefer-lowest": false,
     "platform": {
-        "php": "^8.4"
+        "php": "^8.5"
     },
     "platform-dev": {},
     "plugin-api-version": "2.11.0"

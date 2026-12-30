@@ -6,7 +6,7 @@
 # Leave Railway "Start Command" empty — a custom start command replaces ENTRYPOINT
 # and skips docker-entrypoint.sh (nginx config + artisan cache never run).
 
-FROM php:8.4.29-fpm-bookworm
+FROM php:8.5.14-fpm-bookworm
 
 RUN apt-get update \
     && apt-get install -y --no-install-recommends \
@@ -30,7 +30,6 @@ RUN docker-php-ext-configure gd --with-freetype --with-jpeg \
         bcmath \
         gd \
         intl \
-        opcache \
         pdo_pgsql \
         pgsql \
         zip \

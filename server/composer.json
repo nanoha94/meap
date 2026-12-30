@@ -9,7 +9,7 @@
     ],
     "license": "MIT",
     "require": {
-        "php": "^8.4",
+        "php": "^8.5",
         "intervention/image": "^4.0",
         "laravel/framework": "^13.46",
         "laravel/sanctum": "^4.0",

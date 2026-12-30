@@ -17,7 +17,7 @@ PHP と Laravel を同時に上げると、問題が起きたときに原因を�
 | 1 | PHP 8.3 → 8.4（Laravel 11 のまま） | 完了（2026-12-27） |
 | 2 | Laravel 11 → 12 | 完了（2026-12-28） |
 | 3 | Laravel 12 → 13 | 完了（2026-12-29） |
-| 4 | PHP 8.4 → 8.5 | 未着手 |
+| 4 | PHP 8.4 → 8.5 | ローカルで確認済み（ステージングと本番は未反映） |
 
 ### 1. PHP 8.3 → 8.4
 
@@ -156,6 +156,31 @@ PHP と Laravel を同時に上げると、問題が起きたときに原因を�
 - Laravel 13 のセキュリティ修正は 2028-03-17 まで
 - Symfony が 8 系になった。段階 4 では、背景に挙げた 3 パッケージ以外も、PHP 8.5 への対応を確認し直す
 - Sandbox の日次プランは `DAAYOIL3TAFD7AKEUYITGTQ4`（名前に `daily (test)` を付けた）。課金の翌日確認で使う
+
+### 段階 4（2026-12-30 にローカルで確認）
+
+結果:
+
+- ローカルは PHP 8.5.13（Ubuntu の PPA）、本番用イメージは 8.5.14（`php:8.5.14-fpm-bookworm`）
+- 全テストは更新前後とも 1233 件成功（6380 assertions）。テスト中の非推奨の記録は 0 件
+- 本番用イメージの構文チェックで出る非推奨は、`apimatic/jsonmapper` の `tests/` の 1 件だけ
+- 依存パッケージの版は変えていない。`composer.lock` は `content-hash` と PHP の制約だけが変わった
+- 本番 Dockerfile の `docker-php-ext-install` から `opcache` を外した（8.5 は本体に組み込み）
+- `config/database.php` の `PDO::MYSQL_ATTR_SSL_CA` は 8.5 で非推奨のため、`\Pdo\Mysql::ATTR_SSL_CA` にした
+- `README.md` の初回セットアップの Composer イメージを `composer:2` にした（`php83-composer` は古く、`php85-composer` はない）
+- 本番用イメージは、ビルド、起動、空の DB へのマイグレーション、`/up` の応答、拡張モジュールと OPcache を確認した
+
+ステージングで確認すること:
+
+- ログイン（メールとソーシャル）と、更新前からのログイン状態が続くこと
+- レシピの保存、画像の一括アップロード（GD）、AI 読み込み
+- 課金（Square Sandbox）と Webhook
+- `storage/logs/laravel.log` にエラーと警告がないこと
+
+ローカルで取り込むときの注意:
+
+- `./vendor/bin/sail build laravel.test` でイメージを作り直してから、`./vendor/bin/sail up -d` でコンテナを入れ替える
+- `server/docker/8.3/` と `server/docker/8.4/` は残している
 
 ## 参考
 
